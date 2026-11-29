@@ -223,3 +223,10 @@ Regla de Dimi: "todos los programas deben ser modulares para encender o apagar l
 - **+ IVA**: Mi plan y el mensaje de renovación muestran los precios del software con «+ IVA».
 - Manual: capítulo nuevo «Términos, privacidad y cancelar tu plan» y PDF regenerado (`SOLO_PDF=1`).
 - Pruebas nuevas en las pruebas de pantallas (cancelar, seguir, aceptar términos, casilla de reserva).
+
+## 29 nov 2026 · Bot de soporte: `consultar_agenda` en el conector del Panel Tukán Central (solo lectura)
+- Hecho: operación nueva `consultar_agenda` por `ejecutar` (`datos`: `desde?`, `hasta?`; por defecto de hoy a 14 días, tope 92). Devuelve `resultado.mensajes` (lista de textos de WhatsApp, 3500 letras o menos, 6 como máximo, en español) y `resultado.eventos`. Sin eventos: «No hay eventos en la agenda en esas fechas.»
+- Solo lee: no abre transacción, no guarda la clave de la operación (`tukan_central_operaciones`), no escribe en `registro_admin` y no crea al súper usuario (si el súper usuario existe y está desactivado, la rechaza). Siempre acotada al `cliente_id` (el negocio); papelera: 409; negocio que no existe: 404; operación desconocida: 403 `no_disponible`.
+- Código nuevo: `src/TukanCentralLectura.php` (modular: otras lecturas se agregan ahí y en `OPERACIONES`); en `src/TukanCentralV2.php` solo el gancho en `ejecutar` y `ejecutarLectura`.
+- Pruebas: `tests/logica_96b_central_lectura.php` (40 comprobaciones: filtros, rangos, mensajes ≤ 3500 y ≤ 6, aislamiento entre negocios, rechazos y huella de TODAS las tablas sin cambios) y `tests/web_96b_central_lectura.sh` (HTTP firmado contra el sitio de prueba). Suite de lógica completa: sin fallas nuevas (quedan 4 de antes, iguales sin este cambio: exportar clientes, cobrado del mes, ficha del último mes y devengado del mes que viene; dependen de la fecha del día).
+- Falta: que el bot de soporte (TuWhatsApp) pida esta operación; el manual de usuario no cambia (es del conector, no de la pantalla).

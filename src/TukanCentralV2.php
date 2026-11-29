@@ -37,7 +37,10 @@ final class TukanCentralV2
     public const ACCIONES = ['capacidades', 'clientes', 'cliente', 'cotizar', 'planes', 'modulos', 'solicitudes', 'solicitud', 'finanzas', 'ejecutar', 'ia_uso'];
     public const OPERACIONES = ['crear_demo', 'extender_prueba', 'registrar_pago', 'anular_pago', 'suspender', 'reactivar', 'cancelar',
                                 'cambiar_plan', 'nueva_clave_dueno', 'nota_interna', 'atender_solicitud', 'guardar_plan',
-                                'pausar', 'borrar_cliente', 'restaurar_cliente', 'cambiar_modulos', 'guardar_modulos', 'ia_tope'];
+                                'pausar', 'borrar_cliente', 'restaurar_cliente', 'cambiar_modulos', 'guardar_modulos', 'ia_tope',
+                                ...TukanCentralLectura::OPERACIONES];
+    /** Operaciones de SOLO LECTURA (bot de soporte): devuelven resultado.mensajes y no escriben nada (ver TukanCentralLectura). */
+    public const OPERACIONES_LECTURA = TukanCentralLectura::OPERACIONES;
     /** Operaciones que solo puede hacer el dueño del Panel Tukán Central (ia_tope: Anexo C.2, el tope de gasto de IA del negocio). */
     public const SOLO_DUENO = ['borrar_cliente', 'cambiar_modulos', 'guardar_modulos', 'ia_tope'];
     /** Operaciones que se pueden pedir sobre un negocio que está en la papelera. */
@@ -1198,6 +1201,9 @@ final class TukanCentralV2
             throw TukanCentralError::campo('cliente_id', 'El cliente no es válido.');
         }
 
+        // Lecturas del bot de soporte: no escriben nada (ni clave de operación ni bitácora), así que no pasan por la idempotencia
+        if (in_array($accion, self::OPERACIONES_LECTURA, true)) return $this->ejecutarLectura($p, $accion, $op, $clienteId, $datos);
+
         // 1. ¿Ya se hizo (o se está haciendo) esta operación?
         $this->db->exec("DELETE FROM tukan_central_operaciones WHERE creado < now() - interval '90 days'");
         $st = $this->db->prepare("INSERT INTO tukan_central_operaciones (operacion_id, accion, cliente_id, cuerpo_hash, estado, email)
@@ -1271,6 +1277,27 @@ final class TukanCentralV2
             $this->db->prepare('DELETE FROM tukan_central_operaciones WHERE operacion_id = ?')->execute([$op]);   // se puede reintentar
             throw $e;
         }
+    }
+
+    /**
+     * Operación de solo lectura de un negocio (TukanCentralLectura): no abre transacción, no guarda la clave de la operación ni la bitácora
+     * y no crea al súper usuario. Cada pedido se contesta de nuevo (repetida siempre false) y siempre con sin_cambios = true.
+     */
+    private function ejecutarLectura(array $p, string $accion, string $op, int|string|null $clienteId, array $datos): array
+    {
+        if ($clienteId === null) throw TukanCentralError::campo('cliente_id', 'Falta el cliente.');
+        $st = $this->db->prepare('SELECT activo FROM superadmins WHERE lower(email) = ? ORDER BY id LIMIT 1');
+        $st->execute([$p['email']]);
+        $sa = $st->fetch();
+        if ($sa && !$sa['activo']) throw new TukanCentralError('no_permitido', 'Tu super usuario está desactivado en ' . TukanCentral::NOMBRE . '.', 403);
+        $id = $this->idCliente($clienteId, 'cliente_id');
+        if ($this->enPapelera($id)) throw new TukanCentralError('conflicto', 'Ese negocio está en la papelera. Primero restáuralo.', 409, null, ['motivo' => 'en_papelera']);
+        $r = TukanCentralLectura::ejecutar($this->db, $accion, $id, $datos, $this->hoy);
+        $fila = $this->fila($id);
+        return [200, $this->sobre('ejecutar') + [
+            'operacion' => $accion, 'operacion_id' => $op, 'repetida' => false, 'sin_cambios' => true,
+            'mensaje' => $r['mensaje'], 'resultado' => $r['resultado'], 'cliente' => $fila ? $this->cliente($fila) : null, 'solicitud' => null,
+        ]];
     }
 
     /** La respuesta que se guarda: sin contraseñas ni mensajes que las lleven (§6.2 "Claves de un solo uso"). */

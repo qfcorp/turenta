@@ -1,7 +1,14 @@
 # Bloc de notas — TuRenta (salones de eventos, quintas y haciendas · marca Tukán)
 
-Última actualización: 6 de noviembre de 2026
+Última actualización: 29 de noviembre de 2026
 
+## 29 nov 2026 — Panel del SUPERADMINISTRADOR con el kit gráfico común (menú lateral con emojis, ya no en una fila arriba)
+- Antes: `app/vistas/_admin.php` tenía el diseño viejo (barra con el menú de texto en una fila: Resumen · Negocios · Nueva demo · Planes y precios · Preguntas IA). Ahora usa el kit: barra de color del programa (Tk · Panel Tukán · usuario · Salir), menú lateral azul noche con secciones y emoji (en celular, botón ☰) y el Inicio del panel con botones grandes «Ir a» (Negocios, Pedidos de demo, Nueva demo, Planes y precios, Preguntas IA).
+- Archivos: `app/vistas/_admin.php`, `app/vistas/admin.php`, nuevo `public/assets/tukan-super.css` (botones del Inicio y puente de pantallas viejas; no toca el kit `tukan-ui.css/js`, que sigue idéntico).
+- iPhone: no cambia ninguna regla; donde el menú tenía precios sigue oculto en la app. La pantalla de entrada del súper usuario, el panel de usuarios normales, el portal público, los PDF y los correos no cambian.
+- Pruebas: capturas a 390 px y 1280 px de Resumen, Negocios, Planes, Nueva demo y Preguntas sin desplazamiento lateral; todos los enlaces del menú dan 200; pruebas de lógica 2760 OK (4 fallas que ya existían, de fechas del mes) y pruebas de pantallas 2300 OK, 0 fallas.
+- Color del panel del súper usuario: el vino del programa (#6B2D3C, claro #D4A857). Se agregaron `tukan-ui.css` y `tukan-ui.js` (kit idéntico al de los demás programas) solo para este panel.
+- **Pendiente (decisión de Dimitry):** el panel de los usuarios normales de TuRenta todavía usa su menú lateral viejo (íconos, grupos y «Más»), NO el kit. No se tocó (TuRenta está en espera desde el 10 nov).
 ## 7 nov 2026 — Tiempo de viaje con mapa y montaje por equipo (decisión de Dimitry)
 - Pedido: calcular el viaje hasta la fiesta con Google Maps, como las rutas de recogida de **TuGuardería**, y que cada equipo tenga su
   propio tiempo de montaje y desmontaje (un camión grande se demora más que uno chico).

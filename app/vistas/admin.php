@@ -10,6 +10,24 @@ $primer = fn(?string $x) => explode(' ', trim((string) $x))[0];
     <a class="boton" href="<?= e(url('admin_nuevo')) ?>">+ Nueva demo</a>
 </div>
 
+<?php /* Botones grandes para entrar a cada sección (kit del superadministrador: tukan-super.css) */
+$atajos = [
+    ['admin_negocios', '🏢', 'Negocios', $r['total'], 'c1'],
+    ['admin', '🔔', 'Pedidos de demo', count($pedidos), 'c3', '#pedidos-demo'],
+    ['admin_nuevo', '➕', 'Nueva demo', null, 'c2'],
+    ['admin_planes', '💳', 'Planes y precios', null, 'c4'],
+    ['admin_faq', '❓', 'Preguntas IA', null, 'c6'],
+];
+?>
+<section class="tks-atajos-sec" aria-labelledby="t-ir-a">
+    <h2 id="t-ir-a">Ir a</h2>
+    <div class="tks-atajos">
+        <?php foreach ($atajos as $a): ?>
+            <a class="tks-atajo <?= e($a[4]) ?>" href="<?= e(url($a[0]) . ($a[5] ?? '')) ?>"><span class="tks-ico" aria-hidden="true"><?= $a[1] ?></span><b><?= e($a[2]) ?></b><?php if ($a[3]): ?><span class="tks-num"><?= (int) $a[3] ?></span><?php endif; ?></a>
+        <?php endforeach; ?>
+    </div>
+</section>
+
 <div class="rejilla rejilla-4">
     <div class="bloque"><div class="cifra"><?= $r['total'] ?></div><p class="cifra-nombre">Negocios registrados · <?= $r['nuevos_semana'] ?> esta semana</p></div>
     <div class="bloque"><div class="cifra"><?= $r['cuenta']['activo'] + $r['cuenta']['por_vencer'] ?></div><p class="cifra-nombre">Pagando · <?= $r['cuenta']['prueba'] ?> en demo</p></div>

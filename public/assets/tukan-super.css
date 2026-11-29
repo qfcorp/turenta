@@ -1,0 +1,44 @@
+/* =====================================================================================================================
+   tukan-super.css · PANEL DEL SUPERADMINISTRADOR con el kit común Tukán (29 nov 2026). Mismo archivo en todos los programas.
+   Solo se carga en app/vistas/_admin.php (<body class="tk tk-super">). NO modifica tukan-ui.css (el kit).
+   Pone: botones grandes de colores del Inicio («Ir a»), y un puente para que las pantallas internas viejas (.bloque, .cabecera,
+   .rejilla, .lista, .boton, tablas) se vean bien dentro de la barra de color y el menú lateral, sin desplazarse hacia los lados.
+   ===================================================================================================================== */
+body.tk-super .tk-contenido { max-width: 1280px; width: 100%; margin: 0 auto; overflow-wrap: anywhere; }
+body.tk-super .tk-contenido img, body.tk-super .tk-contenido video { max-width: 100%; height: auto; }
+body.tk-super .tk-contenido :is(h1, h2, h3) { letter-spacing: 0; }
+body.tk-super .tk-contenido h1 { font-size: 22px; font-weight: 900; margin: 0 0 4px; }
+body.tk-super .tk-contenido h2 { font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: .2px; }
+body.tk-super .tk-contenido table { max-width: 100%; }
+body.tk-super .tk-contenido pre, body.tk-super .tk-contenido code { white-space: pre-wrap; word-break: break-word; }
+body.tk-super .tk-contenido :where(.bloque, section.bloque) { min-width: 0; }
+body.tk-super .tk-contenido form { max-width: 100%; }
+body.tk-super .tk-contenido :is(.bloque, .tarjeta):has(table) { overflow-x: auto; }   /* tabla ancha: se desliza dentro de su caja, no la página */
+body.tk-super .tk-contenido input, body.tk-super .tk-contenido select, body.tk-super .tk-contenido textarea { max-width: 100%; }
+body.tk-super .tk-contenido .tk-tabla-caja, body.tk-super .tk-contenido .tabla-caja, body.tk-super .tk-contenido .tabla-scroll { overflow-x: auto; }
+body.tk-super .tk-arriba small, body.tk-super .tk-arriba b { color: inherit; }   /* el diseño viejo pintaba <small> en gris: en la barra de color va del color de la barra */
+body.tk-super .tk-usuario .tk-rol { background: var(--tk-noche); }
+body.tk-super .tk-menu .tk-menu-salir { margin-top: 8px; border-top: 1px solid var(--tk-noche-2); }
+body.tk-super .tk-menu .tk-menu-central { background: var(--tk-noche-2); color: #fff; font-weight: 800; margin: 4px 12px 8px; border-radius: 6px; padding-left: 12px; }
+
+/* ---------- Inicio gráfico: botones grandes «Ir a» (3 columnas en celular, 4 en tableta, 6 en escritorio) ---------- */
+.tks-atajos-sec { margin: 0 0 22px; }
+.tks-atajos-sec > h2 { font-size: 15px; font-weight: 800; text-transform: uppercase; margin: 0 0 10px; }
+.tks-atajos { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 700px) { .tks-atajos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+@media (min-width: 1000px) { .tks-atajos { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.tks-atajo { --a: var(--tk-color); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center;
+             min-height: 104px; padding: 12px 6px; border-radius: 14px; background: var(--a); color: #fff; text-decoration: none; box-shadow: var(--tk-sombra);
+             transition: transform .12s, box-shadow .12s; min-width: 0; }
+body.tk-super a.tks-atajo, body.tk-super a.tks-atajo:visited, body.tk-super a.tks-atajo b { color: #fff; text-decoration: none; }
+.tks-atajo:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(15, 23, 42, .2); filter: brightness(1.05); }
+.tks-atajo:active { transform: scale(.97); }
+.tks-atajo:focus-visible { outline: 3px solid var(--tk-noche); outline-offset: 2px; }
+.tks-atajo .tks-ico { font-size: 30px; line-height: 1; }
+.tks-atajo b { font-size: 12.5px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.tks-atajo .tks-num { position: absolute; top: 6px; right: 6px; background: #fff; color: var(--tk-noche); border-radius: 999px; font-size: 11px; font-weight: 900; padding: 1px 7px; min-width: 20px; }
+.tks-atajo.c1 { --a: #1d4ed8; } .tks-atajo.c2 { --a: #15803d; } .tks-atajo.c3 { --a: #b45309; } .tks-atajo.c4 { --a: #7e22ce; }
+.tks-atajo.c5 { --a: #be123c; } .tks-atajo.c6 { --a: #0e7490; } .tks-atajo.c7 { --a: #475569; } .tks-atajo.c8 { --a: #c2410c; }
+body.tk-super a.tks-atajo.c0, body.tk-super a.tks-atajo.c0 b { color: var(--tk-color-texto); }
+.tks-atajo.c0 { --a: var(--tk-color); }
+@media (prefers-reduced-motion: reduce) { .tks-atajo { transition: none; } }

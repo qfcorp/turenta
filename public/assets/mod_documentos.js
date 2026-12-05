@@ -55,7 +55,7 @@
             const p = num(precio.value), c = num(costo.value);
             if (!(p > 0) || Number.isNaN(c) || costo.value.trim() === '') { salida.textContent = original; salida.classList.remove('doc-margen-bajo'); return; }
             const m = (p - c) * 100 / p;
-            salida.textContent = 'Ganas ' + dinero(p - c) + ' por cada uno · margen ' + pct(m);
+            salida.textContent = TR('Ganas ') + dinero(p - c) + TR(' por cada uno · margen ') + pct(m);
             salida.classList.toggle('doc-margen-bajo', m < 20);
         };
         precio.addEventListener('input', pintar);
@@ -77,9 +77,9 @@
         const pintar = () => {
             const p = num(inPct.value);
             const elegidos = lista.filter(x => !sel.value || x.c === sel.value);
-            if (!p || Number.isNaN(p)) { vista.textContent = 'Escribe el porcentaje para ver cómo quedan los precios.'; return; }
+            if (!p || Number.isNaN(p)) { vista.textContent = TR('Escribe el porcentaje para ver cómo quedan los precios.'); return; }
             const ej = elegidos.slice(0, 3).map(x => `${x.n}: ${dinero(x.p)} → ${dinero(r2(x.p * (1 + p / 100)))}`);
-            vista.textContent = `Cambian ${elegidos.length} ${elegidos.length === 1 ? 'producto' : 'productos'}. ` + (ej.length ? 'Ejemplo: ' + ej.join(' · ') : '');
+            vista.textContent = `Cambian ${elegidos.length} ${elegidos.length === 1 ? 'producto' : 'productos'}. ` + (ej.length ? TR('Ejemplo: ') + ej.join(' · ') : '');
         };
         inPct.addEventListener('input', pintar);
         sel.addEventListener('change', pintar);
@@ -305,7 +305,7 @@
                     b.className = 'doc-res-item';
                     b.innerHTML = '<span><strong></strong><small></small></span><span class="monto"></span>';
                     b.querySelector('strong').textContent = p.nombre;
-                    b.querySelector('small').textContent = (nombresCat[p.categoria] || '') + ' · ' + (unidades[p.unidad] || '') + (p.con_iva ? '' : ' · 0 % IVA');
+                    b.querySelector('small').textContent = (nombresCat[p.categoria] || '') + ' · ' + (unidades[p.unidad] || '') + (p.con_iva ? '' : TR(' · 0 % IVA'));
                     b.querySelector('.monto').textContent = '+ ' + dinero(p.precio);
                     b.addEventListener('click', () => {
                         const libre = lineas().find(l => l.querySelector('[data-doc-desc]').value.trim() === '') || null;
@@ -319,7 +319,7 @@
                         asegurarLibre();
                         recalcular();
                         marcar();
-                        b.querySelector('.monto').textContent = '✓ agregado';
+                        b.querySelector('.monto').textContent = TR('✓ agregado');
                         setTimeout(() => { b.querySelector('.monto').textContent = '+ ' + dinero(p.precio); }, 1200);
                     });
                     li.appendChild(b);

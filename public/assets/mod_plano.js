@@ -76,7 +76,7 @@
         const editable = !!cfg.editable;
 
         // ------------------------------------------------------------ dibujo base
-        const svg = el$('svg', { class: 'pl-svg', role: 'application', 'aria-label': 'Plano del salón: ' + st.plano.nombre, preserveAspectRatio: 'xMidYMid meet' });
+        const svg = el$('svg', { class: 'pl-svg', role: 'application', 'aria-label': TR('Plano del salón: ') + st.plano.nombre, preserveAspectRatio: 'xMidYMid meet' });
         const defs = el$('defs', {}, svg);
         const pat = el$('pattern', { id: 'pl-pista-ed', width: 1, height: 1, patternUnits: 'userSpaceOnUse' }, defs);
         el$('rect', { width: 1, height: 1, fill: '#EFE4CF' }, pat);
@@ -223,7 +223,7 @@
             const p = h('p', { class: 'pl-mensaje pl-mensaje-' + tipo, role: tipo === 'error' ? 'alert' : 'status' });
             p.appendChild(h('span', {}, txt));
             if (boton) p.appendChild(boton);
-            const x = h('button', { type: 'button', class: 'pl-mensaje-cerrar', 'aria-label': 'Cerrar' }, '×');
+            const x = h('button', { type: 'button', class: 'pl-mensaje-cerrar', 'aria-label': TR('Cerrar') }, '×');
             x.addEventListener('click', () => p.remove());
             p.appendChild(x);
             mensajes.appendChild(p);
@@ -350,7 +350,7 @@
             const s = st.sel;
             if (!s) return;
             if (esEvento && esMesa(s.tipo) && (s.ocupados || 0) > 0
-                && !confirm(`${s.etq} tiene ${s.ocupados} ${s.ocupados === 1 ? 'persona sentada' : 'personas sentadas'}. Si la quitas del plano, la mesa y sus invitados siguen en la lista (en "Mesas sin ubicar"). ¿Quitarla del plano?`)) return;
+                && !confirm(`${s.etq} tiene ${s.ocupados} ${s.ocupados === 1 ? TR('persona sentada') : TR('personas sentadas')}. Si la quitas del plano, la mesa y sus invitados siguen en la lista (en "Mesas sin ubicar"). ¿Quitarla del plano?`)) return;
             recordar();
             st.els = st.els.filter(e => e !== s);
             st.sel = null;
@@ -376,8 +376,8 @@
             inp.addEventListener('change', () => aplicar(inp.value));
             inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
             if (op.paso) {
-                const menos = h('button', { type: 'button', class: 'pl-btn pl-btn-icono', 'aria-label': 'Menos ' + etq.toLowerCase() }, '−');
-                const mas = h('button', { type: 'button', class: 'pl-btn pl-btn-icono', 'aria-label': 'Más ' + etq.toLowerCase() }, '+');
+                const menos = h('button', { type: 'button', class: 'pl-btn pl-btn-icono', 'aria-label': TR('Menos ') + etq.toLowerCase() }, '−');
+                const mas = h('button', { type: 'button', class: 'pl-btn pl-btn-icono', 'aria-label': TR('Más ') + etq.toLowerCase() }, '+');
                 menos.addEventListener('click', () => aplicar(String((numero(inp.value) ?? valor) - op.paso)));
                 mas.addEventListener('click', () => aplicar(String((numero(inp.value) ?? valor) + op.paso)));
                 fila.append(menos, inp, mas);
@@ -395,7 +395,7 @@
             else if (!lista.length) caja.appendChild(h('p', { class: 'suave' }, 'Nadie sentado todavía.'));
             else {
                 const ul = h('ul', { class: 'pl-lista-inv' });
-                lista.forEach(i => { const li = h('li', {}, i.n); if (i.c > 1) li.appendChild(h('small', {}, ' (' + i.c + ')')); if (i.p) li.appendChild(h('small', { class: 'suave', title: 'Todavía no confirma' }, ' · por confirmar')); ul.appendChild(li); });
+                lista.forEach(i => { const li = h('li', {}, i.n); if (i.c > 1) li.appendChild(h('small', {}, ' (' + i.c + ')')); if (i.p) li.appendChild(h('small', { class: 'suave', title: TR('Todavía no confirma') }, TR(' · por confirmar'))); ul.appendChild(li); });
                 caja.appendChild(ul);
             }
             if (cfg.invitados) caja.appendChild(h('a', { href: cfg.invitados, class: 'pl-enlace' }, 'Sentar invitados →'));
@@ -478,7 +478,7 @@
                 panel.appendChild(caja);
             }
             if (esEvento) {
-                const ley = h('div', { class: 'pl-leyenda', 'aria-label': 'Colores de las mesas' });
+                const ley = h('div', { class: 'pl-leyenda', 'aria-label': TR('Colores de las mesas') });
                 ['vacia', 'parcial', 'llena', 'pasa'].forEach(k => ley.appendChild(h('span', { class: 'pl-chip pl-chip-' + k }, ESTADOS_TXT[k])));
                 panel.appendChild(ley);
             } else {
@@ -503,7 +503,7 @@
                 const esp = st.resumen.esperados ?? 0;
                 const dif = puestos - esp;
                 bal.className = 'pl-balance ' + (dif < 0 ? 'pl-balance-falta' : 'suave');
-                bal.textContent = !esp ? 'Todavía no hay invitados en la lista.' : (dif < 0 ? `Faltan ${-dif} puestos para los ${esp} invitados esperados.` : (dif === 0 ? 'Los puestos alcanzan justo para los invitados esperados.' : `Sobran ${dif} puestos para los ${esp} invitados esperados.`));
+                bal.textContent = !esp ? TR('Todavía no hay invitados en la lista.') : (dif < 0 ? `Faltan ${-dif} puestos para los ${esp} invitados esperados.` : (dif === 0 ? TR('Los puestos alcanzan justo para los invitados esperados.') : `Sobran ${dif} puestos para los ${esp} invitados esperados.`));
             }
         }
         function elegir(el) {

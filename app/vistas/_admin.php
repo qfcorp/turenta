@@ -18,7 +18,7 @@ $avisos = tomar_avisos();
 $volverCentral = (!empty($_SESSION['desde_central']) && \TuRenta\TukanCentral::config()) ? \TuRenta\TukanCentral::urlCentral() : null;
 ?>
 <!doctype html>
-<html lang="es">
+<html lang="<?= e(tukan_idioma_actual()) ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -41,7 +41,7 @@ $volverCentral = (!empty($_SESSION['desde_central']) && \TuRenta\TukanCentral::c
         <a class="tk-marca" href="<?= e(url('admin')) ?>"><span class="tk-logo" aria-hidden="true">Tk</span>
             <span><b>Panel Tukán</b><small>TuRenta · super administrador</small></span></a>
     </div>
-    <div class="tk-usuario"><span class="tk-nombre">👤 <?= e($admin['nombre']) ?></span><span class="tk-rol">Súper usuario</span><a class="tk-salir" href="<?= e(url('admin_salir')) ?>">Salir</a></div>
+    <div class="tk-usuario"><span class="tk-nombre">👤 <?= e($admin['nombre']) ?></span><span class="tk-rol">Súper usuario</span><?= tukan_idioma_selector() ?><a class="tk-salir" href="<?= e(url('admin_salir')) ?>">Salir</a></div>
 </header>
 <div class="tk-cuerpo">
     <nav class="tk-menu" aria-label="Menú del panel">
@@ -71,6 +71,7 @@ $volverCentral = (!empty($_SESSION['desde_central']) && \TuRenta\TukanCentral::c
 </main>
 <?php endif; ?>
 <script src="/assets/tukan-ui.js?v=<?= filemtime(RAIZ . '/public/assets/tukan-ui.js') ?>" defer></script>
+<?= idioma_js() ?>
 <script src="/assets/app.js?v=<?= filemtime(RAIZ . '/public/assets/app.js') ?>" defer></script>
 <script src="/assets/mod_modulos.js?v=<?= filemtime(RAIZ . '/public/assets/mod_modulos.js') ?>" defer></script>
 </body>

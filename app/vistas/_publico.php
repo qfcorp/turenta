@@ -8,7 +8,7 @@ $modulosCss = glob(RAIZ . '/public/assets/mod_*.css') ?: [];
 $modulosJs = glob(RAIZ . '/public/assets/mod_*.js') ?: [];
 ?>
 <!doctype html>
-<html lang="es">
+<html lang="<?= e(tukan_idioma_actual()) ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -26,12 +26,14 @@ $modulosJs = glob(RAIZ . '/public/assets/mod_*.js') ?: [];
 </head>
 <body class="publico">
 <main class="principal publico-principal" id="contenido">
+    <div style="text-align:right"><?= tukan_idioma_selector() ?></div>
     <?php foreach (tomar_avisos() as $a): ?>
         <p class="aviso aviso-<?= e($a['tipo']) ?>" role="status"><?= e($a['texto']) ?></p>
     <?php endforeach; ?>
     <?= $contenido ?>
     <p class="publico-pie"><?= $marca ? e($marca['nombre']) . ' · ' : '' ?>con <strong>TuRenta</strong> de Tukán</p>
 </main>
+<?= idioma_js() ?>
 <script src="/assets/app.js?v=<?= filemtime(RAIZ . '/public/assets/app.js') ?>" defer></script>
 <?php foreach ($modulosJs as $js): ?>
 <script src="/assets/<?= e(basename($js)) ?>?v=<?= filemtime($js) ?>" defer></script>

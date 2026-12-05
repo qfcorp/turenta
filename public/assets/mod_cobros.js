@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!suma) return;
             suma.classList.toggle('cb-bien', dif === 0);
             suma.classList.toggle('cb-mal', dif !== 0);
-            suma.textContent = 'Suma: ' + dinero(s) + (dif === 0 ? ' ✓ igual al valor del evento' : (dif > 0 ? ' · faltan ' + dinero(dif) : ' · sobran ' + dinero(-dif)));
+            suma.textContent = TR('Suma: ') + dinero(s) + (dif === 0 ? TR(' ✓ igual al valor del evento') : (dif > 0 ? TR(' · faltan ') + dinero(dif) : TR(' · sobran ') + dinero(-dif)));
         };
         form.addEventListener('input', e => { if (e.target.classList.contains('cb-monto-cuota')) calcular(); });
         const agregar = form.querySelector('[data-cb-agregar-fila]');

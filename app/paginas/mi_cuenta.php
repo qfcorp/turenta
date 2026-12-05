@@ -12,6 +12,12 @@ if (es_post()) {
         switch ($accion) {
             case 'perfil':
                 $usuarios->guardarPerfil($uid, campo('nombre'), campo('telefono'));
+                $idm = campo('idioma');
+                if (array_key_exists($idm, tukan_idiomas())) {
+                    db()->prepare('UPDATE usuarios SET idioma = ? WHERE id = ?')->execute([$idm, $uid]);
+                    $_GET['lang'] = $idm;
+                    setcookie('idioma', $idm, ['expires' => time() + 365 * 86400, 'path' => '/', 'samesite' => 'Lax']);
+                }
                 aviso('Tus datos quedaron guardados.');
                 break;
             case 'clave':
@@ -39,7 +45,7 @@ if (es_post()) {
     }
     redirigir('mi_cuenta');
 }
-$st = db()->prepare('SELECT nombre, email, telefono, rol, telegram_chat_id IS NOT NULL AS telegram, clave_temporal, ultimo_ingreso FROM usuarios WHERE id = ?');
+$st = db()->prepare('SELECT nombre, email, telefono, idioma, rol, telegram_chat_id IS NOT NULL AS telegram, clave_temporal, ultimo_ingreso FROM usuarios WHERE id = ?');
 $st->execute([$uid]);
 $yo = $st->fetch();
 $tgEnlace = $_SESSION['tg_enlace'] ?? null;

@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const cap = elegidos.reduce((s, c) => s + Number(coctel ? c.dataset.coctel : c.dataset.banquete || 0), 0);
             const n = Number(invitados.value || 0);
             if (elegidos.length && cap > 0 && n > cap) {
-                avisoCap.textContent = `Ojo: ${n} invitados superan la capacidad de ${cap} ${coctel ? 'de pie' : 'sentados'} de lo que elegiste. Agrega otro espacio o revisa el número.`;
+                avisoCap.textContent = `Ojo: ${n} invitados superan la capacidad de ${cap} ${coctel ? TR('de pie') : 'sentados'} de lo que elegiste. Agrega otro espacio o revisa el número.`;
                 avisoCap.hidden = false;
             } else {
                 avisoCap.hidden = true;
@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     caja.innerHTML = '';
                     const choques = d.choques || [];
                     if (!choques.length) {
-                        caja.appendChild(crear('p', 'aviso choque-libre', '✓ Libre: no hay otros eventos en ese espacio a esa hora.'));
+                        caja.appendChild(crear('p', 'aviso choque-libre', TR('✓ Libre: no hay otros eventos en ese espacio a esa hora.')));
                         return;
                     }
                     const av = crear('div', 'aviso ' + (d.bloqueado ? 'aviso-error' : 'aviso-alerta'));
@@ -126,15 +126,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const boton = libre.querySelector('#ver-libre');
         const res = libre.querySelector('#resultado-libre');
         const fechaForm = document.querySelector('#c-fecha');
-        const textos = { libre: 'Libre', consultar: 'Por confirmar', ocupado: 'Ocupada' };
+        const textos = { libre: TR('Libre'), consultar: TR('Por confirmar'), ocupado: TR('Ocupada') };
         const ayudas = {
             libre: 'Está disponible. ¡Pide información antes de que la separen!',
             consultar: 'Otra persona preguntó por esta fecha, pero aún no la separa. Escríbenos pronto.',
             ocupado: 'Esta fecha ya no está disponible en este espacio.',
         };
         const ver = async () => {
-            if (!entrada.value) { res.textContent = 'Elige una fecha.'; return; }
-            res.textContent = 'Buscando…';
+            if (!entrada.value) { res.textContent = TR('Elige una fecha.'); return; }
+            res.textContent = TR('Buscando…');
             try {
                 const r = await fetch(libre.dataset.disponible + '&fecha=' + encodeURIComponent(entrada.value), { headers: { Accept: 'application/json' } });
                 const d = await r.json();
@@ -164,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     res.appendChild(crear('p', 'r-nota suave', 'Prueba con otra fecha o escríbenos: te ayudamos a encontrar un día libre.'));
                 }
             } catch (e) {
-                res.textContent = 'No pudimos revisar la fecha. Intenta otra vez o escríbenos.';
+                res.textContent = TR('No pudimos revisar la fecha. Intenta otra vez o escríbenos.');
             }
         };
         if (boton) boton.addEventListener('click', ver);

@@ -35,7 +35,7 @@ $modulosCss = glob(RAIZ . '/public/assets/mod_*.css') ?: [];
 $modulosJs = glob(RAIZ . '/public/assets/mod_*.js') ?: [];
 ?>
 <!doctype html>
-<html lang="es">
+<html lang="<?= e(tukan_idioma_actual()) ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -104,6 +104,7 @@ $modulosJs = glob(RAIZ . '/public/assets/mod_*.js') ?: [];
         <a href="<?= e(url('usuarios')) ?>">Usuarios</a>
         <a href="<?= e(url('planes')) ?>">Mi plan</a>
         <?php endif; ?>
+        <div class="selector-idioma"><?= tukan_idioma_selector() ?></div>
         <a href="<?= e(url('ayuda')) ?>">Ayuda</a>
         <a href="<?= e(url('mi_cuenta')) ?>">Mi cuenta</a>
         <a href="<?= e(url('salir')) ?>">Cerrar sesión</a>
@@ -113,6 +114,7 @@ $modulosJs = glob(RAIZ . '/public/assets/mod_*.js') ?: [];
 <?php endif; ?>
 
 <main class="principal" id="contenido">
+    <?php if (!$u): ?><div class="selector-idioma" style="text-align:right"><?= tukan_idioma_selector() ?></div><?php endif; ?>
     <?php if ($diasPrueba !== null && $diasPrueba >= 0): ?>
         <p class="franja-prueba no-imprimir">
             Demo: <?= $diasPrueba === 0 ? 'termina hoy' : "te quedan $diasPrueba " . ($diasPrueba === 1 ? 'día' : 'días') ?>.
@@ -136,6 +138,7 @@ $modulosJs = glob(RAIZ . '/public/assets/mod_*.js') ?: [];
     <?php endforeach; ?>
     <?= $contenido ?>
 </main>
+<?= idioma_js() ?>
 <script src="/assets/app.js?v=<?= filemtime(RAIZ . '/public/assets/app.js') ?>" defer></script>
 <?php foreach ($modulosJs as $js): ?>
 <script src="/assets/<?= e(basename($js)) ?>?v=<?= filemtime($js) ?>" defer></script>

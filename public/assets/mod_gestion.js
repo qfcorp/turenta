@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
         b.addEventListener('click', () => {
             const ver = campo.type === 'password';
             campo.type = ver ? 'text' : 'password';
-            b.textContent = ver ? 'Ocultar' : 'Ver';
+            b.textContent = ver ? TR('Ocultar') : TR('Ver');
         });
     });
 });

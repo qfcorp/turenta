@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 await navigator.clipboard.writeText(b.dataset.copiar);
                 const antes = b.textContent;
-                b.textContent = '¡Copiado!';
+                b.textContent = TR('¡Copiado!');
                 setTimeout(() => { b.textContent = antes; }, 1600);
             } catch (e) { prompt('Copia este enlace:', b.dataset.copiar); }
         });

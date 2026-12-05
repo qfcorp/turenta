@@ -15,6 +15,8 @@
             <input type="tel" id="telefono" name="telefono" value="<?= e($yo['telefono'] ?? '') ?>" placeholder="0991234567" autocomplete="tel"></div>
         <div class="campo"><span class="etiqueta">Correo para entrar</span>
             <span><?= e($yo['email']) ?> <small>(si necesitas cambiarlo, pídeselo al dueño o escríbenos)</small></span></div>
+        <div class="campo"><label for="idioma">Idioma</label>
+            <select id="idioma" name="idioma"><?= tukan_idioma_opciones((string) ($yo['idioma'] ?: idioma_usuario())) ?></select></div>
         <button class="boton" type="submit">Guardar mis datos</button>
     </form>
 

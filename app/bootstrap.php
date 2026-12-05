@@ -128,31 +128,72 @@ function redirigir(string $ruta, array $params = []): never
     exit;
 }
 
-/** Dinero al estilo ecuatoriano: $1.234,50 */
-function dinero(float|string|null $v): string
+/** Nombres de días y meses por idioma (es, en, fr, pt, it): corto y largo. */
+function nombres_fecha(string $idioma): array
+{
+    static $t = [
+        'es' => [['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'],
+                 ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+                 ['', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']],
+        'en' => [['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                 ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                 ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']],
+        'fr' => [['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam'], ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'],
+                 ['', 'janv', 'févr', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov', 'déc'],
+                 ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']],
+        'pt' => [['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'], ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'],
+                 ['', 'jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
+                 ['', 'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']],
+        'it' => [['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'], ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'],
+                 ['', 'gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'],
+                 ['', 'gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']],
+    ];
+    return $t[$idioma] ?? $t['es'];
+}
+
+/** Dinero: $1.234,50 en español/francés/portugués/italiano y $1,234.50 en inglés. $idioma = null → el del usuario. */
+function dinero(float|string|null $v, ?string $idioma = null): string
 {
     $v = (float) $v;
+    $idioma ??= tukan_idioma_actual();
+    if ($idioma === 'en') {
+        return ($v < 0 ? '-$' : '$') . number_format(abs($v), 2, '.', ',');
+    }
     return ($v < 0 ? '−$' : '$') . number_format(abs($v), 2, ',', '.');
 }
 
-/** Fecha corta en español: "sáb 14 nov 2026". */
-function fecha_corta(?string $fecha, bool $conAnio = true): string
+/** Fecha corta: "sáb 14 nov 2026" / "Sat Nov 14, 2026" / "sam. 14 nov 2026". $idioma = null → el del usuario. */
+function fecha_corta(?string $fecha, bool $conAnio = true, ?string $idioma = null): string
 {
     if (!$fecha) return '';
+    $idioma ??= tukan_idioma_actual();
     $d = new DateTimeImmutable($fecha);
-    $dias = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
-    $meses = ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-    return $dias[(int) $d->format('w')] . ' ' . $d->format('j') . ' ' . $meses[(int) $d->format('n')] . ($conAnio ? ' ' . $d->format('Y') : '');
+    [$dias, , $meses] = nombres_fecha($idioma);
+    $dia = $dias[(int) $d->format('w')];
+    $mes = $meses[(int) $d->format('n')];
+    if ($idioma === 'en') {
+        return $dia . ' ' . $mes . ' ' . $d->format('j') . ($conAnio ? ', ' . $d->format('Y') : '');
+    }
+    return $dia . ' ' . $d->format('j') . ' ' . $mes . ($conAnio ? ' ' . $d->format('Y') : '');
 }
 
-/** Fecha larga: "sábado 14 de noviembre de 2026". */
-function fecha_larga(?string $fecha): string
+/** Fecha larga: "sábado 14 de noviembre de 2026" / "Saturday, November 14, 2026" / "samedi 14 novembre 2026". */
+function fecha_larga(?string $fecha, ?string $idioma = null): string
 {
     if (!$fecha) return '';
+    $idioma ??= tukan_idioma_actual();
     $d = new DateTimeImmutable($fecha);
-    $dias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-    $meses = ['', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-    return $dias[(int) $d->format('w')] . ' ' . $d->format('j') . ' de ' . $meses[(int) $d->format('n')] . ' de ' . $d->format('Y');
+    [, $dias, , $meses] = nombres_fecha($idioma);
+    $dia = $dias[(int) $d->format('w')];
+    $mes = $meses[(int) $d->format('n')];
+    $j = $d->format('j');
+    $y = $d->format('Y');
+    return match ($idioma) {
+        'en' => "$dia, $mes $j, $y",
+        'fr', 'it' => "$dia $j $mes $y",
+        'pt' => "$dia, $j de $mes de $y",
+        default => "$dia $j de $mes de $y",
+    };
 }
 
 function hora_corta(?string $hora): string
@@ -206,9 +247,9 @@ function usuario(): ?array
         return $u = null;
     }
     $st = db()->prepare(
-        'SELECT u.id, u.nombre, u.email, u.rol, u.negocio_id, u.telefono,
+        'SELECT u.id, u.nombre, u.email, u.rol, u.negocio_id, u.telefono, u.idioma,
                 n.nombre AS negocio, n.slug, n.plan_codigo, n.estado, n.prueba_hasta, n.activo_hasta, n.color, n.iva_pct,
-                n.pausa_tipo, n.pausa_motivo, pl.nombre AS plan_nombre
+                n.pausa_tipo, n.pausa_motivo, n.idioma_publico, pl.nombre AS plan_nombre
            FROM usuarios u JOIN negocios n ON n.id = u.negocio_id JOIN planes pl ON pl.codigo = n.plan_codigo
           WHERE u.id = ? AND u.activo AND n.eliminado_en IS NULL'
     );
@@ -276,11 +317,54 @@ function dias_prueba(array $u): ?int
     return $hoy > $fin ? -1 : (int) $hoy->diff($fin)->days;
 }
 
+
+// ---------------------------------------------------------------------------
+// Idiomas (Tukán Idiomas v2, src/tukan_idiomas.php): el idioma es POR USUARIO y se guarda en usuarios.idioma (migración 202)
+// ---------------------------------------------------------------------------
+require_once RAIZ . '/src/tukan_idiomas.php';
+tukan_idioma_config([
+    'dir'       => RAIZ . '/idiomas',
+    'usuario'   => fn () => (usuario()['idioma'] ?? null),
+    'guardar'   => function (string $l) {
+        $u = usuario();
+        if ($u) {
+            db()->prepare('UPDATE usuarios SET idioma = ? WHERE id = ?')->execute([$l, $u['id']]);
+        }
+    },
+    'faltantes' => defined('IDIOMA_FALTANTES') ? IDIOMA_FALTANTES : (getenv('TURENTA_IDIOMA_FALTANTES') ?: null),
+]);
+
+/** Empieza a traducir la página del sistema al idioma del usuario (el guardado en su perfil manda sobre la cookie). */
+function idioma_iniciar(): void
+{
+    $u = usuario();
+    if ($u && !empty($u['idioma']) && !isset($_GET['lang'])) {
+        $_COOKIE['idioma'] = $u['idioma'];
+    }
+    tukan_idioma_actual(true);
+    tukan_idioma_iniciar();
+}
+
+/** Define window.TR() con los textos de idiomas/js.txt (los que escribe JavaScript). */
+function idioma_js(): string
+{
+    static $f = null;
+    $f ??= array_values(array_filter(array_map(fn ($x) => rtrim($x, "\r\n"), file(RAIZ . '/idiomas/js.txt') ?: []), fn ($x) => $x !== ''));
+    return tukan_idioma_js($f);
+}
+
+/** Idioma del usuario con sesión (es, en, fr, pt, it). */
+function idioma_usuario(): string
+{
+    return tukan_idioma_actual();
+}
+
 /** Muestra una vista dentro del diseño general. */
 function vista(string $nombre, array $datos = [], string $titulo = 'TuRenta'): void
 {
     extract($datos, EXTR_SKIP);
     $u = usuario();
+    idioma_iniciar();
     ob_start();
     require RAIZ . "/app/vistas/$nombre.php";
     $contenido = ob_get_clean();
@@ -292,6 +376,7 @@ function vista_admin(string $nombre, array $datos = [], string $titulo = 'Panel 
 {
     extract($datos, EXTR_SKIP);
     $admin = superadmin();
+    idioma_iniciar();
     ob_start();
     require RAIZ . "/app/vistas/$nombre.php";
     $contenido = ob_get_clean();
@@ -305,6 +390,7 @@ function vista_admin(string $nombre, array $datos = [], string $titulo = 'Panel 
 function vista_publica(string $nombre, array $datos = [], string $titulo = 'TuRenta', ?array $marca = null): void
 {
     extract($datos, EXTR_SKIP);
+    idioma_iniciar();
     ob_start();
     require RAIZ . "/app/vistas/$nombre.php";
     $contenido = ob_get_clean();

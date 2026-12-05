@@ -44,5 +44,6 @@ $cssEn = RAIZ . '/public/assets/en.css';
 </main>
 <footer class="en-foot"><div class="en-wrap"><?= e($marca['nombre'] ?? '') ?><?= $marca ? ' · ' : '' ?>Booking system by <strong>TuRenta</strong> · Tukán Software</div></footer>
 <script src="/assets/en.js?v=<?= is_file(RAIZ . '/public/assets/en.js') ? filemtime(RAIZ . '/public/assets/en.js') : 1 ?>" defer></script>
+<?= idioma_js() ?>
 </body>
 </html>

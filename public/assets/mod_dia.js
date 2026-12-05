@@ -26,7 +26,7 @@
             persona.addEventListener('change', () => {
                 const op = persona.selectedOptions[0];
                 const pago = persona.form.querySelector('[name=pago]');
-                if (op && op.dataset.pago && pago) pago.placeholder = 'Su tarifa: ' + Number(op.dataset.pago).toFixed(2).replace('.', ',');
+                if (op && op.dataset.pago && pago) pago.placeholder = TR('Su tarifa: ') + Number(op.dataset.pago).toFixed(2).replace('.', ',');
             });
         }
 
@@ -64,7 +64,7 @@
                 if (!resultados.length) {
                     const li = document.createElement('li');
                     li.className = 'vacio';
-                    li.textContent = 'No hay nadie con ese nombre en la lista. Revisa cómo se escribe o busca por el apellido.';
+                    li.textContent = TR('No hay nadie con ese nombre en la lista. Revisa cómo se escribe o busca por el apellido.');
                     lista.appendChild(li);
                     return;
                 }
@@ -76,14 +76,14 @@
                     if (x.mesa) partes.push(x.mesa);
                     partes.push(x.pases + (x.pases === 1 ? ' pase' : ' pases'));
                     if (x.estado === 'no_asiste') partes.push('dijo que no venía');
-                    else if (x.estado === 'pendiente') partes.push('no confirmó');
+                    else if (x.estado === 'pendiente') partes.push(TR('no confirmó'));
                     if (x.ingresaron) partes.push('entraron ' + x.ingresaron);
                     li.querySelector('small').textContent = partes.join(' · ');
                     const form = li.querySelector('form');
                     if (faltan <= 0) {
                         li.classList.add('dia-ya-entro');
                         const ok = document.createElement('span');
-                        ok.className = 'dia-check'; ok.textContent = '✓'; ok.setAttribute('aria-label', 'Ya entró completo');
+                        ok.className = 'dia-check'; ok.textContent = '✓'; ok.setAttribute('aria-label', TR('Ya entró completo'));
                         form.replaceWith(ok);
                     } else {
                         form.querySelector('[name=invitado_id]').value = x.id;
@@ -149,9 +149,9 @@
                     const r = await fetch(vivo.dataset.diaVivo, { headers: { Accept: 'application/json' }, credentials: 'same-origin' });
                     const d = await r.json();
                     if (d.version && d.version !== vivo.dataset.version) { location.reload(); return; }
-                    if (estado) estado.textContent = 'Actualizado a las ' + d.hora + '. Se actualiza solo cada 20 segundos.';
+                    if (estado) estado.textContent = TR('Actualizado a las ') + d.hora + '. Se actualiza solo cada 20 segundos.';
                 } catch (e) {
-                    if (estado) estado.textContent = 'Sin conexión. Se vuelve a intentar en 20 segundos.';
+                    if (estado) estado.textContent = TR('Sin conexión. Se vuelve a intentar en 20 segundos.');
                 }
             }, 20000);
         }

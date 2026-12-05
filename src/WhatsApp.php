@@ -28,9 +28,19 @@ final class WhatsApp
         return strlen($d) >= 10 ? $d : null;       // número de otro país
     }
 
-    public static function enlace(?string $telefono, string $mensaje): ?string
+    /** Idioma del cliente final del negocio (negocios.idioma_publico: es o en). Los mensajes a clientes salen en ese idioma. */
+    public static function idiomaCliente(): string
+    {
+        $u = function_exists('usuario') ? usuario() : null;
+        return (($u['idioma_publico'] ?? 'es') === 'en') ? 'en' : 'es';
+    }
+
+    public static function enlace(?string $telefono, string $mensaje, ?string $idioma = null): ?string
     {
         $n = self::normalizarTelefono($telefono);
+        if ($n !== null && function_exists('tukan_tr')) {
+            $mensaje = tukan_tr($mensaje, $idioma ?? self::idiomaCliente());   // Idiomas v2: texto al cliente en SU idioma
+        }
         return $n === null ? null : 'https://wa.me/' . $n . '?text=' . rawurlencode($mensaje);
     }
 

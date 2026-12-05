@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const impuesto = Math.round(base * iva) / 100;
             if (totalEl) {
                 totalEl.hidden = sub <= 0;
-                totalEl.textContent = 'Subtotal ' + dinero(sub) + ' · IVA ' + dinero(impuesto) + ' · Total ' + dinero(sub + impuesto);
+                totalEl.textContent = TR('Subtotal ') + dinero(sub) + TR(' · IVA ') + dinero(impuesto) + TR(' · Total ') + dinero(sub + impuesto);
             }
         };
         caja.addEventListener('input', calcular);
@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let espera = null, pedido = 0;
     const sumar = () => {
         const t = pesos.reduce((a, n) => a + (parseInt(form.elements[n].value, 10) || 0), 0);
-        suma.textContent = t === 100 ? '✓ Suman 100 %' : 'Suman ' + t + ' %: deben sumar 100 %';
+        suma.textContent = t === 100 ? TR('✓ Suman 100 %') : TR('Suman ') + t + TR(' %: deben sumar 100 %');
         suma.classList.toggle('pv-suma-ok', t === 100);
         suma.classList.toggle('pv-suma-mal', t !== 100);
         return t;
@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const j = await r.json();
             if (n !== pedido) return;   // llegó una respuesta vieja
             if (j.ok) { vista.innerHTML = j.html; error.hidden = true; }
-            else { error.textContent = j.error || 'Revisa los valores.'; error.hidden = false; }
+            else { error.textContent = j.error || TR('Revisa los valores.'); error.hidden = false; }
         } catch (e) { /* sin conexión: queda el botón "Ver cómo quedaría" */ }
     };
     form.addEventListener('input', () => {

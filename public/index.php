@@ -8,6 +8,7 @@ if (parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) === '/.we
     \TuRenta\AppAndroid::responder();
 }
 require dirname(__DIR__) . '/app/bootstrap.php';
+tukan_avisos_iniciar();   // Avisos de Tukán: atiende ?tukan_avisos=lista|evento (JSON) y termina; va ANTES del idioma para que no se traduzca
 
 /*
  * Rutas de TuRenta: /?r=<ruta>. Cada ruta es un archivo app/paginas/<ruta>.php

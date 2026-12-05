@@ -44,7 +44,8 @@ $pendientes = array_values(array_filter($pedidosModulos, fn($s) => $s['estado'] 
                     $precioExtra = $me['precio_por_extra'][$id] ?? $m['precio_mensual'];
                     $nota = $delPlan ? ($encendido ? 'Del plan' : 'Quitado · −' . dinero($m['precio_mensual']))
                         : ($encendido ? ($elegido ? 'Elegido · incluido en el plan' : 'Extra · +' . dinero($precioExtra)) : '+' . dinero($m['precio_mensual']));
-                    if (Modulos::porCotizacion($m) && !$delPlan) $nota = $encendido ? 'Extra · por cotización (ponlo en el precio acordado)' : 'Por cotización';
+                    if (in_array($id, Modulos::INCLUIDOS_EN_TODOS, true)) $nota = $encendido ? 'Incluido en todos los planes · sin precio' : 'Apagado para este negocio · sin precio';
+                    elseif (Modulos::porCotizacion($m) && !$delPlan) $nota = $encendido ? 'Extra · por cotización (ponlo en el precio acordado)' : 'Por cotización';
                     $dep = $m['depende_de'] ? 'Necesita: ' . implode(', ', array_map([Modulos::class, 'nombre'], $m['depende_de'])) : ''; ?>
                     <label class="adm-mod-item <?= $encendido ? 'on' : '' ?>">
                         <input type="checkbox" class="interruptor" name="modulo[<?= e($id) ?>]" value="1" <?= $encendido ? 'checked' : '' ?>

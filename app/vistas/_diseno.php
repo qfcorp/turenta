@@ -115,6 +115,9 @@ $modulosJs = glob(RAIZ . '/public/assets/mod_*.js') ?: [];
 <?php endif; ?>
 
 <main class="principal" id="contenido">
+    <?php $campanitaTukan = $u ? tukan_avisos_html() : ''; if ($campanitaTukan !== ''): /* Avisos de Tukán: campanita 🔔 solo para administradores */ ?>
+        <div class="no-imprimir" style="display:flex;justify-content:flex-end;margin:0 0 4px"><?= $campanitaTukan ?></div>
+    <?php endif; ?>
     <?php if ($diasPrueba !== null && $diasPrueba >= 0): ?>
         <p class="franja-prueba no-imprimir">
             Demo: <?= $diasPrueba === 0 ? 'termina hoy' : "te quedan $diasPrueba " . ($diasPrueba === 1 ? 'día' : 'días') ?>.

@@ -3253,3 +3253,16 @@ y pégalos aquí
 ✓ Suman 100 %
 ✨ ¡Hola, {nombre}! ✨
 ⟲ Girar
+Entendido
+No mostrar más
+Urgente
+Novedad
+Promoción
+Recordatorio
+No tienes avisos.
+Marcar todo como leído
+Aviso nuevo
+Aviso urgente sin leer
+Ver aviso
+Avisos de Tukán
+Las novedades, promociones y recordatorios de Tukán Software llegan a los administradores en una ventana al entrar (una por día) y en la campanita. Va en todos los planes; se puede apagar.

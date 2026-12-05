@@ -26,6 +26,7 @@ if (es_post()) {
         } elseif (($_POST['accion'] ?? '') === 'catalogo') {   // Anexo B: precio, descripción y orden de cada módulo y qué trae cada plan
             $mods = [];
             foreach (TuRenta\Modulos::CATALOGO as $mid => $_) {
+                if (in_array($mid, TuRenta\Modulos::INCLUIDOS_EN_TODOS, true)) continue;   // Avisos de Tukán: sin precio, en todos los planes (no se edita aquí)
                 $mods[$mid] = ['precio_mensual' => (string) ($_POST['precio'][$mid] ?? ''), 'descripcion' => (string) ($_POST['descripcion'][$mid] ?? ''),
                                'orden' => (string) ($_POST['orden'][$mid] ?? '0')];
             }
@@ -54,6 +55,6 @@ $a = $planes->ajustes();
 $tabla = [];
 foreach ($lista as $p) foreach (array_keys(Planes::PERIODOS_NOMBRE) as $per) $tabla[$p['codigo']][$per] = $planes->cotizar($p['codigo'], $per);
 $registro = (new TuRenta\PanelTukan(db()))->registro(null, 40);
-$catalogo = modulos()->catalogo();
+$catalogo = TuRenta\Modulos::aLaVenta(modulos()->catalogo());   // sin Avisos de Tukán
 $planesModulos = modulos()->planes();
 vista_admin('admin_planes', compact('lista', 'a', 'tabla', 'registro', 'catalogo', 'planesModulos'), 'Planes y precios · Panel Tukán');

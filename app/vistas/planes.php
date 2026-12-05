@@ -13,7 +13,7 @@ $ahorro = function (array $c, array $mensual): int {
     $normal = $mensual['monto'] * $c['meses_recibidos'];
     return $normal > 0 ? (int) round(($normal - $c['monto']) * 100 / $normal) : 0;
 };
-$encendidos = count($me['pagados']);
+$encendidos = count(array_diff($me['pagados'], Modulos::INCLUIDOS_EN_TODOS));   // Avisos de Tukán va en todos los planes: no cuenta
 // App de Google Play (docs/GOOGLE_PLAY.md): sin precios del software, sin «Pedir cotización», sin «Pagar» ni WhatsApp de ventas.
 // Se ve el plan, su estado, los módulos encendidos y se pueden elegir los módulos incluidos en el plan (no cuesta nada más).
 $enApp = en_app_android();
@@ -133,11 +133,11 @@ $enApp = en_app_android();
             <div class="mp-plan <?= $pl['codigo'] === $u['plan_codigo'] ? 'actual' : '' ?>">
                 <h3>Plan <?= e($pl['nombre']) ?><?= $pl['codigo'] === $u['plan_codigo'] ? ' <small class="suave">(el tuyo)</small>' : '' ?></h3>
                 <p><?= $pm['todos'] ? 'Todos los módulos' . (in_array('asistente_ia', $pm['modulos'], true) ? ', con el Asistente IA' : '')
-                       : ($pm['modulos_elegir'] > 0 ? 'La base + ' . ($pm['modulos'] ? count($pm['modulos']) . ' módulos + ' : '') . $pm['modulos_elegir'] . ' módulos que tú eliges' : count($pm['modulos']) . ' módulos') ?><?= $pl['codigo'] === $u['plan_codigo'] ? '' : ' · precio por cotización' ?></p>
+                       : ($pm['modulos_elegir'] > 0 ? 'La base + ' . (array_diff($pm['modulos'], Modulos::INCLUIDOS_EN_TODOS) ? count(array_diff($pm['modulos'], Modulos::INCLUIDOS_EN_TODOS)) . ' módulos + ' : '') . $pm['modulos_elegir'] . ' módulos que tú eliges' : count(array_diff($pm['modulos'], Modulos::INCLUIDOS_EN_TODOS)) . ' módulos') ?><?= $pl['codigo'] === $u['plan_codigo'] ? '' : ' · precio por cotización' ?></p>
                 <p><?= $pl['max_espacios'] ? 'Hasta ' . (int) $pl['max_espacios'] . ' espacios' : 'Espacios sin límite' ?> · <?= $pl['max_usuarios'] ? 'hasta ' . (int) $pl['max_usuarios'] . ' usuarios' : 'usuarios sin límite' ?></p>
                 <p><?= e($pl['descripcion'] ?? '') ?></p>
                 <?php if ($pl['codigo'] !== $u['plan_codigo']): ?>
-                    <?php $faltanPlan = array_diff($pm['todos'] ? array_keys($catalogo) : $pm['modulos'], $me['pagados']); ?>
+                    <?php $faltanPlan = array_diff($pm['todos'] ? array_keys($catalogo) : array_diff($pm['modulos'], Modulos::INCLUIDOS_EN_TODOS), $me['pagados']); ?>
                     <?php if ($faltanPlan): ?>
                         <form method="post"><?= campo_csrf() ?><input type="hidden" name="accion" value="pedir_plan"><input type="hidden" name="plan" value="<?= e($pl['codigo']) ?>">
                             <button class="boton boton-claro boton-chico" type="submit">Pedir cotización</button></form>

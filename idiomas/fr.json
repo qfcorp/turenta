@@ -548,5 +548,18 @@
 "Últimos movimientos del panel": "Dernières actions du panneau",
 "Últimos registrados": "Derniers enregistrés",
 "Últimos {n} meses": "{n} derniers mois",
-"— Elegir —": "— Choisir —"
+"— Elegir —": "— Choisir —",
+ "Entendido": "Compris",
+ "No mostrar más": "Ne plus afficher",
+ "Urgente": "Urgent",
+ "Novedad": "Nouveauté",
+ "Promoción": "Promotion",
+ "Recordatorio": "Rappel",
+ "No tienes avisos.": "Vous n'avez aucune alerte.",
+ "Marcar todo como leído": "Tout marquer comme lu",
+ "Aviso nuevo": "Nouvelle alerte",
+ "Aviso urgente sin leer": "Alerte urgente non lue",
+ "Ver aviso": "Voir l'alerte",
+ "Avisos de Tukán": "Avis de Tukán",
+ "Las novedades, promociones y recordatorios de Tukán Software llegan a los administradores en una ventana al entrar (una por día) y en la campanita. Va en todos los planes; se puede apagar.": "Les nouveautés, promotions et rappels de Tukán Software arrivent aux administrateurs dans une fenêtre à la connexion (une par jour) et dans la cloche. Il est inclus dans tous les forfaits ; on peut le désactiver."
 }

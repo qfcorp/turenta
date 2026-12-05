@@ -27,4 +27,4 @@ if (es_post()) {
         }
     }
 }
-vista('registro', ['errores' => $errores, 'd' => $d, 'listo' => $listo, 'catalogo' => modulos()->catalogo()], 'Solicitar demo · TuRenta');
+vista('registro', ['errores' => $errores, 'd' => $d, 'listo' => $listo, 'catalogo' => \TuRenta\Modulos::aLaVenta(modulos()->catalogo())], 'Solicitar demo · TuRenta');

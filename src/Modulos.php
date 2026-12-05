@@ -68,6 +68,9 @@ final class Modulos
         'exportar' => ['Exportar a Excel y Google Calendar', '📤', 'Descarga eventos, cobros y reportes para Excel y ve tus eventos en Google Calendar.', 3.0, [], 'conexiones'],
         // Incluido en Completo. En Básico es un extra de $5 al mes que no cuenta entre los 3 módulos a elegir (migración 112).
         'asistente_ia' => ['Asistente IA', '✨', 'Lee fotos de documentos y llena los datos por usted, y responde las dudas al instante. Arma la cotización a partir del mensaje de WhatsApp del cliente.', 5.0, [], 'extras'],
+        // Avisos de Tukán (4 dic 2026): lo que Dimitry escribe en el Panel Tukán Central llega a los administradores (ventana al entrar + campanita).
+        // Sin precio, en todos los planes (INCLUIDOS_EN_TODOS), no se vende; se apaga por negocio. No es «Avisos por Telegram» (telegram).
+        'avisos_tukan' => ['Avisos de Tukán', '🔔', 'Las novedades, promociones y recordatorios de Tukán Software llegan a los administradores en una ventana al entrar (una por día) y en la campanita. Va en todos los planes; se puede apagar.', 0.0, [], 'extras'],
     ];
 
     /**
@@ -83,6 +86,13 @@ final class Modulos
      * precio del catálogo (Asistente IA $5 al mes).
      */
     public const FUERA_DEL_CUPO = ['asistente_ia'];
+
+    /**
+     * Módulos que TODO plan trae (aunque su lista de módulos esté vacía o nombre solo unos pocos), sin precio y sin ser «extra»:
+     * no se ofrecen a la venta ni cuentan entre los que elige el cliente; se pueden apagar por negocio desde el Panel Tukán
+     * (entonces cuentan como «quitados»). Avisos de Tukán (4 dic 2026).
+     */
+    public const INCLUIDOS_EN_TODOS = ['avisos_tukan'];
 
     /**
      * Módulo de cada ruta de public/index.php ('' = base: la tienen todos). Toda ruta debe estar aquí (lo revisa una prueba).
@@ -178,6 +188,12 @@ final class Modulos
         return array_values(array_intersect(array_keys(self::CATALOGO), $ids));
     }
 
+    /** El catálogo SIN los módulos que todo plan trae (Avisos de Tukán): lo que se ofrece, se elige y se compara al vender. */
+    public static function aLaVenta(array $catalogo): array
+    {
+        return array_diff_key($catalogo, array_flip(self::INCLUIDOS_EN_TODOS));
+    }
+
     /** Los módulos que trae "*" (todos menos los que son solo a pedido). */
     public static function todos(): array
     {
@@ -234,8 +250,10 @@ final class Modulos
         if ($this->planesCache !== null) return $this->planesCache;
         $r = [];
         foreach ($this->db->query('SELECT codigo, nombre, precio_mensual, modulos, modulos_elegir, precio_modulo_extra FROM planes ORDER BY precio_mensual, codigo')->fetchAll() as $p) {
+            // los INCLUIDOS_EN_TODOS (Avisos de Tukán) van en TODO plan, aunque su lista sea corta o vacía
+            $csv = trim((string) $p['modulos']);
             $r[$p['codigo']] = ['codigo' => (string) $p['codigo'], 'nombre' => (string) $p['nombre'], 'precio_mensual' => round((float) $p['precio_mensual'], 2),
-                                'modulos' => self::parse($p['modulos']), 'todos' => str_starts_with(trim((string) $p['modulos']), '*'),
+                                'modulos' => self::parse($csv === '*' ? $csv : $csv . ',' . implode(',', self::INCLUIDOS_EN_TODOS)), 'todos' => str_starts_with(trim((string) $p['modulos']), '*'),
                                 'modulos_elegir' => max(0, (int) $p['modulos_elegir']),
                                 'precio_modulo_extra' => $p['precio_modulo_extra'] === null ? null : round((float) $p['precio_modulo_extra'], 2)];
         }
@@ -465,7 +483,7 @@ final class Modulos
             } else {
                 if (!is_array($ids)) throw new RuntimeException('Los módulos del plan ' . $actuales[$codigo]['nombre'] . ' no son válidos.');
                 foreach ($ids as $m) if (!is_string($m) || !self::existe($m)) throw new RuntimeException('Ese módulo no existe: ' . (is_string($m) ? mb_substr($m, 0, 30) : '?') . '.');
-                $ids = self::conDependencias($ids);
+                $ids = self::conDependencias(array_merge($ids, self::INCLUIDOS_EN_TODOS));
                 $valor = self::csvPlan($ids);
             }
             $antes = self::csvPlan($actuales[$codigo]['modulos']);

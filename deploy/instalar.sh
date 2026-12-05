@@ -41,6 +41,9 @@ fi
 sudo mkdir -p "$BORRADOS" && sudo chown -R www-data:www-data "$BORRADOS" && sudo chmod 700 "$BORRADOS" \
   && { [ "$BORRADOS" != "$APP/respaldos/borrados" ] || { sudo chown www-data:www-data "$APP/respaldos" && sudo chmod 700 "$APP/respaldos"; }; } \
   && echo "   carpeta de copias de borrados: $BORRADOS (solo www-data)" || echo "   AVISO: no se pudo preparar $BORRADOS"
+# Avisos de Tukán (la copia de los avisos y lo que ya leyó cada administrador): fuera de public/, solo www-data
+sudo mkdir -p "$APP/datos/avisos" && sudo chown -R www-data:www-data "$APP/datos" && sudo chmod -R 750 "$APP/datos" \
+  && echo "   avisos de Tukán: $APP/datos/avisos (solo www-data)" || echo "   AVISO: no se pudo preparar $APP/datos/avisos"
 sudo chown "$YO":www-data "$APP/config" && sudo chmod 750 "$APP/config"
 chmod +x "$APP/deploy/respaldo.sh" "$APP/deploy/conectar_central.sh" 2>/dev/null || true
 

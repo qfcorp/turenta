@@ -46,7 +46,7 @@ titulo('2. Planes = base + módulos (migración 098): cada plan conserva lo que 
 $pl = $mods->planes();
 check('Tres planes: Esencial, Salón, Quinta', ['esencial', 'salon', 'quinta'], array_keys($pl));
 check('Precios base', [19.0, 39.0, 69.0], array_column($pl, 'precio_mensual'));
-check('Esencial: solo la base', [], $pl['esencial']['modulos']);
+check('Esencial: solo la base (y Avisos de Tukán, que va en todos los planes)', ['avisos_tukan'], $pl['esencial']['modulos']);
 check('Plan más caro: todos ("*") + el Asistente IA incluido (migración 111: "*,asistente_ia")', [true, array_keys(Modulos::CATALOGO), '*,asistente_ia'],
       [$pl['quinta']['todos'], $pl['quinta']['modulos'], $db->query("SELECT modulos FROM planes WHERE codigo = 'quinta'")->fetchColumn()]);
 $db->exec(file_get_contents(RAIZ . '/db/migraciones/111_asistente_ia_plan.sql'));
@@ -54,7 +54,7 @@ check('La migración 111 se puede correr otra vez (no lo repite)', '*,asistente_
 check('parse("*,asistente_ia") = todos + el Asistente IA; csvPlan lo vuelve a armar', [array_keys(Modulos::CATALOGO), '*,asistente_ia', '*'],
       [Modulos::parse('*,asistente_ia'), Modulos::csvPlan(array_keys(Modulos::CATALOGO)), Modulos::csvPlan($todos)]);
 check('Salón = lo que tenía antes (todo menos lo que era solo de Quinta)',
-      ['paquetes', 'contratos', 'portal_cliente', 'cobros_linea', 'cuestionarios', 'proveedores', 'incidencias', 'metas', 'telegram', 'exportar'], $pl['salon']['modulos']);
+      ['paquetes', 'contratos', 'portal_cliente', 'cobros_linea', 'cuestionarios', 'proveedores', 'incidencias', 'metas', 'telegram', 'exportar', 'avisos_tukan'], $pl['salon']['modulos']);
 check('Salón NO tiene lo que era de Quinta', [], array_values(array_intersect($pl['salon']['modulos'], ['dia_evento', 'invitados', 'plano', 'mobiliario', 'boda_vivo', 'portal_proveedor'])));
 $sql = file_get_contents(RAIZ . '/db/migraciones/098_modulos.sql');
 $db->exec($sql);
@@ -67,14 +67,14 @@ titulo('3. Módulos de un negocio y precio al mes');
 [$nS, $uS] = negocio_prueba($db, 'salon', 'Salón Módulos');
 [$nE, $uE] = negocio_prueba($db, 'esencial', 'Local Esencial');
 check('Demo: todos los módulos encendidos (aunque sea Esencial)', [$todos, true, true], [$mods->activos($nE), $mods->estado($nE)['demo'], $mods->estado($nE)['demo_todos']]);
-check('Demo de Esencial: lo que tendrá al pagar = solo la base', [], $mods->estado($nE)['pagados']);
+check('Demo de Esencial: lo que tendrá al pagar = solo la base (y Avisos de Tukán)', ['avisos_tukan'], $mods->estado($nE)['pagados']);
 $pagado($nS, 'salon');
 $pagado($nQ, 'quinta');
 $pagado($nE, 'esencial');
 $eS = $mods->estado($nS);
 check('Salón pagado: activos = los del plan', $pl['salon']['modulos'], $eS['activos']);
 check('Salón: precio = plan', [39.0, 0.0, 0.0, null, 39.0], [$eS['precio_plan'], $eS['precio_extra'], $eS['descuento'], $eS['precio_acordado'], $eS['mensual']]);
-check('Esencial pagado: ningún módulo', [], $mods->activos($nE));
+check('Esencial pagado: ningún módulo (solo Avisos de Tukán, que va en todos)', ['avisos_tukan'], $mods->activos($nE));
 check('modulo_activo: base siempre, módulo según el plan', [true, true, false], [$mods->activo($nS, ''), $mods->activo($nS, 'contratos'), $mods->activo($nS, 'invitados')]);
 $r = $mods->cambiar($nS, ['invitados', 'boda_vivo'], ['metas']);
 check('Encender boda en vivo enciende también el día del evento (y lo dice)', [['dia_evento'], true],
@@ -235,9 +235,9 @@ check('capacidades: acción modulos, operaciones nuevas, tipos nuevos, revisión
       [in_array('modulos', $cap['acciones'], true), in_array('cambiar_modulos', $cap['ejecutar'], true), in_array('guardar_modulos', $cap['ejecutar'], true),
        in_array('cambio_modulos', $cap['tipos_solicitud'], true), in_array('demo_pedida', $cap['tipos_solicitud'], true), $cap['revision'], $cap['registro_abierto']]);
 $m = $pedir('modulos')[1];
-check('modulos: base, 17 módulos con sus campos y 3 planes', [true, 17, ['id', 'nombre', 'icono', 'descripcion', 'precio_mensual', 'depende_de', 'grupo', 'grupo_nombre', 'orden'], 3],
+check('modulos: base, 18 módulos con sus campos y 3 planes', [true, 18, ['id', 'nombre', 'icono', 'descripcion', 'precio_mensual', 'depende_de', 'grupo', 'grupo_nombre', 'orden'], 3],
       [count($m['base']) > 5, count($m['modulos']), array_keys($m['modulos'][0]), count($m['planes'])]);
-check('modulos: el plan Salón trae sus 10 módulos', 10, count(array_column($m['planes'], null, 'codigo')['salon']['modulos']));
+check('modulos: el plan Salón trae sus 10 módulos y Avisos de Tukán', 11, count(array_column($m['planes'], null, 'codigo')['salon']['modulos']));
 $c = $pedir('cliente', ['id' => (string) $nS])[1]['cliente'];
 check('cliente.modulos con la forma de B.2 (+ módulos a elegir de la migración 112)', ['del_plan', 'extra', 'quitados', 'activos', 'pagados', 'precio_plan', 'precio_extra', 'descuento', 'precio_acordado', 'mensual', 'demo', 'demo_todos',
                                                      'modulos_elegir', 'elegidos', 'por_elegir', 'precio_por_extra'],
@@ -292,9 +292,9 @@ check('Rechazar otra vez algo ya rechazado: sin cambios; aprobarlo → 409', [tr
       $ej('atender_solicitud', ['solicitud_id' => "cambio_modulos:$pid2", 'resultado' => 'atendida'])[0]]);
 // guardar_modulos
 $r = $ej('guardar_modulos', ['modulos' => [['id' => 'plano', 'precio_mensual' => 7.5, 'descripcion' => 'Plano nuevo']], 'planes' => ['esencial' => ['paquetes']]]);
-check('guardar_modulos: precio, descripción y módulos del plan', [200, 7.5, 'Plano nuevo', ['paquetes']],
+check('guardar_modulos: precio, descripción y módulos del plan', [200, 7.5, 'Plano nuevo', ['paquetes', 'avisos_tukan']],
       [$r[0], (new Modulos($db))->catalogo()['plano']['precio_mensual'], (new Modulos($db))->catalogo()['plano']['descripcion'], (new Modulos($db))->planes()['esencial']['modulos']]);
-check('guardar_modulos: el plan con dependencias completas', ['portal_cliente', 'cobros_linea'], (function () use ($ej, $db) {
+check('guardar_modulos: el plan con dependencias completas (y Avisos de Tukán)', ['portal_cliente', 'cobros_linea', 'avisos_tukan'], (function () use ($ej, $db) {
     $ej('guardar_modulos', ['planes' => ['esencial' => ['cobros_linea']]]);
     return (new Modulos($db))->planes()['esencial']['modulos'];
 })());

@@ -40,6 +40,27 @@ tukan_idioma_config([
     'faltantes' => getenv('IDIOMA_FALTANTES') ?: null,   // SOLO en pruebas
 ]);
 
+// Avisos de Tukán (4 dic 2026): copia sin cambios de tukan-central/compartido/tukan_avisos.php (guía: compartido/LEEME_AVISOS.md).
+// Solo los ADMINISTRADORES (el dueño y los administradores) de un negocio real ven los avisos que Dimitry escribe en el Panel Tukán Central:
+// una ventana al entrar (máximo una por día) y la campanita 🔔. No los ven: el resto de roles, el súper usuario mirando un negocio,
+// la cuenta de ejemplo del revisor de Google ni la app de Google Play (ahí no hay promociones del software). El módulo «avisos_tukan»
+// (sin precio, en todos los planes) se apaga por negocio desde el Panel. Si el Panel no contesta todo sigue igual (lo consulta el JavaScript).
+require_once __DIR__ . '/../src/tukan_avisos.php';
+tukan_avisos_config([
+    'dir'     => getenv('TURENTA_AVISOS') ?: dirname(__DIR__) . '/datos/avisos',   // fuera de public/, con permiso de escribir (deploy/instalar.sh la crea)
+    'admin'   => function (): ?array {
+        if (empty($_SESSION['usuario_id']) || !empty($_SESSION['admin_viendo']) || en_app_android()) return null;
+        $u = usuario();
+        if (!$u || !es_admin_total($u) || \TuRenta\DemoGoogle::esRevisor($u) || ($u['negocio'] ?? '') === \TuRenta\DemoGoogle::NEGOCIO) return null;
+        return ['id' => (string) $u['id'], 'nombre' => (string) $u['nombre']];
+    },
+    'cliente' => function (): ?array {
+        $u = usuario();
+        return $u ? ['ref' => (string) $u['negocio_id'], 'plan' => (string) $u['plan_codigo']] : null;
+    },
+    'activo'  => fn(): bool => ($u = usuario()) !== null && modulo_activo($u, 'avisos_tukan'),   // el módulo por negocio (sin precio, en todos los planes)
+]);
+
 // 2) Cargar clases de src/ y librerías de composer (TCPDF para los PDF)
 spl_autoload_register(function (string $clase): void {
     if (str_starts_with($clase, 'TuRenta\\')) {

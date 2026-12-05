@@ -10,6 +10,9 @@ vendor/
 # Archivos subidos por los negocios (fotos, comprobantes, firmas)
 uploads/
 
+# Avisos de Tukán: copia local y lo leído por cada administrador (tukan_avisos.php)
+datos/
+
 # Copias de respaldo
 *.bak
 *.bak_*

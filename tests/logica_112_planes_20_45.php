@@ -25,7 +25,7 @@ titulo('1. Instalación nueva: solo Básico ($20, 3 a elegir, $5 cada uno más) 
 $pl = $mods->planes();
 check('Dos planes: esencial (Básico) y quinta (Completo); el plan del medio ya no existe', [['esencial', 'quinta'], 'Básico', 'Completo', 0],
       [array_keys($pl), $pl['esencial']['nombre'], $pl['quinta']['nombre'], $cuenta("SELECT count(*) FROM planes WHERE codigo = 'salon'")]);
-check('Básico: $20, solo la base, 3 módulos a elegir y $5 cada uno más', [20.0, [], 3, 5.0],
+check('Básico: $20, la base + Avisos de Tukán (va en todos los planes), 3 módulos a elegir y $5 cada uno más', [20.0, ['avisos_tukan'], 3, 5.0],
       [$pl['esencial']['precio_mensual'], $pl['esencial']['modulos'], $pl['esencial']['modulos_elegir'], $pl['esencial']['precio_modulo_extra']]);
 check('Completo: $45, todos los módulos con el Asistente IA, sin módulos a elegir', [45.0, array_keys(Modulos::CATALOGO), 0, null, '*,asistente_ia'],
       [$pl['quinta']['precio_mensual'], $pl['quinta']['modulos'], $pl['quinta']['modulos_elegir'], $pl['quinta']['precio_modulo_extra'],
@@ -59,7 +59,7 @@ $pl = $mods->planes();
 check('Después: solo Básico $20 y Completo $45', [['esencial', 'quinta'], 20.0, 45.0, 'Básico', 'Completo'],
       [array_keys($pl), $pl['esencial']['precio_mensual'], $pl['quinta']['precio_mensual'], $pl['esencial']['nombre'], $pl['quinta']['nombre']]);
 $e = $mods->estado($nEsPaga);
-check('Quien pagaba Esencial conserva el módulo de su plan: pasa a ser uno de sus 3 elegidos (sigue en $20)', [['paquetes'], ['paquetes'], 2, 20.0, []],
+check('Quien pagaba Esencial conserva el módulo de su plan: pasa a ser uno de sus 3 elegidos (sigue en $20)', [['paquetes', 'avisos_tukan'], ['paquetes'], 2, 20.0, ['avisos_tukan']],
       [$e['pagados'], $e['elegidos'], $e['por_elegir'], $e['mensual'], $e['del_plan']]);
 check('Una demo de Esencial no recibe extras (sigue con todo encendido)', '', (string) $valor("SELECT modulos_extra FROM negocios WHERE id = $nEsDemo"));
 check('El negocio del Salón pasa a Completo, con su pago', ['quinta', 'quinta'],

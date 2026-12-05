@@ -230,3 +230,11 @@ Regla de Dimi: "todos los programas deben ser modulares para encender o apagar l
 - Código nuevo: `src/TukanCentralLectura.php` (modular: otras lecturas se agregan ahí y en `OPERACIONES`); en `src/TukanCentralV2.php` solo el gancho en `ejecutar` y `ejecutarLectura`.
 - Pruebas: `tests/logica_96b_central_lectura.php` (40 comprobaciones: filtros, rangos, mensajes ≤ 3500 y ≤ 6, aislamiento entre negocios, rechazos y huella de TODAS las tablas sin cambios) y `tests/web_96b_central_lectura.sh` (HTTP firmado contra el sitio de prueba). Suite de lógica completa: sin fallas nuevas (quedan 4 de antes, iguales sin este cambio: exportar clientes, cobrado del mes, ficha del último mes y devengado del mes que viene; dependen de la fecha del día).
 - Falta: que el bot de soporte (TuWhatsApp) pida esta operación; el manual de usuario no cambia (es del conector, no de la pantalla).
+
+## 5 dic 2026 · Idiomas por usuario (es, en, fr, pt, it)
+- Hecho: Tukán Idiomas v2 (`src/tukan_idiomas.php`, copia sin cambios); migración `202_idioma.sql` (`usuarios.idioma`); `idioma_iniciar()` en `vista()`, `vista_admin()` y `vista_publica()`; botón 🌐 en menú, entrar, panel Tukán y páginas públicas; campo Idioma en Mi cuenta; fechas, meses y dinero por idioma; WhatsApp al cliente traducido; `TR()` en JavaScript (`idiomas/js.txt`).
+- La reserva y el portal en inglés para EE.UU. (`vista_publica_en`) siguen escritos a mano y no pasan por el traductor.
+- Diccionarios: inglés con las pantallas del sistema recorridas (ver `docs/IDIOMAS.md`); francés, portugués e italiano solo con lo que ya estaba en la memoria de traducción de otros programas.
+- Falta: traducir al inglés las pantallas menos usadas (`idiomas/claves.txt` vs `idiomas/en.json`), los PDF (cotización, contrato, hoja del evento) y los correos al cliente; completar fr/pt/it.
+- Pruebas: `tests/logica_202_idiomas.php` (21 comprobaciones). El resto de la suite queda igual (10 fallas de antes por el entorno, sin este cambio).
+- Servidor: la migración 202 se aplica sola con `deploy/instalar.sh`.

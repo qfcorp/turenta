@@ -207,6 +207,9 @@ Tareas: vencer cotizaciones, avisar fechas retenidas que se liberan, cuotas por 
 
 Telegram (opcional) en `config/.env`: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME` y `TELEGRAM_WEBHOOK_SECRET` (obligatorio si se usa el webhook).
 
+## Idiomas (español, inglés, francés, portugués e italiano)
+El idioma es por usuario (`usuarios.idioma`, migración 202) con Tukán Idiomas v2 (`src/tukan_idiomas.php`); botón 🌐 en todos los diseños y campo «Idioma» en Mi cuenta. Diccionarios en `idiomas/`, armados con `php bin/idiomas.php`. Cómo agregar textos y estado de cada idioma: `docs/IDIOMAS.md`.
+
 ## Pruebas (entorno simulado)
 Solo en bases de prueba (se borran y se vuelven a crear):
 

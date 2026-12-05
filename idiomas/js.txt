@@ -1,0 +1,50 @@
+¡Copiado!
+Suma: 
+ ✓ igual al valor del evento
+ · faltan 
+ · sobran 
+Su tarifa: 
+No hay nadie con ese nombre en la lista. Revisa cómo se escribe o busca por el apellido.
+no confirmó
+Ya entró completo
+Actualizado a las 
+Sin conexión. Se vuelve a intentar en 20 segundos.
+Ganas 
+ por cada uno · margen 
+Escribe el porcentaje para ver cómo quedan los precios.
+Ejemplo: 
+ · 0 % IVA
+✓ agregado
+Ocultar
+Ver
+Plano del salón: 
+Cerrar
+persona sentada
+personas sentadas
+Menos 
+Más 
+Todavía no confirma
+ · por confirmar
+Colores de las mesas
+Todavía no hay invitados en la lista.
+Los puestos alcanzan justo para los invitados esperados.
+Guardando…
+Guardado ✓ 
+No se pudo guardar.
+Sin conexión: tus cambios se guardan cuando vuelvas a tener internet.
+Cambios sin guardar…
+Subtotal 
+ · IVA 
+ · Total 
+✓ Suman 100 %
+Suman 
+ %: deben sumar 100 %
+Revisa los valores.
+de pie
+✓ Libre: no hay otros eventos en ese espacio a esa hora.
+Libre
+Por confirmar
+Ocupada
+Elige una fecha.
+Buscando…
+No pudimos revisar la fecha. Intenta otra vez o escríbenos.

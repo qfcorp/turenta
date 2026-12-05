@@ -68,6 +68,9 @@ if (!in_array($ruta, array_merge($publicas, $privadas, $deAdmin), true) || !is_f
 
 // Anexo A: las páginas públicas y portales de un negocio pausado dicen "temporalmente no disponible" (503);
 // las de un negocio en la papelera no existen (404). Cada página pública está en Papelera::RUTAS_PUBLICAS o PUBLICAS_SIN_NEGOCIO.
+// Avisos de Tukán: atiende los clics (?tukan_avisos=evento) y deja lista la configuración; solo el dueño y los administradores los ven
+avisos_tukan_iniciar();
+
 if (in_array($ruta, $publicas, true) && !in_array($ruta, \TuRenta\Papelera::PUBLICAS_SIN_NEGOCIO, true)) {
     $papelera = new \TuRenta\Papelera(db());
     $nidPublico = $papelera->negocioDeRuta($ruta, $_GET);

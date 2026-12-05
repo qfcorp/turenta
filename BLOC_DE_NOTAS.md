@@ -238,3 +238,10 @@ Regla de Dimi: "todos los programas deben ser modulares para encender o apagar l
 - Falta: traducir al inglés las pantallas menos usadas (`idiomas/claves.txt` vs `idiomas/en.json`), los PDF (cotización, contrato, hoja del evento) y los correos al cliente; completar fr/pt/it.
 - Pruebas: `tests/logica_202_idiomas.php` (21 comprobaciones). El resto de la suite queda igual (10 fallas de antes por el entorno, sin este cambio).
 - Servidor: la migración 202 se aplica sola con `deploy/instalar.sh`.
+
+## 5 dic 2026 — Avisos de Tukán conectados
+- Copia sin cambios de `tukan-central/compartido/tukan_avisos.php` en `src/tukan_avisos.php`. El dueño y los administradores ven la ventana del día, los urgentes y la campanita 🔔.
+- `app/bootstrap.php`: `avisos_tukan_iniciar()` (`es_admin` = `es_admin_total` y no súper viendo un negocio y no en la app de Android (`en_app_android()`); `cliente` = `negocio_id`; `plan` = `plan_codigo`). `public/index.php` la llama junto a `tukan_idioma_iniciar()`. `app/vistas/_diseno.php`: campanita arriba de cada pantalla y `tukan_avisos_html()` antes de `</body>`. El diseño del súper usuario (`_admin.php`) no lleva avisos.
+- No hay tablas ni variables nuevas. Sin módulo en el catálogo (gratis para todos); se apaga con `TUKAN_AVISOS=0`. No hay CSP en este programa.
+- Pruebas: `tests/web_150_avisos.sh` (dueño y administrador sí; vendedor, coordinador, consulta, sin sesión y app de Android no; urgente; Panel caído; apagado) con `tests/avisos_panel_simulado.php`.
+- Falta: en el servidor, `php src/tukan_avisos.php probar` después de desplegar.

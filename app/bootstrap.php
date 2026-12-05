@@ -334,6 +334,26 @@ tukan_idioma_config([
     'faltantes' => defined('IDIOMA_FALTANTES') ? IDIOMA_FALTANTES : (getenv('TURENTA_IDIOMA_FALTANTES') ?: null),
 ]);
 
+// 5) Avisos de Tukán (5 dic 2026): copia SIN CAMBIOS de tukan-central/compartido/tukan_avisos.php. Dimitry escribe un aviso en el Panel
+//    Tukán Central y le aparece al dueño y a los administradores del negocio al entrar (ventana, franja o campanita 🔔).
+//    Solo ven los avisos el dueño y los administradores (es_admin_total); no el súper usuario, ni los demás roles, ni la app de Android (Google Play)
+//    (Google Play: sin promociones ni precios del software dentro de la app). No necesita tablas. TUKAN_AVISOS=0 en config/.env lo apaga en el servidor.
+//    Se llama en public/index.php (avisos_tukan_iniciar, antes de armar la página) y el diseño de app/vistas/_diseno.php imprime la ventana y la campanita.
+require_once RAIZ . '/src/tukan_avisos.php';
+
+function avisos_tukan_iniciar(): void
+{
+    tukan_avisos_iniciar([
+        'es_admin' => function (): bool {
+            $u = usuario();
+            return $u !== null && es_admin_total($u) && empty($_SESSION['admin_viendo']) && !en_app_android();
+        },
+        'admin'    => fn () => ['id' => (string) (usuario()['id'] ?? ''), 'nombre' => (string) (usuario()['nombre'] ?? '')],
+        'cliente'  => fn () => (string) (usuario()['negocio_id'] ?? ''),   // el mismo id de cliente que usa el conector del Panel
+        'plan'     => fn () => (string) (usuario()['plan_codigo'] ?? ''),
+    ]);
+}
+
 /** Empieza a traducir la página del sistema al idioma del usuario (el guardado en su perfil manda sobre la cookie). */
 function idioma_iniciar(): void
 {

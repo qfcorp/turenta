@@ -114,6 +114,7 @@ $modulosJs = glob(RAIZ . '/public/assets/mod_*.js') ?: [];
 <?php endif; ?>
 
 <main class="principal" id="contenido">
+    <?php $campanaTk = tukan_avisos_campanita(); if ($campanaTk !== ''): ?><div class="no-imprimir" style="text-align:right"><?= $campanaTk ?></div><?php endif; ?>
     <?php if (!$u): ?><div class="selector-idioma" style="text-align:right"><?= tukan_idioma_selector() ?></div><?php endif; ?>
     <?php if ($diasPrueba !== null && $diasPrueba >= 0): ?>
         <p class="franja-prueba no-imprimir">
@@ -138,6 +139,7 @@ $modulosJs = glob(RAIZ . '/public/assets/mod_*.js') ?: [];
     <?php endforeach; ?>
     <?= $contenido ?>
 </main>
+<?= tukan_avisos_html() ?>
 <?= idioma_js() ?>
 <script src="/assets/app.js?v=<?= filemtime(RAIZ . '/public/assets/app.js') ?>" defer></script>
 <?php foreach ($modulosJs as $js): ?>

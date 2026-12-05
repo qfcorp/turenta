@@ -142,3 +142,10 @@ La hora queda retenida solo ese día; al pagar, la fecha se separa sola; si otro
 - **¿Dónde pregunto cómo se hace algo?** En **Más → Ayuda** (capítulo 19).
 - **¿Hace facturas electrónicas?** No; sí lee el XML de las facturas de tus proveedores.
 - **¿Cuánto cuesta?** Depende de los módulos: escríbenos y te mandamos la cotización.
+
+## Avisos de Tukán
+- Cuando Tukán tiene algo importante que contarte (una novedad, una promoción, un recordatorio o algo urgente) te aparece al entrar. **Solo lo ven el dueño y los administradores** del negocio; los demás usuarios no ven nada.
+- **Ventana al centro**: «Entendido» la cierra y «No mostrar más» no te la vuelve a mostrar. Sale **una sola vez al día**; lo demás queda en la campanita.
+- **Urgente**: la ventana no se cierra hasta que tocas «Ya lo leí».
+- **Campanita 🔔** (arriba a la derecha de cada pantalla) con el número de avisos sin leer; al abrirla ves todos los avisos vigentes. Un aviso puede traer una imagen, un botón con enlace y una fecha de vencimiento.
+- Los avisos no salen dentro de la app de Android (Google Play). No necesitas hacer nada para recibirlos ni se cobran.

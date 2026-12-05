@@ -2,7 +2,7 @@
 use TuRenta\Eventos;
 
 /** @var string $vistaCal @var int $anio @var int $mes @var array $espacios @var int $espacioId */
-$mesesLargos = ['', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+$mesesLargos = nombres_fecha('meses');
 $dispTexto = ['libre' => 'Libre', 'consulta' => 'Hay consultas', 'retenido' => 'Retenido', 'ocupado' => 'Ocupado', 'cerrado' => 'Cerrado'];
 $dispAyuda = [
     'libre'    => 'Nadie ha preguntado por esta fecha.',

@@ -14,6 +14,14 @@ if (es_post()) {
                 $usuarios->guardarPerfil($uid, campo('nombre'), campo('telefono'));
                 aviso('Tus datos quedaron guardados.');
                 break;
+            case 'idioma':
+                $nuevo = (string) ($_POST['idioma'] ?? '');
+                if (!array_key_exists($nuevo, tukan_idiomas())) throw new RuntimeException('Elige un idioma de la lista.');
+                db()->prepare('UPDATE usuarios SET idioma = ? WHERE id = ?')->execute([$nuevo, $uid]);
+                setcookie('idioma', $nuevo, ['expires' => time() + 365 * 86400, 'path' => '/', 'samesite' => 'Lax', 'secure' => es_https()]);
+                $_COOKIE['idioma'] = $nuevo;
+                aviso('Listo: el idioma de tu cuenta cambió.');
+                break;
             case 'clave':
                 // La cuenta del revisor de Google Play (deploy/demo_google.php) no cambia su contraseña: es la que está en Play Console
                 if (\TuRenta\DemoGoogle::esRevisor($u)) throw new RuntimeException('Es una cuenta de demostración: aquí no se cambia la contraseña.');
@@ -39,7 +47,7 @@ if (es_post()) {
     }
     redirigir('mi_cuenta');
 }
-$st = db()->prepare('SELECT nombre, email, telefono, rol, telegram_chat_id IS NOT NULL AS telegram, clave_temporal, ultimo_ingreso FROM usuarios WHERE id = ?');
+$st = db()->prepare('SELECT nombre, email, telefono, rol, idioma, telegram_chat_id IS NOT NULL AS telegram, clave_temporal, ultimo_ingreso FROM usuarios WHERE id = ?');
 $st->execute([$uid]);
 $yo = $st->fetch();
 $tgEnlace = $_SESSION['tg_enlace'] ?? null;

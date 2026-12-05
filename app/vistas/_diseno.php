@@ -53,6 +53,7 @@ $modulosJs = glob(RAIZ . '/public/assets/mod_*.js') ?: [];
 <?php foreach ($modulosCss as $css): ?>
 <link rel="stylesheet" href="/assets/<?= e(basename($css)) ?>?v=<?= filemtime($css) ?>">
 <?php endforeach; ?>
+<?= tukan_idioma_js(idiomas_js_turenta()) ?>
 </head>
 <body class="<?= ($u ? 'con-sesion' : 'sin-sesion') . ($enApp ? ' en-app' : '') ?>">
 <?php if ($u): ?>
@@ -107,6 +108,7 @@ $modulosJs = glob(RAIZ . '/public/assets/mod_*.js') ?: [];
         <a href="<?= e(url('ayuda')) ?>">Ayuda</a>
         <a href="<?= e(url('mi_cuenta')) ?>">Mi cuenta</a>
         <a href="<?= e(url('salir')) ?>">Cerrar sesión</a>
+        <?= tukan_idioma_selector('en-lateral') ?>
         <p class="pie-legal"><?= TukanLegal::enlaces(url('privacidad')) ?></p>
     </div>
 </aside>

@@ -3,9 +3,9 @@ use TuRenta\{Eventos, Pagos, WhatsApp};
 /** @var array $negocio @var array $cifras @var array $noLeidos @var array $proximos @var array $seguimientos @var array $tareas
  *  @var array $cuotas @var array $retenidas @var array $consultas @var array $pasos @var bool $comercial @var bool $editar
  *  @var DateTimeImmutable $hoy @var bool $claveTemporal */
-$dias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-$meses = ['', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-$mesesCortos = ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+$dias = nombres_fecha('dias');
+$meses = nombres_fecha('meses');
+$mesesCortos = nombres_fecha('meses_c');
 $nombre = explode(' ', trim($u['nombre']))[0];
 $hora = (int) date('G');
 $saludo = $hora < 12 ? 'Buenos días' : ($hora < 19 ? 'Buenas tardes' : 'Buenas noches');
@@ -20,7 +20,7 @@ $hechos = count(array_filter($pasos, fn($p) => $p['hecho']));
 <div class="cabecera g-saludo">
     <div>
         <h1><?= e($saludo) ?>, <?= e($nombre) ?></h1>
-        <p><?= $dias[(int) $hoy->format('w')] ?> <?= (int) $hoy->format('j') ?> de <?= $meses[(int) $hoy->format('n')] ?> · <?= e($negocio['nombre']) ?></p>
+        <p><?= e(fecha_idioma($hoy, true, false)) ?> · <?= e($negocio['nombre']) ?></p>
     </div>
 </div>
 

@@ -22,10 +22,12 @@ $modulosJs = glob(RAIZ . '/public/assets/mod_*.js') ?: [];
 <?php foreach ($modulosCss as $css): ?>
 <link rel="stylesheet" href="/assets/<?= e(basename($css)) ?>?v=<?= filemtime($css) ?>">
 <?php endforeach; ?>
+<?= tukan_idioma_js(idiomas_js_turenta()) ?>
 <style>:root { --color-negocio: <?= e($colorNegocio) ?>; }</style>
 </head>
 <body class="publico">
 <main class="principal publico-principal" id="contenido">
+    <p class="idioma-publico"><?= tukan_idioma_selector() ?></p>
     <?php foreach (tomar_avisos() as $a): ?>
         <p class="aviso aviso-<?= e($a['tipo']) ?>" role="status"><?= e($a['texto']) ?></p>
     <?php endforeach; ?>

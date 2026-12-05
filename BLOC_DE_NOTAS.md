@@ -230,3 +230,11 @@ Regla de Dimi: "todos los programas deben ser modulares para encender o apagar l
 - Código nuevo: `src/TukanCentralLectura.php` (modular: otras lecturas se agregan ahí y en `OPERACIONES`); en `src/TukanCentralV2.php` solo el gancho en `ejecutar` y `ejecutarLectura`.
 - Pruebas: `tests/logica_96b_central_lectura.php` (40 comprobaciones: filtros, rangos, mensajes ≤ 3500 y ≤ 6, aislamiento entre negocios, rechazos y huella de TODAS las tablas sin cambios) y `tests/web_96b_central_lectura.sh` (HTTP firmado contra el sitio de prueba). Suite de lógica completa: sin fallas nuevas (quedan 4 de antes, iguales sin este cambio: exportar clientes, cobrado del mes, ficha del último mes y devengado del mes que viene; dependen de la fecha del día).
 - Falta: que el bot de soporte (TuWhatsApp) pida esta operación; el manual de usuario no cambia (es del conector, no de la pantalla).
+
+## Idiomas (4 dic 2026)
+- Pieza compartida `src/tukan_idiomas.php` (v2, copia sin cambios de tukan-central). Config en `app/bootstrap.php`.
+- Idioma por usuario: columna `usuarios.idioma` (migracion `db/migraciones/202_idioma_usuario.sql`; correr migraciones al actualizar).
+- Paginas publicas: idioma del negocio (`negocios.idioma_publico`) o `?lang=`/cookie.
+- Diccionarios: `idiomas/en.json` (3.664 frases, completo para pantallas), `fr/pt/it.json` (parcial, solo frases reutilizadas). Reconstruir: `php bin/idiomas.php`. Prueba: `php tests/prueba_idiomas.php` (30 OK).
+- Mensajes de WhatsApp al cliente final: `msg_cliente()` con plantillas `{nombre}`; fechas con `fecha_idioma()`.
+- Pendiente: fr/pt/it completos, PDFs y errores JSON al cliente final en otros idiomas; contratos y SRI quedan en espanol.

@@ -55,6 +55,15 @@ final class Cobranza
         return ($this->url)($ruta, $params);
     }
 
+    /** Mensaje para el cliente final en el idioma de su negocio (ver msg_cliente en app/bootstrap.php). */
+    private static function msg(string $plantilla, array $valores = []): string
+    {
+        if (function_exists('msg_cliente')) return msg_cliente($plantilla, $valores);
+        $r = [];
+        foreach ($valores as $k => $v) $r['{' . $k . '}'] = (string) $v;
+        return strtr($plantilla, $r);
+    }
+
     private static function primerNombre(string $nombre): string
     {
         return trim(explode(' ', trim($nombre))[0]);
@@ -62,12 +71,14 @@ final class Cobranza
 
     private static function dinero(float $v): string
     {
+        if (function_exists('idioma_cliente') && idioma_cliente() === 'en') return '$' . number_format($v, 2, '.', ',');
         return '$' . number_format($v, 2, ',', '.');
     }
 
     private static function fechaTexto(string $fecha): string
     {
         $d = new DateTimeImmutable($fecha);
+        if (function_exists('fecha_idioma')) return fecha_idioma($d, true, false, true, function_exists('idioma_cliente') ? idioma_cliente() : 'es');
         $dias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
         $meses = ['', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
         return $dias[(int) $d->format('w')] . ' ' . $d->format('j') . ' de ' . $meses[(int) $d->format('n')];
@@ -224,9 +235,8 @@ final class Cobranza
         foreach ($st->fetchAll() as $g) {
             $g['saldo'] = (float) $g['saldo'];
             $g['dias'] = (int) (new DateTimeImmutable($g['fecha']))->diff($hoy)->format('%r%a');
-            $g['texto'] = 'Hola ' . self::primerNombre($g['cliente']) . ', te saludamos de ' . $this->nombreNegocio($negocioId)
-                . '. Queremos coordinar la devolución de tu garantía de ' . self::dinero($g['saldo'])
-                . ' del evento "' . $g['evento'] . '". ¿A qué cuenta te la transferimos? ¡Gracias!';
+            $g['texto'] = self::msg('Hola {nombre}, te saludamos de {negocio}. Queremos coordinar la devolución de tu garantía de {monto} del evento "{evento}". ¿A qué cuenta te la transferimos? ¡Gracias!',
+                ['nombre' => self::primerNombre($g['cliente']), 'negocio' => $this->nombreNegocio($negocioId), 'monto' => self::dinero($g['saldo']), 'evento' => $g['evento']]);
             $res[] = $g;
         }
         return $res;
@@ -387,8 +397,8 @@ final class Cobranza
                                      AND " . self::noEnviado('contrato', 'ct.id') . ' ORDER BY e.fecha');
         $st->execute(['n' => $negocioId, 'hoy' => $h]);
         foreach ($st->fetchAll() as $f) {
-            $texto = 'Hola ' . self::primerNombre($f['cliente']) . ', te saludamos de ' . $neg . '. Tu contrato para "' . $f['evento']
-                . '" está listo para firmar desde tu celular, toma un minuto: ' . $this->enlace('firmar', ['t' => $f['token']]) . ' Cualquier duda, nos escribes. ¡Gracias!';
+            $texto = self::msg('Hola {nombre}, te saludamos de {negocio}. Tu contrato para "{evento}" está listo para firmar desde tu celular, toma un minuto: {enlace} Cualquier duda, nos escribes. ¡Gracias!',
+                ['nombre' => self::primerNombre($f['cliente']), 'negocio' => $neg, 'evento' => $f['evento'], 'enlace' => $this->enlace('firmar', ['t' => $f['token']])]);
             $agregar('contrato', $f, $f['cliente'], $f['telefono'], 'Contrato N.º ' . $f['numero'] . ' sin firmar · evento el ' . self::fechaTexto($f['fecha']), $texto);
         }
 
@@ -410,10 +420,10 @@ final class Cobranza
         $st->execute(['n' => $negocioId, 'hoy' => $h]);
         foreach ($st->fetchAll() as $f) {
             $vencida = $f['valida_hasta'] < $h;
-            $texto = 'Hola ' . self::primerNombre($f['cliente']) . ', te saludamos de ' . $neg . '. ¿Pudiste revisar la cotización para tu evento del '
-                . self::fechaTexto($f['fecha']) . '? Aquí la tienes: ' . $this->enlace('cot', ['t' => $f['token']])
-                . ($vencida ? ' Ya pasó su fecha de validez; si quieres te la actualizamos.' : ' Recuerda que la fecha se separa con el pago de la reserva.')
-                . ' ¿Te ayudamos con alguna duda?';
+            $texto = self::msg('Hola {nombre}, te saludamos de {negocio}. ¿Pudiste revisar la cotización para tu evento del {fecha}? Aquí la tienes: {enlace}', [
+                    'nombre' => self::primerNombre($f['cliente']), 'negocio' => $neg, 'fecha' => self::fechaTexto($f['fecha']), 'enlace' => $this->enlace('cot', ['t' => $f['token']])])
+                . ' ' . ($vencida ? self::msg('Ya pasó su fecha de validez; si quieres te la actualizamos.') : self::msg('Recuerda que la fecha se separa con el pago de la reserva.'))
+                . ' ' . self::msg('¿Te ayudamos con alguna duda?');
             $dias = (int) (new DateTimeImmutable($f['enviada']))->diff($hoy)->days;
             $agregar('cotizacion', $f, $f['cliente'], $f['telefono'], 'Cotización N.º ' . $f['numero'] . ' por ' . self::dinero((float) $f['total']) . ' · enviada hace ' . $dias . ' días', $texto);
         }
@@ -427,9 +437,10 @@ final class Cobranza
         $st->execute(['n' => $negocioId, 'hoy' => $h]);
         foreach ($st->fetchAll() as $f) {
             $hora = substr((string) ($f['hora_entrada'] ?: $f['hora_inicio']), 0, 5);
-            $texto = 'Hola ' . self::primerNombre($f['nombre']) . ', te escribimos de ' . $neg . '. Mañana ' . self::fechaTexto($f['fecha'])
-                . ' tienes el evento "' . $f['evento'] . '"' . ($f['hora_entrada'] ? ', entrada a las ' . $hora : '')
-                . '. Por favor confirma que vas aquí: ' . $this->enlace('staff', ['t' => $f['token']]) . ' ¡Gracias!';
+            $texto = self::msg('Hola {nombre}, te escribimos de {negocio}. Mañana {fecha} tienes el evento "{evento}"', [
+                    'nombre' => self::primerNombre($f['nombre']), 'negocio' => $neg, 'fecha' => self::fechaTexto($f['fecha']), 'evento' => $f['evento']])
+                . ($f['hora_entrada'] ? self::msg(', entrada a las {hora}', ['hora' => $hora]) : '')
+                . self::msg('. Por favor confirma que vas aquí: {enlace} ¡Gracias!', ['enlace' => $this->enlace('staff', ['t' => $f['token']])]);
             $agregar('staff', $f, $f['nombre'], $f['telefono'], ucfirst((string) $f['rol']) . ' · ' . $f['evento'] . ($f['hora_entrada'] ? ' · entra ' . $hora : ''), $texto);
         }
 
@@ -442,22 +453,21 @@ final class Cobranza
         $st->execute(['n' => $negocioId, 'hoy' => $h]);
         foreach ($st->fetchAll() as $f) {
             $dias = (int) $hoy->diff(new DateTimeImmutable($f['fecha']))->days;
-            $texto = 'Hola ' . self::primerNombre($f['cliente']) . ', te saludamos de ' . $neg . '. ¡Faltan ' . $dias . ' días para tu evento! '
+            $texto = self::msg('Hola {nombre}, te saludamos de {negocio}. ¡Faltan {dias} días para tu evento!', ['nombre' => self::primerNombre($f['cliente']), 'negocio' => $neg, 'dias' => $dias]) . ' '
                 . ($con('invitados')
-                    ? 'Para organizar las mesas y la puerta, carga tu lista de invitados ' . ($con('portal_cliente') ? 'en tu portal: ' . $this->enlace('portal', ['t' => $f['token_cliente']])
-                                                                                                         : 'aquí: ' . $this->enlace('portal_invitados', ['t' => $f['token_cliente']]))
-                    : 'Para organizar las mesas, envíanos por aquí tu lista de invitados (nombre y cuántas personas).'
-                      . ($con('portal_cliente') ? ' Tu portal: ' . $this->enlace('portal', ['t' => $f['token_cliente']]) : ''))
-                . ' ¡Gracias!';
+                    ? self::msg('Para organizar las mesas y la puerta, carga tu lista de invitados') . ' ' . ($con('portal_cliente') ? self::msg('en tu portal: {enlace}', ['enlace' => $this->enlace('portal', ['t' => $f['token_cliente']])])
+                                                                                                         : self::msg('aquí: {enlace}', ['enlace' => $this->enlace('portal_invitados', ['t' => $f['token_cliente']])]))
+                    : self::msg('Para organizar las mesas, envíanos por aquí tu lista de invitados (nombre y cuántas personas).')
+                      . ($con('portal_cliente') ? ' ' . self::msg('Tu portal: {enlace}', ['enlace' => $this->enlace('portal', ['t' => $f['token_cliente']])]) : ''))
+                . ' ' . self::msg('¡Gracias!');
             $agregar('invitados', $f, $f['cliente'], $f['telefono'], 'Evento el ' . self::fechaTexto($f['fecha']) . ' · ' . (int) $f['invitados'] . ' invitados', $texto);
         }
 
         // 5b) Formulario del evento sin llenar (migración 070): desde N días antes hasta el cierre, cada 4 días
         foreach ((new Cuestionarios($this->db))->porRecordar($negocioId, $hoy, self::MENSAJES['cuestionario'][1]) as $f) {
-            $texto = 'Hola ' . self::primerNombre($f['cliente']) . ', te saludamos de ' . $neg . '. Para preparar cada detalle de tu evento del '
-                . self::fechaTexto($f['fecha']) . ', llena el formulario en tu portal (música, decoración, menú, horarios…): '
-                . $this->enlace('portal_cuestionario', ['t' => $f['token_cliente']]) . ' Se guarda solo y lo puedes completar hasta el '
-                . self::fechaTexto($f['cierre_fecha']) . '. ¡Gracias!';
+            $texto = self::msg('Hola {nombre}, te saludamos de {negocio}. Para preparar cada detalle de tu evento del {fecha}, llena el formulario en tu portal (música, decoración, menú, horarios…): {enlace} Se guarda solo y lo puedes completar hasta el {cierre}. ¡Gracias!', [
+                'nombre' => self::primerNombre($f['cliente']), 'negocio' => $neg, 'fecha' => self::fechaTexto($f['fecha']),
+                'enlace' => $this->enlace('portal_cuestionario', ['t' => $f['token_cliente']]), 'cierre' => self::fechaTexto($f['cierre_fecha'])]);
             $avance = $f['copiado'] ? (int) $f['respondidas'] . ' de ' . (int) $f['total'] . ' respuestas' : 'sin empezar';
             $agregar('cuestionario', $f, $f['cliente'], $f['telefono'], 'Evento el ' . self::fechaTexto($f['fecha']) . ' · ' . $avance, $texto);
         }
@@ -472,12 +482,12 @@ final class Cobranza
         $st->execute(['n' => $negocioId, 'hoy' => $h]);
         foreach ($st->fetchAll() as $f) {
             $url = trim((string) $n['resenas_url']);
-            $texto = 'Hola ' . self::primerNombre($f['cliente']) . ', gracias por celebrar "' . $f['evento'] . '" con nosotros en ' . $neg . '. ¡Fue un gusto! '
+            $texto = self::msg('Hola {nombre}, gracias por celebrar "{evento}" con nosotros en {negocio}. ¡Fue un gusto!', ['nombre' => self::primerNombre($f['cliente']), 'evento' => $f['evento'], 'negocio' => $neg]) . ' '
                 . (!$f['encuesta_hecha'] && $con('cuestionarios')
-                    ? '¿Nos cuentas cómo te fue? Toma un minuto: ' . $this->enlace('encuesta', ['t' => $f['token_encuesta']])
-                      . ($url !== '' ? ' Y si te gustó, déjanos tu reseña en Google: ' . $url : ' O respóndenos este mensaje con tu opinión.')
-                    : ($url !== '' ? 'Nos ayudarías mucho dejando tu opinión aquí: ' . $url : 'Nos encantaría saber cómo te fue; respóndenos este mensaje con tu opinión.'))
-                . ' ¡Gracias!';
+                    ? self::msg('¿Nos cuentas cómo te fue? Toma un minuto: {enlace}', ['enlace' => $this->enlace('encuesta', ['t' => $f['token_encuesta']])])
+                      . ($url !== '' ? ' ' . self::msg('Y si te gustó, déjanos tu reseña en Google: {enlace}', ['enlace' => $url]) : ' ' . self::msg('O respóndenos este mensaje con tu opinión.'))
+                    : ($url !== '' ? self::msg('Nos ayudarías mucho dejando tu opinión aquí: {enlace}', ['enlace' => $url]) : self::msg('Nos encantaría saber cómo te fue; respóndenos este mensaje con tu opinión.')))
+                . ' ' . self::msg('¡Gracias!');
             $agregar('resena', $f, $f['cliente'], $f['telefono'], 'Evento del ' . self::fechaTexto($f['fecha']), $texto);
         }
         foreach (Modulos::MENSAJES as $tipo => $m) if ($m !== '' && !$con($m)) $res[$tipo] = [];

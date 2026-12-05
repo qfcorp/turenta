@@ -71,6 +71,15 @@ if (!in_array($ruta, array_merge($publicas, $privadas, $deAdmin), true) || !is_f
 if (in_array($ruta, $publicas, true) && !in_array($ruta, \TuRenta\Papelera::PUBLICAS_SIN_NEGOCIO, true)) {
     $papelera = new \TuRenta\Papelera(db());
     $nidPublico = $papelera->negocioDeRuta($ruta, $_GET);
+    // Idioma del cliente final = el del negocio (idioma_publico), salvo que él mismo elija otro con el botón 🌐
+    if ($nidPublico !== null) {
+        try {
+            $stIdioma = db()->prepare('SELECT idioma_publico FROM negocios WHERE id = ?');
+            $stIdioma->execute([$nidPublico]);
+            $GLOBALS['turenta_idioma_negocio'] = ((string) $stIdioma->fetchColumn()) === 'en' ? 'en' : null;
+        } catch (Throwable) { /* queda en español */ }
+    }
+    tukan_idioma_iniciar();   // empieza a traducir la página (también la de «no disponible»)
     $estadoPublico = $nidPublico === null ? 'normal' : $papelera->estadoPublico($nidPublico);
     if ($estadoPublico !== 'normal') {
         $borrado = $estadoPublico === 'eliminado';
@@ -106,6 +115,8 @@ if (in_array($ruta, $publicas, true) && !in_array($ruta, \TuRenta\Papelera::PUBL
         exit;
     }
 }
+
+tukan_idioma_iniciar();   // páginas sin negocio (entrar, privacidad), el sistema y el panel de Tukán: idioma de la cuenta / cookie
 
 if (in_array($ruta, $privadas, true)) {
     $u = requiere_sesion();

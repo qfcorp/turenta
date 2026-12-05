@@ -434,9 +434,13 @@ final class Pagos
     {
         $nombre = trim(explode(' ', trim($cliente))[0]);
         $f = new DateTimeImmutable($vence);
-        $cuando = $f < new DateTimeImmutable('today') ? 'venció el ' . $f->format('d/m') : 'vence el ' . $f->format('d/m');
-        return "Hola $nombre, te saludamos de $negocio. Te recordamos que tu pago \"$concepto\" por $" . number_format($saldo, 2, ',', '.')
-             . " $cuando. " . ($enlacePortal !== '' ? "Puedes ver tu plan de pagos y subir tu comprobante aquí: $enlacePortal" : 'Si ya pagaste, envíanos el comprobante por aquí.') . ' ¡Gracias!';
+        $msg = function_exists('msg_cliente') ? 'msg_cliente' : fn (string $t, array $v = []) => strtr($t, array_combine(array_map(fn ($k) => '{' . $k . '}', array_keys($v)), array_map('strval', array_values($v))));
+        $en = function_exists('idioma_cliente') && idioma_cliente() === 'en';
+        $monto = '$' . ($en ? number_format($saldo, 2, '.', ',') : number_format($saldo, 2, ',', '.'));
+        $dm = $en ? $f->format('m/d') : $f->format('d/m');
+        $cuando = $f < new DateTimeImmutable('today') ? $msg('venció el {fecha}', ['fecha' => $dm]) : $msg('vence el {fecha}', ['fecha' => $dm]);
+        return $msg('Hola {nombre}, te saludamos de {negocio}. Te recordamos que tu pago "{concepto}" por {monto} {cuando}.', ['nombre' => $nombre, 'negocio' => $negocio, 'concepto' => $concepto, 'monto' => $monto, 'cuando' => $cuando]) . ' '
+             . ($enlacePortal !== '' ? $msg('Puedes ver tu plan de pagos y subir tu comprobante aquí: {enlace}', ['enlace' => $enlacePortal]) : $msg('Si ya pagaste, envíanos el comprobante por aquí.')) . ' ' . $msg('¡Gracias!');
     }
 
     // ------------------------------------------------------------------

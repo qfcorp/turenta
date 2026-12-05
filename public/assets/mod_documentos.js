@@ -77,7 +77,7 @@
         const pintar = () => {
             const p = num(inPct.value);
             const elegidos = lista.filter(x => !sel.value || x.c === sel.value);
-            if (!p || Number.isNaN(p)) { vista.textContent = 'Escribe el porcentaje para ver cómo quedan los precios.'; return; }
+            if (!p || Number.isNaN(p)) { vista.textContent = TR('Escribe el porcentaje para ver cómo quedan los precios.'); return; }
             const ej = elegidos.slice(0, 3).map(x => `${x.n}: ${dinero(x.p)} → ${dinero(r2(x.p * (1 + p / 100)))}`);
             vista.textContent = `Cambian ${elegidos.length} ${elegidos.length === 1 ? 'producto' : 'productos'}. ` + (ej.length ? 'Ejemplo: ' + ej.join(' · ') : '');
         };
@@ -294,10 +294,10 @@
                     && (!texto || sinTildes(p.nombre + ' ' + p.descripcion).includes(texto)));
                 res.innerHTML = '';
                 if (!texto && !cat.value) {
-                    res.innerHTML = '<li class="doc-res-ayuda">Escribe o elige una categoría para ver los productos.</li>';
+                    res.innerHTML = '<li class="doc-res-ayuda">' + TR('Escribe o elige una categoría para ver los productos.') + '</li>';
                     return;
                 }
-                if (!lista.length) { res.innerHTML = '<li class="doc-res-ayuda">No hay productos con esa búsqueda. Usa la línea libre de arriba.</li>'; return; }
+                if (!lista.length) { res.innerHTML = '<li class="doc-res-ayuda">' + TR('No hay productos con esa búsqueda. Usa la línea libre de arriba.') + '</li>'; return; }
                 lista.slice(0, 30).forEach(p => {
                     const li = document.createElement('li');
                     const b = document.createElement('button');

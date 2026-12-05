@@ -71,6 +71,7 @@ final class DiaEvento
     {
         if (!$fecha) return '';
         $d = new DateTimeImmutable($fecha);
+        if (function_exists('fecha_idioma')) return fecha_idioma($d, true);   // en el idioma de la página
         $dias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
         $meses = ['', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
         return $dias[(int) $d->format('w')] . ' ' . $d->format('j') . ' de ' . $meses[(int) $d->format('n')] . ' de ' . $d->format('Y');

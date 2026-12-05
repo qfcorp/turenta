@@ -1,3 +1,4 @@
+<p class="idioma-publico"><?= tukan_idioma_selector() ?></p>
 <div class="acceso-marca">
     <span class="marca-sello" aria-hidden="true">Te</span>
     <div>

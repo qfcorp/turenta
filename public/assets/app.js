@@ -1,3 +1,5 @@
+// Textos del JavaScript: window.TR() los traduce (lo define tukan_idioma_js en el <head>; si no está, sale igual en español)
+window.TR = window.TR || function (t) { return t; };
 // TuRenta — comportamientos pequeños, sin librerías. Cada módulo puede tener su propio mod_*.js.
 document.addEventListener('DOMContentLoaded', () => {
     // Confirmación antes de acciones que no se pueden deshacer
@@ -13,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 await navigator.clipboard.writeText(b.dataset.copiar);
                 const antes = b.textContent;
-                b.textContent = '¡Copiado!';
+                b.textContent = TR('¡Copiado!');
                 setTimeout(() => { b.textContent = antes; }, 1600);
             } catch (e) { prompt('Copia este enlace:', b.dataset.copiar); }
         });
@@ -91,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         a.querySelector('small').textContent = x.detalle;
                         lista.appendChild(a);
                     });
-                    if (!lista.children.length) lista.innerHTML = '<span class="suave">Sin resultados</span>';
+                    if (!lista.children.length) lista.innerHTML = '<span class="suave">' + TR('Sin resultados') + '</span>';
                     lista.hidden = false;
                 } catch (e) { lista.hidden = true; }
             }, 250);

@@ -36,28 +36,28 @@ document.addEventListener('DOMContentLoaded', () => {
             enviando = true; pendiente = false;
             mostrar('Guardando…');
             fetch(form.action, { method: 'POST', body: datos, credentials: 'same-origin', keepalive: alSalir })
-                .then(r => r.json().catch(() => ({ ok: false, mensaje: 'No se pudo guardar. Revisa tu conexión.' })))
+                .then(r => r.json().catch(() => ({ ok: false, mensaje: TR('No se pudo guardar. Revisa tu conexión.') })))
                 .then(j => {
                     if (j.ok) {
                         const h = new Date();
-                        mostrar('Guardado ✓ ' + String(h.getHours()).padStart(2, '0') + ':' + String(h.getMinutes()).padStart(2, '0'), 'pt-ok');
+                        mostrar(TR('Guardado ✓') + ' ' + String(h.getHours()).padStart(2, '0') + ':' + String(h.getMinutes()).padStart(2, '0'), 'pt-ok');
                         if (resp) resp.textContent = j.respondidas;
                         if (total) total.textContent = j.total;
                         if (barra) barra.style.width = j.pct + '%';
                         const pb = barra && barra.parentElement;
                         if (pb) pb.setAttribute('aria-valuenow', j.respondidas);
                     } else {
-                        mostrar(j.mensaje || 'No se pudo guardar.', 'pt-mal');
+                        mostrar(j.mensaje || TR('No se pudo guardar.'), 'pt-mal');
                     }
                 })
-                .catch(() => mostrar('Sin conexión: tus cambios se guardan cuando vuelvas a tener internet.', 'pt-mal'))
+                .catch(() => mostrar(TR('Sin conexión: tus cambios se guardan cuando vuelvas a tener internet.'), 'pt-mal'))
                 .finally(() => { enviando = false; if (pendiente) guardar(); });
         };
         const programar = demora => {
             marcarRespondidas();
             clearTimeout(espera);
             pendiente = true;
-            mostrar('Cambios sin guardar…');
+            mostrar(TR('Cambios sin guardar…'));
             espera = setTimeout(() => guardar(), demora);
         };
         form.addEventListener('input', ev => programar(ev.target.matches('textarea, input[type=text]') ? 1200 : 400));

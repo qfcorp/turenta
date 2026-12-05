@@ -114,7 +114,7 @@
             const o = el.ocupados || 0, c = el.puestos || 0;
             return o <= 0 ? 'vacia' : (o > c ? 'pasa' : (o === c ? 'llena' : 'parcial'));
         }
-        const ESTADOS_TXT = { vacia: 'Vacía', parcial: 'Con lugar', llena: 'Llena', pasa: 'Se pasa' };
+        const ESTADOS_TXT = { vacia: TR('Vacía'), parcial: TR('Con lugar'), llena: TR('Llena'), pasa: TR('Se pasa') };
         /** Medidas que ocupa en el piso (si está girada 90°, se cruzan). */
         function caja(el, extra = 0) {
             const r = ((el.rot % 180) + 180) % 180;
@@ -207,7 +207,7 @@
             if (!editable) return;
             st.sucio = true;
             if (st.guardando) st.cambiosDurante = true;
-            estado('Cambios sin guardar…', 'pendiente');
+            estado(TR('Cambios sin guardar…'), 'pendiente');
             clearTimeout(reloj);
             if (!st.conflicto) reloj = setTimeout(guardar, 900);
             dibujar();
@@ -250,8 +250,8 @@
                         const b = h('button', { type: 'button', class: 'boton boton-chico' }, 'Recargar');
                         b.addEventListener('click', () => { st.sucio = false; location.reload(); });
                         mensaje(d.error, 'error', b);
-                    } else mensaje(d.error || 'No se pudo guardar.', 'error');
-                    estado('No se guardó', 'error');
+                    } else mensaje(d.error || TR('No se pudo guardar.'), 'error');
+                    estado(TR('No se guardó'), 'error');
                     return;
                 }
                 st.plano.version = d.plano.version;
@@ -269,13 +269,13 @@
                 st.sinUbicar = d.sin_ubicar || [];
                 st.resumen = d.resumen || st.resumen;
                 (d.avisos || []).forEach(a => mensaje(a, 'aviso'));
-                estado(st.sucio ? 'Cambios sin guardar…' : 'Guardado ✓', st.sucio ? 'pendiente' : 'ok');
+                estado(st.sucio ? TR('Cambios sin guardar…') : 'Guardado ✓', st.sucio ? 'pendiente' : 'ok');
                 dibujar();
                 if (!panelOcupado()) dibujarPanel();
             } catch (e) {
                 st.sucio = true; reintentar = true;
-                estado('Sin conexión: no se guardó', 'error');
-                mensaje('No se pudo guardar (revisa el internet). Lo intento otra vez en unos segundos.', 'error');
+                estado(TR('Sin conexión: no se guardó'), 'error');
+                mensaje(TR('No se pudo guardar (revisa el internet). Lo intento otra vez en unos segundos.'), 'error');
             } finally {
                 st.guardando = false;
                 if (st.sucio && !st.conflicto && (st.cambiosDurante || reintentar)) { clearTimeout(reloj); reloj = setTimeout(guardar, reintentar ? 5000 : 600); }
@@ -392,13 +392,13 @@
             caja.appendChild(h('p', { class: 'pl-chip pl-chip-' + est }, `${el.ocupados || 0} de ${el.puestos} sentados · ${ESTADOS_TXT[est]}`));
             const lista = el.invitados || [];
             if (!el.mesa_id) caja.appendChild(h('p', { class: 'suave' }, 'Mesa nueva: al guardarse, aparece en invitados para sentar a la gente.'));
-            else if (!lista.length) caja.appendChild(h('p', { class: 'suave' }, 'Nadie sentado todavía.'));
+            else if (!lista.length) caja.appendChild(h('p', { class: 'suave' }, TR('Nadie sentado todavía.')));
             else {
                 const ul = h('ul', { class: 'pl-lista-inv' });
                 lista.forEach(i => { const li = h('li', {}, i.n); if (i.c > 1) li.appendChild(h('small', {}, ' (' + i.c + ')')); if (i.p) li.appendChild(h('small', { class: 'suave', title: 'Todavía no confirma' }, ' · por confirmar')); ul.appendChild(li); });
                 caja.appendChild(ul);
             }
-            if (cfg.invitados) caja.appendChild(h('a', { href: cfg.invitados, class: 'pl-enlace' }, 'Sentar invitados →'));
+            if (cfg.invitados) caja.appendChild(h('a', { href: cfg.invitados, class: 'pl-enlace' }, TR('Sentar invitados →')));
             return caja;
         }
         function dibujarPanel() {
@@ -426,7 +426,7 @@
                     if (esMesa(s.tipo)) fila.appendChild(campoNumero('Puestos', s.puestos, n => { recordar(); s.puestos = Math.max(1, Math.min(100, Math.round(n))); dentro(s); cambio(); }, { entero: true, paso: 1 }));
                     const maxLado = Math.min(50, Math.max(A, L));
                     const medida = n => Math.max(0.2, Math.min(maxLado, redondear(n, 2)));
-                    if (s.tipo === 'redonda') fila.appendChild(campoNumero('Diámetro', s.an, n => { recordar(); s.an = s.al = medida(n); dentro(s); cambio(); }, { unidad: 'm' }));
+                    if (s.tipo === 'redonda') fila.appendChild(campoNumero(TR('Diámetro'), s.an, n => { recordar(); s.an = s.al = medida(n); dentro(s); cambio(); }, { unidad: 'm' }));
                     else {
                         fila.appendChild(campoNumero('Ancho', s.an, n => { recordar(); s.an = medida(n); dentro(s); cambio(); }, { unidad: 'm' }));
                         fila.appendChild(campoNumero('Fondo', s.al, n => { recordar(); s.al = medida(n); dentro(s); cambio(); }, { unidad: 'm' }));
@@ -434,8 +434,8 @@
                     panel.appendChild(fila);
                     const acc = h('div', { class: 'pl-panel-acciones' });
                     const b = (txt, f, clase = 'boton boton-claro boton-chico') => { const x = h('button', { type: 'button', class: clase }, txt); x.addEventListener('click', f); acc.appendChild(x); };
-                    b('⟲ Girar', () => girar(-45));
-                    b('Girar ⟳', () => girar(45));
+                    b(TR('⟲ Girar'), () => girar(-45));
+                    b(TR('Girar ⟳'), () => girar(45));
                     b('Duplicar', duplicar);
                     b('Borrar', borrar, 'boton boton-peligro boton-chico');
                     panel.appendChild(acc);
@@ -449,7 +449,7 @@
             }
             // Nada elegido: ayuda, mesas sin ubicar y colores
             const ayuda = h('div', { class: 'pl-panel-ayuda' });
-            ayuda.appendChild(h('h2', {}, editable ? 'Cómo se usa' : 'Plano'));
+            ayuda.appendChild(h('h2', {}, editable ? TR('Cómo se usa') : TR('Plano')));
             ayuda.appendChild(h('p', {}, editable
                 ? 'Toca “Agregar” para poner mesas, pista, tarima y más. Arrastra cada cosa con el dedo o el mouse; tócala para cambiarle el nombre, los puestos o girarla. Se guarda solo.'
                 : 'Toca una mesa para ver quiénes están sentados. Pellizca o usa los botones para acercar.'));
@@ -457,7 +457,7 @@
             if (esEvento && st.sinUbicar.length) {
                 const caja = h('div', { class: 'pl-sin-ubicar' });
                 caja.appendChild(h('h3', {}, `Mesas sin ubicar (${st.sinUbicar.length})`));
-                caja.appendChild(h('p', { class: 'suave' }, 'Están en invitados pero todavía no en el plano.'));
+                caja.appendChild(h('p', { class: 'suave' }, TR('Están en invitados pero todavía no en el plano.')));
                 const ul = h('ul', {});
                 st.sinUbicar.forEach(mu => {
                     const li = h('li', {});
@@ -503,7 +503,7 @@
                 const esp = st.resumen.esperados ?? 0;
                 const dif = puestos - esp;
                 bal.className = 'pl-balance ' + (dif < 0 ? 'pl-balance-falta' : 'suave');
-                bal.textContent = !esp ? 'Todavía no hay invitados en la lista.' : (dif < 0 ? `Faltan ${-dif} puestos para los ${esp} invitados esperados.` : (dif === 0 ? 'Los puestos alcanzan justo para los invitados esperados.' : `Sobran ${dif} puestos para los ${esp} invitados esperados.`));
+                bal.textContent = !esp ? TR('Todavía no hay invitados en la lista.') : (dif < 0 ? `Faltan ${-dif} puestos para los ${esp} invitados esperados.` : (dif === 0 ? 'Los puestos alcanzan justo para los invitados esperados.' : `Sobran ${dif} puestos para los ${esp} invitados esperados.`));
             }
         }
         function elegir(el) {

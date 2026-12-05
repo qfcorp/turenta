@@ -31,3 +31,4 @@
     <a href="<?= e(url('mi_cuenta')) ?>">Mi cuenta<small>Contraseña y Telegram</small></a>
     <a href="<?= e(url('salir')) ?>">Cerrar sesión</a>
 </nav>
+<p class="idioma-mas"><?= tukan_idioma_selector() ?></p>

@@ -18,6 +18,15 @@
         <button class="boton" type="submit">Guardar mis datos</button>
     </form>
 
+    <form method="post" action="<?= e(url('mi_cuenta', ['accion' => 'idioma'])) ?>" class="bloque" id="idioma">
+        <?= campo_csrf() ?>
+        <h2>Idioma de mi cuenta</h2>
+        <p class="suave">El idioma en que ves TuRenta. Cada persona de tu equipo elige el suyo; lo que ven tus clientes (portal, cotización, mensajes) sale en el idioma del negocio, en Configuración.</p>
+        <div class="campo"><label for="idioma_cuenta">Idioma</label>
+            <select id="idioma_cuenta" name="idioma"><?= tukan_idioma_opciones((string) ($yo['idioma'] ?: tukan_idioma_actual())) ?></select></div>
+        <button class="boton" type="submit">Guardar idioma</button>
+    </form>
+
     <form method="post" action="<?= e(url('mi_cuenta', ['accion' => 'clave'])) ?>" class="bloque" id="clave">
         <?= campo_csrf() ?>
         <h2>Cambiar mi contraseña</h2>

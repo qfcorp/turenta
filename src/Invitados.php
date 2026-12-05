@@ -536,13 +536,21 @@ final class Invitados
     {
         $nombre = trim((string) $inv['nombre']);
         $pases = (int) $inv['pases'];
-        return "✨ ¡Hola, $nombre! ✨\n\n"
-             . "Con mucha alegría te invitamos a *{$evento['nombre']}*.\n\n"
-             . '📅 ' . DiaEvento::fechaLarga($evento['fecha']) . "\n"
+        $m = function (string $t, array $v = []): string {
+            if (function_exists('msg_cliente')) return msg_cliente($t, $v);
+            $r = [];
+            foreach ($v as $k => $x) $r['{' . $k . '}'] = (string) $x;
+            return strtr($t, $r);
+        };
+        $fecha = function_exists('fecha_idioma') && function_exists('idioma_cliente')
+            ? fecha_idioma(new \DateTimeImmutable((string) $evento['fecha']), true, true, true, idioma_cliente()) : DiaEvento::fechaLarga($evento['fecha']);
+        return $m('✨ ¡Hola, {nombre}! ✨', ['nombre' => $nombre]) . "\n\n"
+             . $m('Con mucha alegría te invitamos a *{evento}*.', ['evento' => $evento['nombre']]) . "\n\n"
+             . '📅 ' . $fecha . "\n"
              . '🕖 ' . substr((string) $evento['hora_inicio'], 0, 5) . "\n"
              . '📍 ' . $negocio['nombre'] . (!empty($negocio['ciudad']) ? ', ' . $negocio['ciudad'] : '') . "\n"
-             . ($pases > 1 ? "🎟️ Tu invitación es para $pases personas.\n" : '')
-             . "\nConfirma tu asistencia aquí (ahí también está tu código QR para la entrada):\n$enlace\n\n¡Te esperamos!";
+             . ($pases > 1 ? '🎟️ ' . $m('Tu invitación es para {pases} personas.', ['pases' => $pases]) . "\n" : '')
+             . "\n" . $m('Confirma tu asistencia aquí (ahí también está tu código QR para la entrada):') . "\n$enlace\n\n" . $m('¡Te esperamos!');
     }
 
     /** CSV para Excel: separador ; y BOM UTF-8. */

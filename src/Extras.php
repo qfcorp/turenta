@@ -398,13 +398,19 @@ final class Extras
     {
         $nombre = trim(explode(' ', trim((string) $p['cliente']))[0]);
         $lista = self::resumenLineas($p['items']);
+        $m = function (string $t, array $v = []): string {
+            if (function_exists('msg_cliente')) return msg_cliente($t, $v);
+            $r = [];
+            foreach ($v as $k => $x) $r['{' . $k . '}'] = (string) $x;
+            return strtr($t, $r);
+        };
         if ($p['estado'] === 'aprobado') {
-            return "Hola $nombre, te saludamos de $negocio. ¡Aprobamos los extras que pediste ($lista)! Ya están sumados a tu plan de pagos"
-                 . ((float) $p['monto_agregado'] > 0 ? ' (' . self::plata((float) $p['monto_agregado']) . ')' : '') . '. Míralo en tu portal: ' . $portal
-                 . ($p['nota_negocio'] ? ' Nota: ' . $p['nota_negocio'] : '');
+            return $m('Hola {nombre}, te saludamos de {negocio}. ¡Aprobamos los extras que pediste ({lista})! Ya están sumados a tu plan de pagos', ['nombre' => $nombre, 'negocio' => $negocio, 'lista' => $lista])
+                 . ((float) $p['monto_agregado'] > 0 ? ' (' . self::plata((float) $p['monto_agregado']) . ')' : '') . $m('. Míralo en tu portal: {enlace}', ['enlace' => $portal])
+                 . ($p['nota_negocio'] ? ' ' . $m('Nota:') . ' ' . $p['nota_negocio'] : '');
         }
-        return "Hola $nombre, te saludamos de $negocio. Revisamos tu pedido de extras ($lista) y esta vez no lo podemos aprobar"
-             . ($p['nota_negocio'] ? ': ' . $p['nota_negocio'] : '.') . ' Si quieres, lo conversamos por aquí. Tu portal: ' . $portal;
+        return $m('Hola {nombre}, te saludamos de {negocio}. Revisamos tu pedido de extras ({lista}) y esta vez no lo podemos aprobar', ['nombre' => $nombre, 'negocio' => $negocio, 'lista' => $lista])
+             . ($p['nota_negocio'] ? ': ' . $p['nota_negocio'] : '.') . ' ' . $m('Si quieres, lo conversamos por aquí. Tu portal: {enlace}', ['enlace' => $portal]);
     }
 
     private function historial(int $negocioId, int $eventoId, ?array $usuario, string $quien, string $accion): void

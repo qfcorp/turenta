@@ -270,6 +270,7 @@ final class Ventas
     public static function fechaTexto(string $fecha): string
     {
         $d = new DateTimeImmutable($fecha);
+        if (function_exists('fecha_idioma')) return fecha_idioma($d, false);   // en el idioma de la página
         $dias = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
         $meses = ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
         return $dias[(int) $d->format('w')] . ' ' . $d->format('j') . ' ' . $meses[(int) $d->format('n')] . ' ' . $d->format('Y');

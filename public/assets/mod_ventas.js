@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     caja.innerHTML = '';
                     const choques = d.choques || [];
                     if (!choques.length) {
-                        caja.appendChild(crear('p', 'aviso choque-libre', '✓ Libre: no hay otros eventos en ese espacio a esa hora.'));
+                        caja.appendChild(crear('p', 'aviso choque-libre', TR('✓ Libre: no hay otros eventos en ese espacio a esa hora.')));
                         return;
                     }
                     const av = crear('div', 'aviso ' + (d.bloqueado ? 'aviso-error' : 'aviso-alerta'));
@@ -126,11 +126,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const boton = libre.querySelector('#ver-libre');
         const res = libre.querySelector('#resultado-libre');
         const fechaForm = document.querySelector('#c-fecha');
-        const textos = { libre: 'Libre', consultar: 'Por confirmar', ocupado: 'Ocupada' };
+        const textos = { libre: TR('Libre'), consultar: TR('Por confirmar'), ocupado: TR('Ocupada') };
         const ayudas = {
-            libre: 'Está disponible. ¡Pide información antes de que la separen!',
-            consultar: 'Otra persona preguntó por esta fecha, pero aún no la separa. Escríbenos pronto.',
-            ocupado: 'Esta fecha ya no está disponible en este espacio.',
+            libre: TR('Está disponible. ¡Pide información antes de que la separen!'),
+            consultar: TR('Otra persona preguntó por esta fecha, pero aún no la separa. Escríbenos pronto.'),
+            ocupado: TR('Esta fecha ya no está disponible en este espacio.'),
         };
         const ver = async () => {
             if (!entrada.value) { res.textContent = 'Elige una fecha.'; return; }
@@ -155,16 +155,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 res.appendChild(lista);
                 if (hayLibre) {
                     const nota = crear('p', 'r-nota');
-                    const a = crear('a', 'boton boton-chico', 'Pedir información para esta fecha');
+                    const a = crear('a', 'boton boton-chico', TR('Pedir información para esta fecha'));
                     a.href = '#consulta';
                     a.addEventListener('click', () => { if (fechaForm) fechaForm.value = entrada.value; });
                     nota.appendChild(a);
                     res.appendChild(nota);
                 } else {
-                    res.appendChild(crear('p', 'r-nota suave', 'Prueba con otra fecha o escríbenos: te ayudamos a encontrar un día libre.'));
+                    res.appendChild(crear('p', 'r-nota suave', TR('Prueba con otra fecha o escríbenos: te ayudamos a encontrar un día libre.')));
                 }
             } catch (e) {
-                res.textContent = 'No pudimos revisar la fecha. Intenta otra vez o escríbenos.';
+                res.textContent = TR('No pudimos revisar la fecha. Intenta otra vez o escríbenos.');
             }
         };
         if (boton) boton.addEventListener('click', ver);

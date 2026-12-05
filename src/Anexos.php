@@ -309,8 +309,15 @@ TXT;
     public static function textoFirma(array $a, string $negocio, string $enlace): string
     {
         $nombre = trim(explode(' ', trim((string) $a['cliente']))[0]);
-        return "Hola $nombre, te saludamos de $negocio. Para sumar los extras que aprobamos a tu evento \"{$a['evento']}\", necesitamos que firmes el "
-             . mb_strtolower(mb_substr(self::titulo($a), 0, 1)) . mb_substr(self::titulo($a), 1) . ' (' . self::plata((float) $a['monto'])
-             . '). Toma un minuto desde tu celular: ' . $enlace . ' ¡Gracias!';
+        $m = function (string $t, array $v = []): string {
+            if (function_exists('msg_cliente')) return msg_cliente($t, $v);
+            $r = [];
+            foreach ($v as $k => $x) $r['{' . $k . '}'] = (string) $x;
+            return strtr($t, $r);
+        };
+        $titulo = $m(self::titulo($a));
+        return $m('Hola {nombre}, te saludamos de {negocio}. Para sumar los extras que aprobamos a tu evento "{evento}", necesitamos que firmes el', ['nombre' => $nombre, 'negocio' => $negocio, 'evento' => $a['evento']]) . ' '
+             . mb_strtolower(mb_substr($titulo, 0, 1)) . mb_substr($titulo, 1) . ' (' . self::plata((float) $a['monto'])
+             . $m('). Toma un minuto desde tu celular: {enlace} ¡Gracias!', ['enlace' => $enlace]);
     }
 }

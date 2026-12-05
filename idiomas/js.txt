@@ -1,0 +1,47 @@
+¡Copiado!
+Sin resultados
+No hay nadie con ese nombre en la lista. Revisa cómo se escribe o busca por el apellido.
+dijo que no venía
+no confirmó
+Ya entró completo
+Sin conexión. Se vuelve a intentar en 20 segundos.
+No se pudo guardar. Revisa tu conexión.
+No se pudo guardar.
+Sin conexión: tus cambios se guardan cuando vuelvas a tener internet.
+Cambios sin guardar…
+Guardado ✓
+✓ Libre: no hay otros eventos en ese espacio a esa hora.
+Está disponible. ¡Pide información antes de que la separen!
+Otra persona preguntó por esta fecha, pero aún no la separa. Escríbenos pronto.
+Esta fecha ya no está disponible en este espacio.
+Pedir información para esta fecha
+Prueba con otra fecha o escríbenos: te ayudamos a encontrar un día libre.
+No pudimos revisar la fecha. Intenta otra vez o escríbenos.
+No se guardó
+Sin conexión: no se guardó
+Nadie sentado todavía.
+Sentar invitados →
+Diámetro
+⟲ Girar
+Girar ⟳
+Cómo se usa
+Plano
+Están en invitados pero todavía no en el plano.
+Todavía no hay invitados en la lista.
+No se pudo guardar (revisa el internet). Lo intento otra vez en unos segundos.
+Vacía
+Con lugar
+Llena
+Se pasa
+Escribe el porcentaje para ver cómo quedan los precios.
+Escribe o elige una categoría para ver los productos.
+No hay productos con esa búsqueda. Usa la línea libre de arriba.
+igual al valor del evento
+faltan
+sobran
+Suma:
+✓ Suman 100 %
+Suman {n} %: deben sumar 100 %
+Libre
+Por confirmar
+Ocupada

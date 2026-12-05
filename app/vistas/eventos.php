@@ -6,7 +6,7 @@ $base = ['estado' => $estado] + array_filter(['q' => $f['buscar'], 'tipo' => $f[
                       'desde' => $f['desde'], 'hasta' => $f['hasta']], fn($v) => $v !== '' && $v !== null);
 $chips = ['activos' => 'Activos', 'consulta' => 'Consultas', 'cotizado' => 'Cotizados', 'separado' => 'Separados',
           'confirmado' => 'Confirmados', 'realizado' => 'Realizados', 'vendidos' => 'Vendidos', 'perdido' => 'Perdidos', 'cancelado' => 'Cancelados', '' => 'Todos'];
-$mesesCortos = ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+$mesesCortos = nombres_fecha('meses_c');
 ?>
 <div class="cabecera">
     <div>

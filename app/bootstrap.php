@@ -22,6 +22,24 @@ if (is_file($envFile)) {
 // Zona horaria del programa (TuRenta en EE.UU.: TURENTA_ZONA=America/New_York en config/.env)
 date_default_timezone_set(getenv('TURENTA_ZONA') ?: 'America/Guayaquil');
 
+// Idiomas (pieza compartida de Tukán): el idioma es POR USUARIO (usuarios.idioma); el botón 🌐 lo cambia y lo guarda en su cuenta.
+// Para el cliente final (portal, cotización, firma...) manda el idioma del negocio (negocios.idioma_publico, 'es' o 'en');
+// index.php lo pone en $GLOBALS['turenta_idioma_negocio'] antes de empezar a traducir.
+require_once __DIR__ . '/../src/tukan_idiomas.php';
+tukan_idioma_config([
+    'dir'       => dirname(__DIR__) . '/idiomas',
+    'usuario'   => function () {
+        if (empty($_SESSION['usuario_id'])) return null;
+        return usuario()['idioma'] ?? null;
+    },
+    'guardar'   => function (string $l) {
+        if (empty($_SESSION['usuario_id'])) return;
+        db()->prepare('UPDATE usuarios SET idioma = ? WHERE id = ?')->execute([$l, $_SESSION['usuario_id']]);
+    },
+    'defecto'   => fn () => $GLOBALS['turenta_idioma_negocio'] ?? (getenv('IDIOMA_PRUEBA') ?: null),
+    'faltantes' => getenv('IDIOMA_FALTANTES') ?: null,   // SOLO en pruebas
+]);
+
 // 2) Cargar clases de src/ y librerías de composer (TCPDF para los PDF)
 spl_autoload_register(function (string $clase): void {
     if (str_starts_with($clase, 'TuRenta\\')) {
@@ -135,24 +153,63 @@ function dinero(float|string|null $v): string
     return ($v < 0 ? '−$' : '$') . number_format(abs($v), 2, ',', '.');
 }
 
-/** Fecha corta en español: "sáb 14 nov 2026". */
+/**
+ * Nombres de días y meses en el idioma de la página (o en el que se pida). $tipo: dias, dias_c, meses (con '' al inicio), meses_c.
+ * Español es el de siempre; los otros salen de aquí para que las fechas no queden mezcladas con el idioma elegido.
+ */
+function nombres_fecha(string $tipo, ?string $idioma = null): array
+{
+    $idioma ??= function_exists('tukan_idioma_actual') ? tukan_idioma_actual() : 'es';
+    static $t = [
+        'es' => ['dias' => ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], 'dias_c' => ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'],
+                 'meses' => ['', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+                 'meses_c' => ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']],
+        'en' => ['dias' => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], 'dias_c' => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+                 'meses' => ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+                 'meses_c' => ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']],
+        'fr' => ['dias' => ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'], 'dias_c' => ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'],
+                 'meses' => ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+                 'meses_c' => ['', 'janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']],
+        'pt' => ['dias' => ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'], 'dias_c' => ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'],
+                 'meses' => ['', 'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'],
+                 'meses_c' => ['', 'jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']],
+        'it' => ['dias' => ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'], 'dias_c' => ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'],
+                 'meses' => ['', 'gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
+                 'meses_c' => ['', 'gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic']],
+    ];
+    return ($t[$idioma] ?? $t['es'])[$tipo];
+}
+
+/**
+ * Fecha escrita en el idioma de la página: corta "sáb 14 nov 2026" / "Sat, Nov 14, 2026"; larga "sábado 14 de noviembre de 2026" / "Saturday, November 14, 2026".
+ * $idioma: el del que va a leerla (la persona que usa la página, o el idioma del negocio si es para su cliente).
+ */
+function fecha_idioma(DateTimeInterface $d, bool $larga, bool $conAnio = true, bool $conDia = true, ?string $idioma = null): string
+{
+    $idioma ??= function_exists('tukan_idioma_actual') ? tukan_idioma_actual() : 'es';
+    $dia = nombres_fecha($larga ? 'dias' : 'dias_c', $idioma)[(int) $d->format('w')];
+    $mes = nombres_fecha($larga ? 'meses' : 'meses_c', $idioma)[(int) $d->format('n')];
+    $j = $d->format('j');
+    $y = $d->format('Y');
+    if ($idioma === 'en') {
+        return ($conDia ? $dia . ', ' : '') . $mes . ' ' . $j . ($conAnio ? ', ' . $y : '');
+    }
+    $de = in_array($idioma, ['es', 'pt'], true) && $larga ? ' de ' : ' ';
+    return ($conDia ? $dia . ' ' : '') . $j . $de . $mes . ($conAnio ? $de . $y : '');
+}
+
+/** Fecha corta: "sáb 14 nov 2026" (en inglés: "Sat, Nov 14, 2026"). */
 function fecha_corta(?string $fecha, bool $conAnio = true): string
 {
     if (!$fecha) return '';
-    $d = new DateTimeImmutable($fecha);
-    $dias = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
-    $meses = ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-    return $dias[(int) $d->format('w')] . ' ' . $d->format('j') . ' ' . $meses[(int) $d->format('n')] . ($conAnio ? ' ' . $d->format('Y') : '');
+    return fecha_idioma(new DateTimeImmutable($fecha), false, $conAnio);
 }
 
-/** Fecha larga: "sábado 14 de noviembre de 2026". */
+/** Fecha larga: "sábado 14 de noviembre de 2026" (en inglés: "Saturday, November 14, 2026"). */
 function fecha_larga(?string $fecha): string
 {
     if (!$fecha) return '';
-    $d = new DateTimeImmutable($fecha);
-    $dias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-    $meses = ['', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-    return $dias[(int) $d->format('w')] . ' ' . $d->format('j') . ' de ' . $meses[(int) $d->format('n')] . ' de ' . $d->format('Y');
+    return fecha_idioma(new DateTimeImmutable($fecha), true);
 }
 
 function hora_corta(?string $hora): string
@@ -208,7 +265,7 @@ function usuario(): ?array
     $st = db()->prepare(
         'SELECT u.id, u.nombre, u.email, u.rol, u.negocio_id, u.telefono,
                 n.nombre AS negocio, n.slug, n.plan_codigo, n.estado, n.prueba_hasta, n.activo_hasta, n.color, n.iva_pct,
-                n.pausa_tipo, n.pausa_motivo, pl.nombre AS plan_nombre
+                n.pausa_tipo, n.pausa_motivo, pl.nombre AS plan_nombre, u.idioma
            FROM usuarios u JOIN negocios n ON n.id = u.negocio_id JOIN planes pl ON pl.codigo = n.plan_codigo
           WHERE u.id = ? AND u.activo AND n.eliminado_en IS NULL'
     );
@@ -485,4 +542,53 @@ function telefono_en(?string $tel): string
     $d = (string) preg_replace('/\D/', '', (string) $tel);
     if (strlen($d) === 11 && $d[0] === '1') $d = substr($d, 1);
     return strlen($d) === 10 ? '(' . substr($d, 0, 3) . ') ' . substr($d, 3, 3) . '-' . substr($d, 6) : (string) $tel;
+}
+
+/**
+ * Idioma del CLIENTE FINAL del negocio del usuario que está usando el panel: el del negocio (negocios.idioma_publico, 'es' o 'en').
+ * Es el idioma de los mensajes de WhatsApp, PDF y correos que salen hacia ese cliente (no el idioma que el usuario eligió para su panel).
+ * Sin sesión (tareas automáticas, pruebas) es español.
+ */
+function idioma_cliente(?int $negocioId = null): string
+{
+    static $cache = [];
+    if ($negocioId === null) {
+        if (PHP_SAPI === 'cli' || empty($_SESSION['usuario_id'])) return 'es';
+        $negocioId = (int) (usuario()['negocio_id'] ?? 0);
+    }
+    if ($negocioId <= 0) return 'es';
+    if (!isset($cache[$negocioId])) {
+        try {
+            $st = db()->prepare('SELECT idioma_publico FROM negocios WHERE id = ?');
+            $st->execute([$negocioId]);
+            $cache[$negocioId] = (string) $st->fetchColumn() === 'en' ? 'en' : 'es';
+        } catch (Throwable) {
+            $cache[$negocioId] = 'es';
+        }
+    }
+    return $cache[$negocioId];
+}
+
+/**
+ * Texto para el cliente final en SU idioma. La plantilla lleva las partes variables entre llaves ({nombre}, {negocio}…):
+ * se traduce la plantilla entera con el diccionario (tukan_tr) y después se rellenan los valores. Sin traducción sale en español.
+ */
+function msg_cliente(string $plantilla, array $valores = [], ?string $idioma = null): string
+{
+    $idioma ??= idioma_cliente();
+    $t = function_exists('tukan_tr') ? tukan_tr($plantilla, $idioma) : $plantilla;
+    $r = [];
+    foreach ($valores as $k => $v) $r['{' . $k . '}'] = (string) $v;
+    return strtr($t, $r);
+}
+
+/** Frases que escribe el JavaScript (public/assets/*.js las pide con TR('...')); el diccionario las traduce. */
+function idiomas_js_turenta(): array
+{
+    static $f = null;
+    if ($f === null) {
+        $a = RAIZ . '/idiomas/js.txt';
+        $f = is_file($a) ? array_values(array_filter(array_map('rtrim', file($a) ?: []), fn ($l) => $l !== '')) : [];
+    }
+    return $f;
 }

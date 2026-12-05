@@ -5,7 +5,7 @@ use TuRenta\{Pagos, WhatsApp};
  * @var array $t @var int $filtro @var array $porVencer @var bool $puede @var int $mensajesHoy @var array $u
  */
 $cambio = $t['cobrado_anterior']['total'] > 0 ? (int) round(($t['cobrado_mes']['total'] - $t['cobrado_anterior']['total']) * 100 / $t['cobrado_anterior']['total']) : null;
-$meses = ['', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+$meses = nombres_fecha('meses');
 $mesActual = $meses[(int) date('n')];
 $mesAnterior = $meses[(int) (new DateTimeImmutable('first day of last month'))->format('n')];
 $pl = fn(int $n, string $uno, string $varios) => $n . ' ' . ($n === 1 ? $uno : $varios);

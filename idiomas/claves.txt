@@ -1,0 +1,3255 @@
+" debe ser mayor que {n}
+" debe ser un número entero
+" está dos veces en el paquete. Déjalo una sola vez
+" no es un valor válido
+" no puede ser negativo
+", una por línea
+"Agregar calendario"
+"Desde URL"
+"Otros calendarios"
+"Por persona" se multiplica solo por los invitados en la cotización
+"WEB"
+"Ya llegué" se marca el mismo día del evento
+($, antes del IVA)
+($, opcional)
+($; vacío = el habitual)
+(JPG o PNG, se ve en tu página pública)
+(YouTube, Facebook o el que mande QF Producciones)
+(anual)
+(aproximado)
+(apágalo también)
+(banquete)
+(canción, quién habla…)
+(capacidad {n})
+(capacidad {s})
+(como dice tu RUC)
+(como sale en la factura)
+(con datos de ejemplo)
+(con este entra)
+(confirmados + por responder)
+(cédula/RUC {n}) el {n}/{n}/{n} a las {n}
+(cédula/RUC {s}) el {s}
+(cóctel)
+(de donde salen los equipos)
+(desarrolladores) →
+(el plan Completo no tiene límite de usuarios)
+(el tuyo)
+(enlace)
+(está debajo del QR)
+(eventos trabajados)
+(foto o PDF, opcional)
+(guardado; déjalo vacío para no cambiarlo)
+(hasta cuántos minutos tarde todavía cuenta "a tiempo")
+(incluidos en el precio)
+(la copia se guarda {n} año).
+(la ve el cliente en Mi plan: sin precios)
+(listo)
+(lo marcó el proveedor)
+(lo que conversaron, ideas, pedidos)
+(lo que le retienes; baja lo que le pagas)
+(lo que piensa gastar, opcional)
+(lo ve el cliente)
+(los administradores no cuentan)
+(minutos, opcional)
+(mínimo {n} caracteres)
+(n.º de transferencia o de cheque)
+(obligatorio si no puedes)
+(obligatorio: sirve para saber por qué se pierden ventas)
+(opcional)
+(opcional, para el contrato)
+(opcional, recomendada)
+(opcional, sale en la cotización)
+(opcional, te sirve para vender mejor)
+(opcional: aseguradora, número…)
+(opcional; si no, sale la descripción del catálogo)
+(optional)
+(para WhatsApp)
+(para comparar precios)
+(para el contrato)
+(para enviarle el acceso)
+(para saber si cumplió a tiempo)
+(por unidad)
+(precio acordado)
+(precio base, opcional)
+(precios, qué incluye…)
+(saldo {s})
+(sale en la cotización)
+(sale en tu página pública)
+(salón, jardín, terraza…) para poder ubicar el evento
+(si es posfechado)
+(si fue de un proveedor)
+(si necesitas cambiarlo, pídeselo al dueño o escríbenos)
+(si subes PDF o foto)
+(sin IVA)
+(sin leer)
+(solo la ves tú)
+(solo lo ves tú)
+(solo tú)
+(talla de uniforme, si tiene carro…)
+(tu invitación es para {n})
+(tu invitación es para {s})
+(una por línea)
+(uno cada {n} invitados aprox.). Puedes cambiar la regla en Configuración
+(uno cada {s}invitados aprox.). Puedes cambiar la regla en Configuración
+(vacío = el calculado)
+(vacío = precio del catálogo)
+(vacío = según su crédito)
+(vacío = sin límite)
+(vacío = ya se hizo)
+(vendido, en dólares con IVA)
+({n} % IVA)
+({n} = contado)
+({n} = primero)
+({n} activos)
+({n} de {n} a tiempo)
+({n} invitados)
+({n} invitados, IVA incluido)
+({n} min)
+({s}). Al elegir uno, pasa a compra y los demás se cancelan
+({s}activos)
+({s}de {s}a tiempo)
+({s}invitados)
+({s}invitados, IVA incluido)
+({s}min)
+({s}sentados · {s})
+). Toma un minuto desde tu celular: {enlace} ¡Gracias!
++ IVA
+, entrada a las {hora}
+. Míralo en tu portal: {enlace}
+. Por favor confirma que vas aquí: {enlace} ¡Gracias!
+A mano
+A nombre de
+A quién llamamos si hay que decidir algo en el momento
+A quién llamar, escribir o recibir. Nada se queda sin respuesta
+ANULADO
+ANULADO{s}: {s}
+API keys
+APIs y servicios → Biblioteca
+APIs y servicios → Credenciales → Crear credenciales → Clave de API
+Abierta
+Abiertas y en proceso
+Abonada
+Abr {n}
+Abre
+Abril
+Abril {n}
+Abrir
+Abrir Telegram y conectar
+Abrir el menú
+Abrir el plano
+Abrir en PDF
+Abrir evento {s}
+Abrir la reserva en línea
+Abrir modo en vivo
+Abrir modo puerta
+Abrir portal
+Acceso de {s}
+Accesos rápidos
+Acciones
+Acción
+Acción no válida.
+Aceptada
+Aceptar
+Aceptar cotización
+Aceptar en nombre del cliente
+Acepto la cotización por {s}
+Aceptó la cotización N.º {n} (versión {n}) por {n} dólares
+Acercar
+Acercar o alejar
+Activar
+Activo
+Activos
+Actual
+Actualizar o resolver
+Actualizó el menú elegido y los detalles del cliente
+Además hay {s}en eventos cotizados que todavía no pagan la reserva
+Admin {n}
+Admin {n} ya puede entrar. Envíale su contraseña temporal (se muestra una sola vez)
+Administración de TuRenta
+Administrador
+Administrador (mismos permisos que el dueño)
+Administradores: {n} de {n}
+Administradores: {s}de {s}
+Agendar para
+Ago {n}
+Agosto
+Agosto {n}
+Agradecer y pedir una reseña
+Agrega a los que trabajan contigo seguido (DJ, fotógrafo, florería). Los que trae el cliente se anotan directo en cada evento
+Agrega a tus meseros y demás personal
+Agrega a tus meseros, cocineros y guardias con su celular. Después los asignas a cada evento desde “Día del evento” y les mandas el aviso por WhatsApp con un toque
+Agrega al menos un producto al paquete
+Agrega invitados en la lista para sentarlos en las mesas
+Agrega invitados uno por uno o pega la lista completa (desde WhatsApp, Excel o el bloc de notas). Después mandas la invitación digital a cada uno por WhatsApp
+Agrega lo que vendes (menú, barra, DJ, decoración…) con su precio. Después lo juntas en paquetes
+Agrega más personas
+Agrega productos
+Agrega su celular para mandarle el enlace por WhatsApp
+Agrega tus sillas, mesas y mantelería
+Agrega tus sillas, mesas y mantelería con la cantidad que tienes y lo que cuesta reponer cada una
+Agregar
+Agregar (queda aprobada)
+Agregar a alguien
+Agregar a la lista
+Agregar al catálogo
+Agregar al cronograma
+Agregar al evento
+Agregar al personal
+Agregar al plano
+Agregar del catálogo
+Agregar el primero
+Agregar invitado
+Agregar mesas
+Agregar mobiliario
+Agregar o quitar preguntas de este evento
+Agregar otro pago
+Agregar otro producto
+Agregar paquete
+Agregar persona
+Agregar pregunta
+Agregar producto
+Agregar proveedor
+Agregar tarea
+Agregar un momento
+Agregar un paquete completo
+Agregar una pregunta
+Agregar una tarea
+Agregarlo
+Agrégala
+Agéndalas desde cada evento, en la parte de Seguimiento
+Ahora
+Ahorros
+Ahí ve sus próximos eventos con horario, dirección y mapa, confirma si va y revisa sus pagos. No necesita usuario ni contraseña
+Ajustar
+Ajustes de demo y promociones actualizados
+Ajustes guardados.
+Ajustes → Calendario → Cuentas → Agregar cuenta → Otra → Agregar calendario suscrito → pega el enlace
+Al abrirla, cada invitado ve la fecha, la hora y el mapa, confirma cuántos van y recibe su código QR para la entrada. {s}
+Al aceptar, el local prepara tu plan de pagos. La fecha queda separada cuando pagues la reserva
+Al coordinador
+Al día
+Al día (no vencido)
+Al enviarlo, el texto ya no se puede cambiar. ¿Dejarlo listo para firmar?
+Al enviarlo, el texto ya no se puede cambiar. ¿Enviar el contrato para firmar?
+Al final sí puedo ir
+Al fotógrafo
+Al mandarlo, márcala como enviada
+Al pagar esto, la fecha queda separada y bloqueada
+Al terminar vuelves a tu portal y el pago se suma solo
+Alejar
+Algo
+Algo falló al abrir esta página. Intenta de nuevo en un momento
+Almuerzo de fin de año
+Alquiler de mobiliario
+Alquiler del espacio
+Amigos
+Amigos del novio
+Ana Pérez
+Ana Torres
+Ancho (m)
+Ancho del salón (m)
+Anexo
+Anexo firmado
+Anexo por extras
+Anexo {n} al contrato N.º {n}
+Anexos de contrato que falta firmar
+Anexos del contrato
+Animadores, accesorios y zanqueros
+Aniversario
+Anota una consulta real y cotízala en {n} minutos
+Anotar una consulta
+Antes de seguir, lee y acepta
+Anticipo
+Anticipo habitual
+Anticipo pactado
+Anticipo pactado ($)
+Antigüedad de saldos
+Anual (incluye dominio propio)
+Anulado
+Anular
+Anular contrato
+Anular este contrato
+Anular pago
+Apagar un módulo no borra nada: solo se esconde. Si lo vuelves a encender, todo sigue como estaba
+Aparece en la cotización, el contrato y tu página pública
+App instalable en el celular
+Aprobado
+Aprobar
+Aprobar y encender
+Aprobar y sumar al evento
+Aprox
+Aproximada, la ajustamos en el cronograma
+Aquí aparecen cada día los recordatorios de cuotas, contratos por firmar, cotizaciones sin respuesta, personal por confirmar, listas de invitados y reseñas
+Aquí te escriben los clientes desde tu página
+Aquí verás cada pago que te hagamos
+Aquí verás tu cotización y tu contrato cuando estén listos
+Aquí verás tus pagos después de cada evento
+Archivo XML
+Archivos del periodo elegido. Se abren directo en Excel o Google Sheets, con tildes y columnas en su lugar
+Arco, pasillo y sillas decoradas
+Arma el plano del salón
+Arma la cotización en un minuto con un paquete y ajústala a lo que pidió el cliente. Después se la mandas por WhatsApp con un enlace para que la vea y la acepte desde su celular
+Arma tu lista, las mesas y manda las invitaciones por WhatsApp. Cada invitado confirma desde su celular y recibe su código QR para la entrada
+Arma una vez cómo se acomoda cada espacio (boda con mesas redondas, corporativo en escuela…) y úsalo en cada evento
+Armar
+Armar el plan automático
+Armar plan
+Asignado. Mándale el aviso por WhatsApp para que confirme
+Asignados
+Asignar
+Asignar los {n} meseros que faltan
+Asignar los {s}meseros que faltan
+Asignar meseros y personal
+Asignar personal
+Asistente IA
+Asistió
+Así el contrato sale con el valor, lo contratado y el plan de pagos
+Así llega por WhatsApp
+Así los paquetes no se quedan con el precio viejo
+Así quedarían tus proveedores con lo que estás probando (todavía no se guardó)
+Así se calcula hoy
+Así va TuRenta hoy, {n}/{n}/{n}
+Atender
+Atiende consultas, cotiza, hace contratos y registra cobros
+Atrasadas
+Auditorio / teatro
+Aunque sume muchos puntos, no sale como el mejor
+Automática
+Automáticas
+Automático
+Avance de pagos
+Avance del formulario
+Avisamos que no puedes con la orden
+Avisar al cliente por WhatsApp
+Avisar para revisar el precio (meses antes)
+Avisaste que no puedes ir
+Aviso mínimo (días)
+Avisos
+Avisos en Telegram
+Avisos por Telegram
+Avisos sin leer
+Avisos y conexiones
+Avisos · TuRenta
+Avisos{s}
+Avisó que no puede ir
+Ayuda
+Ayuda e inteligencia artificial
+Ayuda para el cliente
+Ayuda · TuRenta
+Azul
+Azul petróleo
+Año
+Año anterior
+Año {n}
+Año {n} · del {n}/{n}/{n} al {n}/{n}/{n}
+Año {s}
+Bachata
+Baile
+Baile sorpresa
+Bajar
+Bajar {s}
+Bajar: {s}
+Bajaste
+Balance
+Banco
+Banco Pichincha
+Barra
+Barra libre nacional ({n} horas)
+Bartender
+Base
+Base IVA {n} %
+Base IVA {s}%
+Base {n} %
+Base · dueño y administradores
+Bautizo
+Baños
+Bebidas
+Bitácora
+Bocaditos de sal y dulce
+Boda
+Boda Oro, Quince años…
+Boda de Ana y Luis
+Boda de ejemplo
+Boda en vivo
+Boda en vivo (QF Producciones)
+Boda en vivo (transmisiones)
+Boda {n} en mesas redondas
+Boda {n} redondas
+Bohemio
+Borra este cronograma y carga uno de ejemplo desde la hora de inicio
+Borra este plano para elegir otra distribución. Las mesas y los invitados sentados no se pierden
+Borrador
+Borrador: revise los datos antes de guardar. Nada se envía al cliente
+Borrar
+Borrar el plano
+Borrar mesa
+Borrar mi cuenta
+Borrar y firmar de nuevo
+Borrar: {s}
+Brindis
+Brindis con espumante
+Buena música, llegó un poco tarde
+Buenas noches
+Buenas noches, {s}
+Buenas tardes
+Buenas tardes, {s}
+Bueno
+Bueno desde
+Buenos días
+Buenos días, {s}
+Buffet
+Busca, filtra y abre cualquier evento
+Buscar
+Buscar cliente
+Buscar en el catálogo
+Buscar en el catálogo…
+Buscar en mis clientes
+Buscar evento o cliente…
+Buscar invitado
+Buscar por nombre o celular
+Buscar por nombre, celular, cédula o correo
+Buscar producto
+Buscar: menú, DJ, sillas…
+Básico
+Cabina DJ
+Cada año
+Cada cuántos minutos
+Cada cuántos minutos se ofrece una hora: entre {n} y {n}
+Cada evento recibe una copia de este formulario. Si cambias algo aquí, vale para los eventos que todavía no lo tienen; los formularios ya copiados no cambian
+Cada local
+Cada local mide a sus proveedores a su manera. {s}
+Cada mes
+Cada mesa puede tener de {n} a {n} puestos
+Cada módulo más ($)
+Cada plan es un precio base + los módulos que trae. Lo que cambies aquí se ve al instante en Mi plan de cada negocio y en los próximos pagos
+Cada plan trae la base y un grupo de módulos. Puedes cambiar de plan o agregar módulos sueltos: pide la cotización y Tukán te escribe con el valor
+Cada proveedor ve sus eventos y el cronograma, confirma órdenes, sube su factura y ve sus pagos y saldo
+Cada vendedor ve su meta en el Inicio. Cuenta lo que vende como "vendedor" del evento
+Cada {n} meses
+Calculado al mes
+Calcular
+Calcular el tiempo de viaje con el mapa
+Calcular para
+Calendario
+Calendario sin doble reserva (lo impide el sistema) y próximos sábados
+Calendario · TuRenta
+Califica de {n} a {n} estrellas
+Calificación
+Calificación (estrellas)
+Calificación: el promedio de estrellas ({n} estrellas = {n}). Puntualidad: el % de llegadas y momentos del cronograma a tiempo, con {n} minutos de tolerancia. Cumplimiento: el % de eventos en que cumplió (con observaciones cuenta la mitad)
+Call or text {s}and mention booking
+Call {s}
+Cambia los valores y mira aquí, antes de guardar, cómo quedarían {n} de tus proveedores
+Cambiar
+Cambiar condiciones o evento
+Cambiar contraseña
+Cambiar el cálculo
+Cambiar el detalle
+Cambiar el enlace
+Cambiar el plan a mano
+Cambiar el valor pedido
+Cambiar evaluación
+Cambiar hora o notas
+Cambiar horario o pago
+Cambiar las plantillas de contrato
+Cambiar metas
+Cambiar mi contraseña
+Cambiar mi respuesta
+Cambiar plan (sin cobrar)
+Cambiar precios
+Cambio
+Cambios
+Cambios anteriores
+Cambios guardados.
+Cambios sin guardar…
+Cambió OC-{n}: retención ${n}
+Camino del evento
+Cancelada
+Cancelada: {s}
+Cancelado
+Cancelado en Payphone
+Cancelados
+Cancelar
+Cancelar evento
+Cancelar mi plan
+Cancelar pedido
+Cancelar {s}
+Cancelaste el pago con tarjeta. Puedes intentarlo de nuevo o pagar por transferencia
+Cancelaste el pedido
+Canciones que NO quieren que suenen
+Canción de entrada de la novia
+Canción del primer baile
+Canción del vals
+Canción: Perfect – Ed Sheeran
+Cant
+Cantidad
+Cantidad de {s}
+Capacidad de pie
+Capacidad sentados
+Capitán de meseros
+Carga todo el paquete con los invitados del evento ({n})
+Carga todo el paquete con los invitados del evento ({s})
+Carga tu lista de invitados: cada uno recibe su invitación con QR para confirmar y entrar el día del evento
+Cargamos ejemplos: cambia los nombres, fotos y precios por los tuyos
+Cargando la cajita de pago…
+Cargar cronograma de ejemplo
+Cargar el formulario de {s}
+Cargar mi lista de invitados
+Carpas
+Categoría
+Catálogo
+Catálogo de módulos
+Catálogo de módulos guardado ({n} cambios)
+Catálogo y espacios
+Catálogo y precios
+Catálogo y precios · TuRenta
+Celebra tu boda, tus quince años o el evento de tu empresa con nosotros{s}
+Celebramos
+Celular
+Celular (WhatsApp)
+Celular de DeUna
+Celular del cliente
+Celular del dueño
+Cena
+Centros de mesa con flores naturales
+Ceremonia
+Cerrado
+Cerrado{s}
+Cerrado{s}{s}
+Cerrar
+Cerrar el detalle del día
+Cerrar fecha
+Cerrar sesión
+Cheque
+Cheque para el
+Cheques por cobrar ({n})
+Cheques por cobrar ({s})
+Cheques posfechados por cobrar
+Cierre y despedida
+Ciudad
+Civil
+Clave de Google Maps
+Clave de acceso
+Cliente
+Cliente anterior
+Cliente desde {s}
+Cliente guardado
+Cliente nuevo
+Cliente o invitado de un local
+Cliente · TuRenta
+Clientes
+Clientes con su historial
+Clientes · TuRenta
+Clásico y elegante
+Cláusulas y variables del contrato
+Cobertura completa, álbum y video resumen
+Cobra IVA
+Cobrado
+Cobrado en el periodo
+Cobrado en {s}
+Cobrado por mes
+Cobrar el saldo
+Cobras
+Cobro
+Cobros
+Cobros en línea
+Cobros en línea (Stripe o Payphone)
+Cobros · TuRenta
+Cocina
+Cocina y meseros
+Color actual
+Color de tu marca
+Color en el calendario
+Colores de la decoración
+Colores, música, alergias, horarios especiales…
+Columna
+Columna u obstáculo
+Comentario
+Comida
+Comida especial
+Comida especial de los invitados
+Comida y bebida
+Comisiones
+Comisión
+Comisión de vendedores
+Comisión del vendedor (%)
+Comparar precios: {s}
+Comparar versiones
+Comparte este enlace con la familia que no puede asistir para que vea el evento desde cualquier lugar
+Compartir por WhatsApp
+Compartir…
+Completa los datos de tu negocio
+Completo
+Compra
+Compra (orden de compra)
+Compra cancelada. Ya no suma a la deuda ni al costo del evento
+Compra confirmada
+Compra general del negocio —
+Compra ya confirmada por el proveedor
+Compra · TuRenta
+Comprado
+Comprado este año
+Compras
+Compras a proveedores
+Compras varias
+Compras · TuRenta
+Comprobante
+Comprobante confirmado: ya suma a lo pagado
+Comprobante rechazado
+Comprobante rechazado. Avísale al cliente para que suba otro o te escriba
+Comprobantes por revisar
+Comprobantes por revisar ({n})
+Comprobantes por revisar ({s})
+Comprueba que un contrato de TuRenta es auténtico y que nadie cambió su texto
+Con autoridades, solo si la ley lo exige.
+Con código del país: {n}…
+Con el XML (lo más fácil)
+Con el pedido de demo N.º {n}
+Con esa retención, lo pagado quedaría mayor que lo que se debe
+Con esos minutos de montaje y desmontaje, el evento {s}del
+Con la bendición de Dios y de nuestros padres, queremos compartir contigo este día tan especial
+Con la cámara del celular se abre tu página. Para imprimirlo, haz una captura de pantalla o imprime esta página
+Con los cambios
+Con los costos del catálogo en la cotización
+Con lugar
+Con menos eventos que ese mínimo sale "Sin datos suficientes". {n} = siempre que haya algo medido
+Con mucha alegría te invitamos a *{evento}*.
+Con nombre, celular y fecha basta para empezar. Lo demás se completa después
+Con quién se comparten
+Con saldo por pagar
+Con su nombre, cédula y la firma con el dedo. Te llega un aviso
+Con tarjeta de crédito o débito
+Con una incidencia grave, el nivel tiene un tope
+Condiciones
+Condiciones que acepta el cliente
+Condiciones que salen en la cotización
+Conecta tu Telegram
+Conectar mi Telegram
+Configuración
+Configuración propia
+Configuración · TuRenta
+Configurar
+Configure el correo de Tukán
+Confirma tu asistencia aquí (ahí también está tu código QR para la entrada):
+Confirmada
+Confirmadas o realizadas: {n}
+Confirmado
+Confirmados
+Confirmar
+Confirmar cancelación
+Confirmar evento
+Confirmar hasta
+Confirmar número final de invitados
+Confirmar proveedores externos y horarios de llegada
+Confirmar: el dinero llegó
+Confirmar: no aprobar
+Confirmar: perdido
+Confirmaron
+Confirmaste la orden
+Confirmaste la orden OC-{n}. ¡Gracias!
+Confirmaste que vas
+Confirmaste {s}
+Confirmo la orden
+Confirmo que el cliente aceptó esta cotización
+Confirmó
+Confirmó {n} de {n}
+Conformes ({n}-{n}): {n}
+Conformes ({n}-{n}): {s}
+Consejo: arma una vez la distribución de cada espacio en
+Consejo: pon el enlace de tus reseñas de Google en Configuración para que vaya en el mensaje
+Consulta
+Consulta nueva: {s}
+Consulta tu fecha
+Consultas
+Consultas nuevas sin atender
+Consultas sin atender
+Consultas: {n}
+Contactado
+Contacto
+Contador
+Contando la reserva y el saldo. Ej.: {n} = reserva, una cuota y el saldo
+Continue to payment
+Contra el año anterior ({s})
+Contraseña
+Contraseña actual
+Contraseña del dueño
+Contraseña nueva
+Contraseña nueva creada. La anterior ya no funciona
+Contraseña nueva creada. La anterior ya no sirve
+Contraseña temporal
+Contraseña y Telegram
+Contratado
+Contrato
+Contrato N.º {n}
+Contrato N.º {s}
+Contrato anulado
+Contrato anulado. Si hace falta, prepara uno nuevo
+Contrato con firma en el celular
+Contrato con tu plantilla y variables que el cliente firma con el dedo en su celular, con huella y QR de verificación. Anexos por extras
+Contrato firmado
+Contrato firmado. El evento va
+Contrato general
+Contrato listo para firmar. El cliente no tiene celular guardado: copia el enlace y mándaselo
+Contrato listo para firmar. El texto ya no se puede cambiar. Mándale el enlace al cliente
+Contrato marco
+Contrato preparado con los datos del evento. Léelo, corrige lo que haga falta y envíalo para firmar
+Contrato · TuRenta
+Contratos con firma
+Contratos de este evento
+Contáctanos para contratar
+Conversión
+Conversión · {n} de {n} consultas
+Conversión · {s}de {s}consultas
+Coordina: {s}
+Coordinación
+Coordinación integral el día del evento
+Coordinación y meseros
+Coordinador
+Coordinador del día
+Coordinadora del evento
+Copa de agua
+Copa de vino
+Copia creada. Cámbiale el nombre y lo que necesites
+Copiar
+Copiar a otra fecha
+Copiar datos
+Copiar el mensaje
+Copiar enlace
+Copiar enlace de firma
+Copiar enlace de verificación
+Copiar enlace del portal
+Copiar la versión anterior
+Copiar mensaje
+Copiar respuesta para el cliente
+Copiar su invitación
+Copie el mensaje desde WhatsApp y péguelo aquí (hasta {n} letras). No se envía nada al cliente
+Copie el mensaje desde WhatsApp y péguelo aquí (hasta {s}letras). No se envía nada al cliente
+Corporativo
+Corregir ingreso (−{n})
+Correo
+Correo del cliente
+Correo del dueño
+Correo enviado a
+Correo para entrar
+Corriente
+Cortesía (sin costo)
+Costo
+Costo ($)
+Costo de reposición
+Costo del problema ($)
+Costo estimado
+Costo estimado de la cotización
+Costo y descuento al proveedor
+Costo {s}
+Cotizaciones con IVA, descuento y versiones, en PDF con QR y con enlace para que el cliente la acepte
+Cotizaciones sin respuesta
+Cotización
+Cotización N.º {n}
+Cotización N.º {s}
+Cotización N.º {s}· hecha el {s}· válida hasta el
+Cotización aceptada
+Cotización aceptada: N.º {n} por
+Cotización aceptada: N.º {s}por
+Cotización desde un mensaje
+Cotización desde un mensaje · TuRenta
+Cotización enviada. El cliente no tiene celular: copia el enlace y mándaselo por donde puedas
+Cotización guardada
+Cotización marcada como enviada.
+Cotización marcada como rechazada. Si el cliente pide cambios, crea una nueva versión
+Cotización y contrato
+Cotización · TuRenta
+Cotizadas: {n}
+Cotizado
+Cotizados
+Crea al menos uno (por ejemplo "Salón principal") para empezar a registrar eventos
+Crea de {n} a {n} mesas a la vez
+Crea tu primer evento
+Crea una nueva versión, envíala y, cuando la acepte, el valor del evento y el plan de pagos se actualizan solos. Si ya hay contrato, prepara uno nuevo
+Crea uno
+Crea uno cada vez que alguien pregunte por una fecha. Así nunca se te olvida responder y ves el calendario siempre al día
+Crea uno nuevo: el anterior deja de funcionar al instante. Después tendrás que agregar el nuevo en Google Calendar
+Crear cotización
+Crear demo
+Crear distribución
+Crear el primer espacio
+Crear el primer evento
+Crear el primero
+Crear espacio
+Crear evento
+Crear la primera
+Crear las mesas
+Crear mesas
+Crear nueva versión
+Crear paquete
+Crear un espacio
+Crear usuario
+Cristalería
+Cronograma
+Cronograma del evento
+Cronograma del evento aprobado por el cliente
+Cronograma en vivo
+Cronograma minuto a minuto con modo en vivo, personal del evento con su portal y confirmación, hoja del evento en PDF para todo el equipo
+Cronograma ordenado por hora
+Crossover
+Créala por tu cliente. Se carga con datos de ejemplo y todos los módulos encendidos, y el sistema le genera una contraseña temporal que te muestra para que se la envíes
+Crédito
+Crédito del proveedor
+Cualquier evento
+Cuando apruebas extras que el cliente pidió desde su portal y el evento ya tiene el contrato firmado, se prepara solo un anexo con este texto para que el cliente lo firme desde su celular. Lleva los extras, su valor, el nuevo total y la cuota nueva
+Cuando creas un evento, estas tareas se copian solas con su fecha (ej. "Degustación" {n} días antes). Te avisamos cuando estén por vencer. Cambiarlas aquí no afecta a los eventos que ya existen
+Cuando la cuenta vuelva a estar activa, entras aquí mismo con tu correo y tu contraseña
+Cuando pagues, sube aquí la foto o captura del comprobante
+Cuando registres una compra en
+Cuando un cliente pide la transmisión en vivo de su evento, se escribe a este WhatsApp para coordinarla. Por defecto es el de QF Producciones
+Cuando un cliente pregunte por una fecha, créale un evento: aparecerá aquí en "Consulta" y lo irás moviendo hasta "Confirmado"
+Cubre
+Cuenta
+Cuenta lo que volvió. Por cada ítem dañado se cobra su costo de reposición
+Cumbia
+Cumpleaños
+Cumplimiento
+Cumplimiento de la meta
+Cumplió
+Cumplió con observaciones
+Cuota
+Cuota {n}
+Cuotas que vencen o ya vencieron
+Cuotas vencidas
+Cuotas vencidas o por vencer
+Cuotas vencidas{s}
+Cupo
+Cupo de crédito
+Cuándo
+Cuánto pagas
+Cuánto quieres vender cada mes
+Cuánto quieres vender cada mes. Se compara con lo vendido (igual que en Reportes: eventos que se separaron o confirmaron ese mes) y con el mismo mes del año anterior
+Cuánto tiempo se guardan
+Cuántos entran
+Cuéntanos de tu negocio. Te contactamos, preparamos la demo con datos de ejemplo y te la mostramos
+Cuéntanos en un minuto qué te pareció la comida, la atención y la organización
+Cuéntanos la música, la decoración, el menú y los detalles para preparar todo a tu gusto
+Cámbiale la descripción, el logo y el color en la pestaña
+Cédula
+Cédula o RUC
+Cédula o RUC del cliente
+Cédula/RUC
+Cóctel (de pie)
+Cóctel y fotos con los novios
+Código
+Código QR
+Código de verificación
+Código del evento
+Código no válido
+Cómo
+Cómo cumple
+Cómo llegar
+Cómo llegar (mapa)
+Cómo pagó
+Cómo se borran los datos
+Cómo se calcula el puntaje
+Cómo se calcula el puntaje · TuRenta
+Cómo se devolvió
+Cómo se resolvió
+Cómo se usa
+Cómo te pagan tus clientes
+Cómo te pagaron ({n} pagos)
+Cómo te pagaron ({s}pagos)
+Cómo va la cotización
+DJ Fiesta Total
+DJ con sonido e iluminación ({n} horas)
+DJ y animadores
+DJ {n} horas
+DJ, fotógrafos, florerías, catering y más: lo que les compras, lo que les debes, sus documentos y cómo cumplen
+DJ, fotógrafos, floristas
+Dar mi opinión
+Dar más días de demo
+Date and time
+Datos
+Datos de cobro guardados. Tus clientes los ven en su portal de pagos
+Datos del dueño
+Datos del evento
+Datos del negocio
+Datos del negocio guardados. Ya salen en tus cotizaciones, contratos y en tu página
+Datos no válidos para
+Datos para transferencia
+Datos técnicos
+Datos, reglas, cobros, página pública
+Daños registrados:
+De contado
+De hoy en adelante
+De las consultas que llegaron en el periodo, cuántas se vendieron. Sirve para saber qué red social y qué tipo de evento te traen clientes de verdad
+De los clientes del local
+De los eventos que se hacen en el periodo: lo cobrado sin IVA, menos los gastos y las compras a proveedores del evento, y lo pagado al personal. Si todavía no registraste gastos ni compras, usamos el costo estimado de la cotización (marcado con *)
+De los invitados
+De mi lista de proveedores
+De quién
+De qué compra se descuenta
+DeUna
+Decoración
+Decoración de ceremonia
+Decoración floral de mesas
+Decoración y flores
+Definir decoración y colores
+Degustación
+Degustación del menú con los novios
+Deja una línea en blanco entre cláusulas. Las líneas que empiezan con • salen como lista
+Dejar listo para firmar
+Dejar mi reseña en Google
+Del dueño y su equipo
+Del personal de eventos
+Del plan
+Del {n} al {n}, ¿qué tanto nos recomendarías a un amigo o familiar?
+Del {n}/{n}/{n} al {n}/{n}/{n}
+Del {n}/{n}/{n} al {n}/{n}/{n} · del {n}/{n}/{n} al {n}/{n}/{n}
+Demasiados intentos. Espera {n} minutos y vuelve a probar
+Demo creada con todos los módulos y datos de ejemplo. Si ya pagó, registra el pago abajo
+Demo extendida hasta {n}-{n}-{n}
+Demo hasta el
+Demo hasta el {n}/{n}/{n}
+Demo lista · Panel Tukán
+Demo terminada
+Demo terminada o plan vencido: no pueden entrar hasta pagar
+Demo, promociones y cobro
+Demo: {s}
+Demos que terminan en {n} días ({n})
+Desactivado
+Desactivar
+Descarga eventos, cobros y reportes para Excel y ve tus eventos en Google Calendar
+Descargar XML
+Descargar clientes para Excel
+Descargar cuotas para Excel
+Descargar código
+Descargar en PDF
+Descargar eventos para Excel
+Descargar gastos para Excel
+Descargar metas para Excel
+Descargar mi anexo firmado (PDF)
+Descargar mi contrato firmado (PDF)
+Descargar pagos para Excel
+Descargar para Excel
+Descargas
+Descartar
+Desconectar Telegram
+Descontar al proveedor ($)
+Descripción
+Descripción corta
+Descripción de la línea {n}
+Descripción de la línea {s}
+Descripción para tu página pública
+Descuento
+Descuento al proveedor ($)
+Descuentos por problemas
+Desde
+Desde ese momento el texto queda fijo
+Desde la app solo se eligen los módulos incluidos en tu plan
+Desde un mensaje
+Desde un mensaje de WhatsApp
+Desde un paquete
+Deshacer
+Deshacer (Ctrl+Z)
+Deshacer el último cambio
+Desmontaje
+Desmárcalo si este servicio no paga IVA ({n} %)
+Desmárcalo si ya no lo tienes
+Desmárcalo si ya no trabaja contigo (se guarda su historial)
+Desmárcalo si ya no trabajas con este proveedor
+Después del evento, el cliente recibe una encuesta corta (¿nos recomendarías?, comida, atención, instalaciones, organización). Si le encantó, se le pide la reseña en Google
+Después del evento: dañados o perdidos
+Después del vencimiento, sigue entrando estos días con un aviso.
+Después solo el local puede cambiarlo
+Después, solo tu equipo puede cambiar las respuestas
+Detalle
+Detalle guardado
+Detalles guardados
+Developer
+Developers
+Devolución de la garantía registrada
+Devolver
+Devolver la garantía
+Devuelta
+Dibuja cómo va a quedar el salón para este evento: mesas, pista, tarima, barra… Las mesas del plano son las mesas de los invitados
+Dibuja tu firma en el recuadro
+Dibuja tu firma en el recuadro antes de continuar
+Dic {n}
+Diciembre
+Diciembre {n}
+Diga qué quiere hacer: «¿Cómo envío la cotización por WhatsApp?», «¿Cómo separo una fecha?»
+Dinero
+Dirección
+Dirección de tu base
+Dirección del cliente
+Dirección del local
+Dirección, RUC y WhatsApp: salen en las cotizaciones y contratos
+Distribución borrada. Los planos de los eventos que la usaron no cambian
+Distribución creada. Agrega y mueve los elementos; se guarda solo
+Distribución de mesas de cada espacio
+Diámetro
+Documento quitado
+Documentos
+Dom
+Dominio del negocio
+Dorado
+Dos carnes, tres guarniciones, ensaladas y postre
+Due {s}· {s}
+Dueño
+Dueño de un local
+Dulces
+Duplicar
+Duración (minutos)
+Durante estos días la fecha aparece "retenida" (sin bloquearla). Si no pagan la reserva, se libera sola y te avisamos
+Déjalas vacías y TuRenta busca tu dirección en el mapa. Si el punto sale mal, en Google Maps haz clic derecho sobre tu base, copia los dos números que aparecen arriba y pégalos aquí
+Déjanos tus datos y te escribimos por WhatsApp con precios y disponibilidad. Sin compromiso
+Día del evento
+Día del evento · TuRenta
+Día que no se alquila
+Días
+Días antes
+Días antes del evento
+Días con faltantes
+Días de crédito
+Días de demo
+Días de gracia al vencer
+Días que no alquilas (mantenimiento, feriado propio, uso familiar). No se pueden separar y en tu página salen como ocupados
+Días que se retiene una fecha cotizada
+Días que vale una cotización
+Dónde
+Dónde deberías ir hoy ({n} % del mes)
+Editar
+Editar datos
+Editar evento
+Editar montaje, menú y detalles en el resumen
+Editar plantilla
+Editar plantillas de contrato
+Efectivo
+Ej. Ana Torres y Luis Pérez
+Ej. Boda de Ana y Luis (si lo dejas vacío, lo ponemos solo)
+Ej. Cambio de planes de los novios
+Ej. Mantenimiento del jardín
+Ej. Precio alto, eligió otro local
+Ej. Prueba de menú con los novios
+Ej. Salón Cristal, Jardín de los Arrayanes
+Ej.: Cambio de fecha del evento
+Ej.: Contrato de bodas
+Ej.: Ese día la fotocabina ya está reservada
+Ej.: Flores para la ceremonia
+Ej.: Fotos ilimitadas impresas al instante
+Ej.: Le pareció caro, eligió otro local
+Ej.: Menú tres tiempos
+Ej.: Música
+Ej.: Paquete Boda Oro
+Ej.: Prueba de peinado y maquillaje
+Ej.: Si no la tienen todavía, déjenla en blanco
+Ej.: confirmado, llego a las {n}
+Ej.: {n} copas rotas y un mantel manchado
+Ej.: ¡Listo! La fotocabina llega a las {n}
+Ej.: ¿Cuál es la canción de entrada?
+Ejemplo corporativo: mesas en filas mirando a la tarima
+Ejemplo de boda o quince: mesas redondas, pista y tarima
+Ejemplo: {n}
+Ejemplo: {n}/{n}/{n}
+Ejemplo: {s}
+El DJ llegó sin el micrófono inalámbrico
+El IVA (%) debe estar entre {n} y {n}.
+El RUC debe tener {n} dígitos (termina en {n})
+El RUC tiene {n} dígitos y la cédula {n}. Revisa el número
+El RUC {n} no es de ningún proveedor de tu lista. Se creará
+El acceso de demostración de esta cuenta terminó
+El ancho debe estar entre {n} y {n} metros.
+El anticipo va de {n} a {n} %
+El archivo XML está vacío
+El archivo debe ser el XML de la factura electrónica
+El archivo debe ser una foto (JPG o PNG) o un PDF.
+El archivo pesa más de {n} MB
+El cliente abre este enlace en su celular: ve la cotización con tu logo, la descarga en PDF y la acepta con su nombre
+El cliente acepta
+El cliente acepta la cotización
+El cliente aceptó
+El cliente aceptó esta cotización. El evento ya tiene su valor y su plan de pagos
+El cliente cambió el menú
+El cliente dice
+El cliente empezó a llenar el formulario del evento
+El cliente firma en su celular
+El cliente lo envió el {s}
+El cliente lo llena desde su portal hasta el
+El cliente lo llena hasta
+El cliente lo verá en su portal cuando la fecha esté separada (al pagar la reserva)
+El cliente los subió desde su portal. Revisa en tu banco que el dinero llegó y confírmalos; recién ahí suman a lo pagado
+El cliente no aceptó esta cotización. Si pide cambios, crea una nueva versión
+El cliente no la aceptó
+El cliente no puede enviar el formulario sin responderla
+El cliente preguntó. La fecha no está guardada
+El cliente terminó el formulario del evento ({n} de {n} respuestas)
+El cliente todavía no pide extras desde su portal. Elige qué extras se ofrecen en
+El cliente ve sus pagos, su contrato y su lista de invitados, sin claves
+El contrato está firmado: el evento va
+El contrato existe, pero su texto fue cambiado después de prepararlo
+El contrato ya está firmado: al aprobar se prepara un anexo para que el cliente lo firme
+El correo del cliente no es válido
+El correo no es válido
+El correo o la contraseña no coinciden.
+El costo de reposición es lo que cobras si se daña o se pierde. Se calcula solo después de cada evento
+El código está al pie de cada contrato, junto al código QR
+El de siempre
+El del proveedor
+El descuento no puede ser negativo
+El dueño y hasta {n} administradores manejan todo. Los administradores no cuentan en el límite de usuarios de tu plan
+El día del evento
+El enlace actual dejará de servir. ¿Crear uno nuevo?
+El espacio queda ocupado desde antes (decoración, cocina). Evita que dos eventos choquen
+El evento
+El evento es de {n} a {n}
+El evento es de {s}a {s}
+El evento está
+El evento ya pasó
+El formulario se abre cuando tu fecha queda separada (al pagar la reserva). Ahí podrás contarnos la música, la decoración, el menú y cada detalle
+El formulario se cerró el
+El formulario ya tiene
+El idioma en que ves TuRenta. Cada persona de tu equipo elige el suyo; lo que ven tus clientes (portal, cotización, mensajes) sale en el idioma del negocio, en Configuración.
+El ingreso del super usuario es solo desde el Panel Tukán.
+El local anuló este contrato (por ejemplo, por un cambio en el evento). Pídeles el enlace del contrato nuevo
+El local está preparando el cronograma (ceremonia, cóctel, entrada, vals, cena, baile…). Aparecerá aquí
+El mejor momento para escribirles y ofrecer el plan.
+El más barato
+El nivel no pasa de
+El número final de invitados se confirma {n} días antes del evento
+El pago anual incluye un dominio propio para tu página (ej. tuquinta.com) a nombre de Tukán mientras tengas el plan
+El pago no puede ser negativo
+El pedido no está aprobado
+El pedido no tiene extras
+El precio es demasiado alto
+El producto vuelve a estar disponible
+El proveedor aceptó la orden
+El proveedor confirmó
+El proveedor dijo: “{s}”
+El saldo se cancela hasta {n} días antes del evento
+El saldo se paga hasta (días antes del evento)
+El sistema crea una contraseña temporal y te la muestra para que se la envíes
+El texto NO coincide
+El texto del contrato que firman tus clientes en el celular, con los datos del evento puestos solos
+El texto está íntegro: no fue cambiado desde que se preparó
+El valor a pagar debe ser entre {n} y {n} dólares
+El valor del evento se pone cuando el cliente acepta la cotización
+El valor es mayor que lo que falta pagar ({n} dólares)
+El valor final lo confirma el local al aprobar tu pedido. No pagas nada todavía
+El último contrato fue anulado
+Electrónica
+Elegido · incluido en el plan
+Elegir el menú
+Elegir este
+Elegir este módulo
+Elegir producto —
+Elegiste
+Elige al menos un espacio
+Elige al menos un extra y la cantidad que quieres
+Elige automáticamente meseros activos que no trabajan en otro evento ese día
+Elige cuántas personas entran
+Elige cuántas personas van
+Elige cómo pagó
+Elige de {n} a {n} días
+Elige del {n} al {n} qué tanto nos recomendarías
+Elige el día y te decimos al instante qué espacios están disponibles
+Elige el estado
+Elige el módulo que quieres
+Elige el paquete
+Elige el proveedor
+Elige el rol
+Elige el servicio
+Elige el tipo de evento
+Elige el tipo de pausa
+Elige el tipo de respuesta
+Elige el área del problema
+Elige la categoría
+Elige la fecha de inicio
+Elige la fecha de tu evento
+Elige la fecha del evento
+Elige la forma de pago
+Elige la foto de tu logo
+Elige la mesa de cada invitado. Primero salen los que todavía no tienen mesa. Entre paréntesis: ocupados / puestos
+Elige la nueva fecha y hora
+Elige los eventos
+Elige otro
+Elige qué documento es
+Elige qué tan grave es
+Elige qué vas a celebrar
+Elige si cumplió
+Elige un color de la lista
+Elige un idioma de la lista.
+Elige un plan
+Elige un usuario de tu equipo
+Elige una categoría válida
+Elige una fecha desde hoy
+Eliges tu plan y tus módulos y sigues justo donde lo dejaste
+Elige…
+Embudo
+Embudo de ventas y conversión
+Emitida por
+Empezar de nuevo
+Empezar plano vacío
+Empezar: {s}
+Empezó: {s}
+Empieza
+Empieza con uno de ejemplo armado desde la hora de inicio ({n}) y ajústalo a lo que pidió el cliente
+Empieza en {n} y cada problema reportado le resta
+En Google Maps busca tu local → Compartir → Copiar enlace, y pégalo aquí
+En blanco
+En cada persona puedes Cambiar su cargo, darle una Nueva contraseña o Desactivar su acceso.
+En demo
+En el plan Básico el cliente elige sus módulos: los primeros van incluidos y cada uno más cuesta lo que diga el plan (arriba). El Asistente IA no cuenta entre los que elige: siempre se cobra con el precio de aquí. Precio al mes de cada módulo (lo que paga un cliente que lo agrega a su plan, o lo que se le descuenta si se lo quitas), la descripción que ve en Mi plan y el orden
+En el servidor, una sola vez:
+En iPhone
+En la app cancelas en Google Play → Pagos y suscripciones.
+En la lista
+En la papelera
+En manos del local
+En proceso
+En revisión
+En tu perfil de Google → Pedir reseñas → copiar el enlace. Se usa en el mensaje de agradecimiento después del evento
+En tu portal puedes ver el plan de pagos, pagar la reserva para separar la fecha y seguir todo tu evento
+En vivo · {s}
+Encendido
+Encendido en tu cuenta
+Encuesta
+Encuesta que recibe el cliente después de su evento. NPS = % que nos recomendaría con {n} o {n} − % que puso {n} o menos (va de −{n} a {n}; más de {n} es excelente)
+Encuesta · TuRenta
+Encuestas
+Ene {n}
+Enero
+Enero {n}
+Enlace
+Enlace de Google Maps
+Enlace de la cotización
+Enlace de la transmisión
+Enlace de tu página
+Enlace del portal del cliente
+Enlace para dejar reseña en Google
+Enlace para el cliente
+Enlace para firmar
+Enlace para tus clientes y tu página web
+Entra
+Entra a
+Entrada
+Entrada de los novios
+Entrada, plato fuerte y postre
+Entrar
+Entrar al panel
+Entrar · Panel Tukán
+Entrar · TuRenta
+Entraron {n}
+Entraron {n} · lleva {n} de {n}
+Entraste con una contraseña temporal. Cámbiala por una tuya en Mi cuenta
+Entregada
+Entregó / cumplió
+Entró al negocio como el dueño (soporte)
+Entró al panel · IP {n}
+Entró {n}
+Entró {s}
+Enviada
+Enviado para firmar
+Enviar al cliente
+Enviar al cliente por WhatsApp
+Enviar comprobante
+Enviar consulta
+Enviar factura
+Enviar mi opinión
+Enviar mi respuesta
+Enviar para firmar por WhatsApp
+Enviar pedido al local
+Enviar por WhatsApp
+Enviar por correo
+Enviar portal por WhatsApp
+Enviársela por WhatsApp
+Envíale la orden al proveedor
+Envíanos la foto del comprobante y lo activamos el mismo día. Tus datos se mantienen
+Envíasela ahora; cuando entre, el sistema le pedirá cambiarla
+Envío caducado
+Envío caducado · Panel Tukán
+Equipos
+Es de tu proveedor
+Es la que se elige sola al generar un contrato
+Es un depósito aparte del valor del evento: se recibe antes, y después del evento se devuelve o se retiene lo que se dañó
+Es una cuenta de demostración: aquí no se cambia la contraseña
+Esa fecha ya estaba cerrada
+Esa fecha ya pasó
+Esa mesa no es de este evento
+Esa pregunta ya no existe.
+Escriba su pregunta (máximo {n} letras)
+Escribe al menos una cuota
+Escribe cada pago con su fecha. La suma debe ser igual al valor del evento
+Escribe cuánto pagaste
+Escribe cuántos invitados
+Escribe cómo se resolvió
+Escribe el motivo (sirve para saber por qué se pierden eventos)
+Escribe el nombre completo
+Escribe el nombre de la mesa
+Escribe el nombre del cliente
+Escribe el nombre del dueño
+Escribe el nombre del plan
+Escribe el nombre del producto o servicio
+Escribe el nombre, celular o cédula
+Escribe el nombre…
+Escribe el porcentaje para ver cómo quedan los precios
+Escribe el precio
+Escribe el tamaño del salón en metros. Después agregas y mueves todo con el dedo o el mouse
+Escribe el valor del gasto
+Escribe el valor del pago
+Escribe la hora en que llegó, o toca "Llegó ahora"
+Escribe la nota
+Escribe la tarea
+Escribe los datos de tu tarjeta en el recuadro. El pago lo procesa Payphone de forma segura: el local no ve los datos de tu tarjeta
+Escribe o elige una categoría para ver los productos.
+Escribe por qué se anula
+Escribe por qué se anula el pago
+Escribe por qué se cancela
+Escribe qué se dañó (por ejemplo: "{n} copas rotas")
+Escribe tu celular (ej. {n}) para poder responderte
+Escribe tu cédula ({n} dígitos) o RUC ({n})
+Escribe tu nombre
+Escribe tu nombre completo
+Escribe un correo válido (ej. nombre@negocio.com)
+Escribe una nota para el cliente: por qué no se puede (por ejemplo "Ese día la fotocabina ya está reservada")
+Escribe {s}
+Escribir a Tukán por WhatsApp (+{n})
+Escribir ahora por WhatsApp
+Escribir al coordinador
+Escribir al local
+Escribir otra vez a QF Producciones
+Escribir por WhatsApp
+Escritas a mano
+Escríbanos por WhatsApp {n} {n} {n}
+Escríbela otra vez
+Escríbele a {s}
+Escuela
+Ese celular o cédula ya era de un cliente: abrimos su ficha
+Ese documento no existe
+Ese documento ya no existe
+Ese espacio no está libre a esa hora. Cambia la fecha, la hora o el espacio. Si igual quieres guardarlo como consulta (por ejemplo, en lista de espera), marca la casilla de abajo
+Ese evento ya pasó
+Ese gasto ya no existe
+Ese módulo no existe.
+Ese módulo ya está en tu plan
+Ese negocio no existe
+Ese pago ya estaba anulado
+Ese pedido no existe
+Ese pedido ya fue
+Ese pedido ya fue respondido por el local o no existe
+Ese plan no existe
+Ese reporte no existe. Vuelve a Reportes y elige uno de la lista
+Ese tipo de usuario no existe. Elige qué va a hacer: administrador, vendedor, coordinador o solo consulta. No se guardó nada
+Ese vendedor no es de tu negocio
+Espacio
+Espacio creado
+Espacio desactivado. Ya no aparece para nuevos eventos ni en tu página
+Espacio guardado
+Espacio preferido
+Espacios
+Espacios contratados
+Espacios sin límite · usuarios sin límite
+Espacios · TuRenta
+Espacios · usuarios activos
+Espacios, fechas cerradas y catálogo de productos con precios
+Español
+Esperando respuesta
+Esta cotización fue actualizada
+Esta distribución
+Esta fecha ya no está disponible en este espacio.
+Esta invitación no es válida o el evento fue cancelado. Escribe a quien te invitó
+Esta orden de compra es auténtica
+Esta página está temporalmente no disponible. Intenta de nuevo más tarde
+Esta página no está disponible
+Esta página no está disponible en este momento
+Estado
+Estado cambiado a {s}
+Estado cambiado.
+Estado de cuenta (PDF)
+Estado de los negocios
+Estado no válido
+Estado:
+Estamos preparando tu propuesta
+Estas variables no existen: {s}.
+Este año
+Este contrato existe y su texto está íntegro, pero el local lo
+Este contrato fue reemplazado
+Este correo ya se envió. La contraseña se muestra una sola vez: si hace falta otra, usa
+Este enlace de cotización no existe o está mal copiado. Pide al local que te lo vuelva a enviar
+Este enlace de firma no existe o está mal copiado. Pide al local que te lo vuelva a enviar
+Este enlace de la puerta no es válido o el evento fue cancelado
+Este enlace del cronograma no es válido o el evento fue cancelado
+Este enlace es solo para ti: no lo compartas en redes sociales
+Este enlace no es válido o ya no está activo. Pide uno nuevo al lugar del evento
+Este enlace no es válido o ya no existe. Pide uno nuevo al local donde contrataste tu evento
+Este enlace no es válido o ya no existe. Revisa que esté completo o pide uno nuevo al local donde contrataste tu evento
+Este enlace no es válido. Pide uno nuevo a quien te contrató
+Este enlace no es válido. Pide uno nuevo al local que te contrató
+Este enlace no es válido. Revisa que esté completo o pide uno nuevo al local de tu evento
+Este envío ya caducó (pasaron más de {n} minutos o se cerró la sesión). La contraseña de la demo se muestra una sola vez: si hace falta mandarla otra vez, crea una contraseña nueva para el dueño en la ficha del negocio
+Este evento todavía no tiene cotización
+Este mes
+Este módulo no está en tu plan
+Este pago no tiene recibo (todavía no está confirmado o fue anulado)
+Este paquete es desde {n} invitados: se calcula como si fueran {n}
+Este pedido ya fue aprobado
+Estilo de la decoración
+Estilos de música para la fiesta
+Esto lo ve tu cliente en su portal, junto con su plan de pagos. Ahí mismo puede subir la foto de su transferencia o pagar con tarjeta
+Esto se llena el día del evento o después, al recoger y contar todo
+Está disponible. ¡Pide información antes de que la separen!
+Están en invitados pero todavía no en el plano.
+Estás al día
+Estás al día. Aquí verás pagos, firmas y consultas nuevas
+Estás usando una contraseña temporal. Cámbiala por una que solo tú sepas
+Estás viendo
+Evaluación guardada. Cuenta para el puntaje del proveedor
+Evento
+Evento confirmado
+Evento corporativo
+Evento marcado como perdido. La fecha queda libre
+Evento realizado
+Evento y cotización creados desde el mensaje. Revise la cotización y envíela cuando esté lista
+Evento · TuRenta
+Eventos
+Eventos con estados, seguimiento, tareas y lista de espera
+Eventos de los últimos días: agradece y manda la encuesta de satisfacción. A quien le encantó, la encuesta le pide la reseña en Google
+Eventos donde trabajó
+Eventos en los próximos {n} días
+Eventos en {n} días · {n} en total
+Eventos este mes
+Eventos por mes
+Eventos que se acercan y el cliente todavía no llena su formulario (música, decoración, menú…). Vuelve a salir en {n} días si sigue pendiente
+Eventos que se hacen en el periodo
+Eventos trabajados
+Eventos vendidos
+Eventos {n} días
+Eventos · TuRenta
+Excelente
+Excelente desde
+Exportar a Excel y Google Calendar
+Exportar · TuRenta
+Extender
+Extras
+Extras aprobados con el contrato ya firmado: el cliente tiene que firmar el anexo. Vuelve a salir en {n} días si sigue sin firmar
+Extras del portal
+Extras del portal · TuRenta
+Extras para tu evento
+Extras pedidos
+Extras que pidió el cliente
+Extras sin IVA ($)
+Extras: Hora adicional, Hora loca
+Facebook
+Factura
+Factura del proveedor
+Factura electrónica leída
+Factura electrónica leída: {n}-{n}-{n}
+Factura guardada
+Factura recibida para la orden OC-{n}. ¡Gracias!
+Factura {n}-{n}-{n} guardada en OC-{n}.
+Falta
+Falta la librería de PDF en el servidor. Corre el instalador otra vez (instala composer y TCPDF)
+Falta pagar
+Falta personal
+Falta preguntarle al cliente
+Faltan
+Faltan {n}
+Familia Pérez
+Familia Pérez Andrade
+Familia de la novia
+Feb {n}
+Febrero
+Febrero {n}
+Fecha
+Fecha de hoy
+Fecha de la firma
+Fecha de pago de la cuota de extras
+Fecha de tu evento
+Fecha del evento
+Fecha del evento (larga)
+Fecha del pago
+Fecha en que se firmó el contrato original
+Fecha retenida hasta el
+Fecha separada
+Fecha, pago y notas
+Fechas
+Fechas cerradas
+Fechas del formulario
+Fechas retenidas que vencen
+Fechas vendidas (separadas o confirmadas) desde hoy hasta el {n}/{n}/{n}. Los sábados son los días que más se venden
+Fechas, cotizaciones, contratos y cobros de tu salón o quinta
+Feria de bodas
+Ficha
+Ficha del proveedor con documentos que vencen, órdenes de compra con PDF y QR, facturas (también del XML del SRI), pagos y cuentas por pagar con antigüedad
+Ficha guardada
+Fichas e historial
+Filtrar
+Filtrar por estado
+Filtro
+Firma con el dedo aquí
+Firma del anexo · TuRenta
+Firma del cliente
+Firma del contrato · TuRenta
+Firmado
+Firmado por
+Firmar anexo
+Firmar contrato
+Firmar el contrato
+Firmó
+Florería de la tía
+Forma de pago
+Forma de ver el calendario
+Forma de ver los eventos
+Formulario
+Formulario de boda
+Formulario de tu evento
+Formulario del evento que el cliente llena en su portal, extras que pide en línea (hora extra, fotocabina…) y encuesta de satisfacción con NPS y reseña en Google
+Formulario del evento · TuRenta
+Formulario y extras
+Formulario · TuRenta
+Formulario, extras y encuesta
+Formularios del evento
+Formularios del evento sin llenar
+Formularios del evento · TuRenta
+Foto
+Foto (dirección https de la imagen)
+Foto JPG o PNG, de preferencia cuadrada y con fondo blanco
+Foto del comprobante
+Foto o PDF
+Foto o captura del comprobante
+Foto y video
+Fotografía y video
+Fotógrafo, DJ, decoración, torta, mariachis… Nombre, servicio y celular de cada uno
+Ganancia
+Ganancia del evento
+Ganancia estimada
+Ganancia por evento
+Ganancia real
+Garantía
+Garantía ($)
+Garantía devuelta
+Garantía pedida
+Garantía por daños
+Garantía por daños ($)
+Garantía recibida
+Garantía retenida por daños
+Garantías por devolver
+Gaseosas, agua y hielo ilimitado
+Gasto borrado
+Gasto registrado
+Gastos
+Gastos del evento
+Gastos y compras
+General del cliente —
+Generar contrato
+Generas el contrato
+Girar a la derecha
+Girar a la izquierda
+Girar ⟳
+Google
+Google Calendar
+Google Play → Pagos y suscripciones → Suscripciones
+Google pide una tarjeta para el proyecto y regala un uso mensual; una reserva usa {n} consultas, y cada dirección se consulta una sola vez
+Gracias por avisar. ¡Te vamos a extrañar!
+Gracias por la invitación
+Gracias: aceptaste los términos y la política de privacidad.
+Graduación
+Grave
+Grave resta
+Gravedad
+Gris
+Grupo
+Grupo para los que no tienen
+Guarda este enlace: es solo tuyo
+Guardado ✓
+Guardar
+Guardar ajustes
+Guardar anexo
+Guardar cambios
+Guardar catálogo y planes
+Guardar cliente
+Guardar datos de cobro
+Guardar datos del negocio
+Guardar daños
+Guardar detalle
+Guardar detalles
+Guardar documento
+Guardar el problema
+Guardar evaluación
+Guardar evento y cotización
+Guardar factura
+Guardar ficha
+Guardar garantía recibida
+Guardar gasto
+Guardar idioma
+Guardar la factura
+Guardar logo
+Guardar medidas
+Guardar metas de los vendedores
+Guardar metas del local
+Guardar mis datos
+Guardar mobiliario
+Guardar módulos
+Guardar notas
+Guardar pago
+Guardar pago y generar recibo
+Guardar plan
+Guardar plantilla
+Guardar pregunta
+Guardar reglas
+Guardar reserva en línea y Stripe
+Guardar respuestas
+Guardar tiempo de viaje
+Guardar y enviar por WhatsApp
+Guardar y marcar como enviada
+Guardarlo igual como consulta
+Hacer cotización
+Hacer una copia
+Hacerlo
+Hacerlo a mano
+Haces
+Hasta
+Hasta {n} espacios · hasta {n} usuarios
+Hay consultas
+Hay mesas que se pasan
+Hecha
+Hecho
+Herradura
+Herramientas del plano
+Historia de la compra
+Historial de cambios
+Historial de pagos
+Historial de precios
+Historial del panel
+Hizo muchas preguntas seguidas. Espere un minuto y vuelva a preguntar
+Hoja del evento (PDF)
+Hola {nombre}, gracias por celebrar "{evento}" con nosotros en {negocio}. ¡Fue un gusto!
+Hola {nombre}, te escribimos de {negocio}. Mañana {fecha} tienes el evento "{evento}"
+Hola {nombre}, te saludamos de {negocio}. Para preparar cada detalle de tu evento del {fecha}, llena el formulario en tu portal (música, decoración, menú, horarios…): {enlace} Se guarda solo y lo puedes completar hasta el {cierre}. ¡Gracias!
+Hola {nombre}, te saludamos de {negocio}. Para sumar los extras que aprobamos a tu evento "{evento}", necesitamos que firmes el
+Hola {nombre}, te saludamos de {negocio}. Queremos coordinar la devolución de tu garantía de {monto} del evento "{evento}". ¿A qué cuenta te la transferimos? ¡Gracias!
+Hola {nombre}, te saludamos de {negocio}. Revisamos tu pedido de extras ({lista}) y esta vez no lo podemos aprobar
+Hola {nombre}, te saludamos de {negocio}. Te recordamos que tu pago "{concepto}" por {monto} {cuando}.
+Hola {nombre}, te saludamos de {negocio}. Tu contrato para "{evento}" está listo para firmar desde tu celular, toma un minuto: {enlace} Cualquier duda, nos escribes. ¡Gracias!
+Hola {nombre}, te saludamos de {negocio}. ¡Aprobamos los extras que pediste ({lista})! Ya están sumados a tu plan de pagos
+Hola {nombre}, te saludamos de {negocio}. ¡Faltan {dias} días para tu evento!
+Hola {nombre}, te saludamos de {negocio}. ¿Pudiste revisar la cotización para tu evento del {fecha}? Aquí la tienes: {enlace}
+Hola, {s}
+Hora
+Hora adicional
+Hora de fin
+Hora de inicio
+Hora de llegada
+Hora del vals
+Hora en que llegó
+Hora loca
+Hora máxima de fin
+Horario
+Horas
+Horas de desmontaje después
+Horas de montaje antes del evento
+Hoy
+Huella
+Huella SHA-{n}
+IVA
+IVA (%)
+IVA al mes
+IVA de los extras ($)
+IVA {n} %
+Ideas para usarla
+Idioma
+Idioma de las páginas del cliente
+Idioma de mi cuenta
+Imperial
+Imprime el código QR en tus tarjetas, en la feria de bodas o en la entrada del local
+Inactivo
+Incidencia grave registrada. Le llegó un aviso al dueño
+Incidencia registrada.
+Incidencia resuelta. 👍
+Incidencias
+Incidencias y puntaje de proveedores
+Incidencias · TuRenta
+Incidencias: empieza en {n} y cada problema resta: leve {n}, media {n}, grave {n} puntos
+Incluido en tu plan
+Incluido · lo elegiste
+Incluye degustación
+Incompleto
+Inglés (negocios de EE.UU.)
+Ingresaron
+Ingreso mensual recurrente (lo que vale al mes lo pagado)
+Ingreso sin IVA
+Iniciar
+Inicio
+Inicio · TuRenta
+Instagram
+Instala TuRenta en tu celular
+Instalaciones
+Instalar
+Inventario
+Invitaciones
+Invitación
+Invitación digital con confirmación, mesas, pegar la lista, portal de invitados para los novios y control de ingreso con QR en la puerta
+Invitación para
+Invitado agregado: {s}.
+Invitados
+Invitados con QR
+Invitados por mesero
+Invitados · TuRenta
+Invitar
+Ir a
+Ir a Cobros
+Ir a Proveedores
+Ir a cobros
+Ir a mi portal del evento
+Ir al Panel Tukán
+Jardín
+Jardín al aire libre para ceremonias y cóctel
+Jardín de los Arrayanes
+Jue
+Juego de cubiertos
+Jul {n}
+Julio
+Julio {n}
+Jun {n}
+Junio
+Junio {n}
+Junta productos del catálogo en paquetes listos (Boda Oro, Quince años…). Al cotizar, se cargan con un toque
+La aceptó
+La app
+La atención del personal
+La base + {n} módulos que tú eliges
+La clave de Google Maps no parece completa. Cópiala otra vez desde Google Cloud (empieza con AIza…)
+La comida
+La conexión va cifrada (HTTPS), las contraseñas se guardan cifradas, los enlaces que se mandan a clientes e invitados son secretos y cada local solo ve sus propios datos
+La contraseña actual no es correcta
+La contraseña debe tener al menos {n} caracteres.
+La contraseña se mostró una sola vez en la ficha y no se guarda
+La cuenta del dueño no se puede cambiar desde aquí. Escríbenos si necesitas pasarla a otra persona
+La encuesta se abre el día de tu evento. ¡Te esperamos!
+La fecha se separa con el pago de la reserva; sin pago, la fecha no queda asegurada
+La fecha todavía no está separada: se asegura con el pago de la reserva
+La fecha vuelve a estar abierta
+La huella es un "resumen" único del texto. Si alguien cambia una sola letra del contrato, la huella deja de coincidir
+La lista está vacía
+La organización del evento
+La parte de incidencias empieza en {n} y cada problema le resta estos puntos (nunca baja de {n})
+La pregunta debe tener entre {n} y {n} letras
+La que permite la ordenanza de tu ciudad. Sale en el contrato
+La subió
+La vista previa se actualiza sola,
+La última fila es una
+Lanzamiento de la liga
+Lanzamiento del ramo
+Largo (m)
+Largo del salón (m)
+Las condiciones de siempre se cambian en Configuración
+Las cotizaciones las ve el dueño o el vendedor
+Las cotizaciones que ya enviaste no cambian. Los precios se redondean al centavo
+Las cuotas suman {n} y el evento vale {n}. Deben ser iguales
+Las estrellas que le pones después del evento
+Las instalaciones
+Las líneas "por persona" se recalculan solas
+Las personas de tu equipo que entran a TuRenta, cada una con su correo y su contraseña
+Las plantillas de contrato las cambia el dueño o un administrador
+Las preguntas con
+Las preguntas que el cliente responde desde su portal: música, decoración, menú, horarios… Un formulario por tipo de evento
+Las órdenes de compra las ven el dueño, los vendedores y el usuario de consulta
+Latitud
+Le debes
+Le enviaste la orden al proveedor. Falta que la confirme
+Le llega un aviso. El coordinador ve el evento y el día del evento, pero no el dinero
+Le llega «Su demo de TuRenta está lista» con sus datos de entrada, desde info@tukansoftware.com
+Le pagas por evento
+Lee fotos de documentos y llena los datos por usted, y responde las dudas al instante. Arma la cotización a partir del mensaje de WhatsApp del cliente
+Leer XML
+Leer la factura
+Leer y firmar el anexo
+Leve
+Leve resta
+Leí y acepto el anexo
+Leí y acepto el contrato
+Leí y acepto los términos y la política de privacidad
+Libera el bloqueo del espacio (por ejemplo, si se anuló el pago)
+Libre
+Libre · vender
+Libres ese día
+Libres ese día” ya descuenta lo que reservaron otros eventos separados o confirmados de la misma fecha
+Limpiar
+Limpieza
+Lista
+Lista (PDF)
+Lista de extras (descripción, cantidad, precio y subtotal)
+Lista de lo contratado
+Lista de tareas de cada evento
+Listo para firmar. Mándale el enlace al cliente: lo abre en su celular, lo lee y firma con el dedo
+Listo, avisamos que llegaste a las {n}
+Listo, enviar al local
+Listo, marcado como enviado
+Listo. Puedes volver a ver estos pasos en Configuración
+Listo: cambió lo que puede hacer en el sistema
+Listo: creamos un enlace nuevo. El anterior ya no funciona; vuelve a agregarlo en Google Calendar
+Listo: el cliente puede llenar el formulario hasta {n} días antes del evento
+Listo: el evento está cotizado y la fecha queda retenida unos días
+Listo: el idioma de tu cuenta cambió.
+Listo: el puntaje de tus proveedores ya se calcula así ({n} cambios)
+Listo: en unos minutos aparecen tus eventos, también en la app de Google Calendar del celular
+Listo: la fecha y el espacio quedan separados (bloqueados) para este evento
+Listo: se cargaron {n} momentos desde la hora de inicio. Ajusta las horas y los responsables a lo que pidió el cliente
+Listo: todos los avisos quedaron como leídos
+Listo: tu contraseña cambió. Úsala la próxima vez que entres
+Listo: tus clientes ya lo pueden pedir desde su portal
+Listo: volviste a los valores recomendados
+Llamada
+Llamada: {s}
+Llamadas y visitas pendientes
+Llamar
+Llega
+Llegas
+Llegó a esa hora
+Llegó ahora
+Llena
+Llenar el formulario
+Lo firmó
+Lo que calculaste
+Lo que debes a proveedores y cuándo vence
+Lo que dicen los clientes
+Lo que el cliente pide en línea: hora extra, fotocabina…
+Lo que es
+Lo que falta pagar de los eventos vendidos (a hoy)
+Lo que gastaste de verdad
+Lo que les debes a tus proveedores.
+Lo que pagas a proveedores o compras para este evento. Sirve para saber cuánto ganaste de verdad
+Lo que pidió el cliente
+Lo que respondió la Ayuda de TuRenta. Cada respuesta guardada sirve para todos los negocios sin volver a usar la IA: revisa las automáticas, corrige las malas y agrega las tuyas
+Lo que te cuesta
+Lo que te deben, lo que ya cobraste y a quién recordarle hoy
+Lo que te toca en el cronograma
+Lo que tienes y cuánto se usa en los próximos eventos. Si dos eventos el mismo día piden más de lo que hay, te avisamos
+Lo que tus clientes pueden pedir desde su portal: hora extra, barra libre, fotocabina, mesa de dulces… Tú apruebas cada pedido y se suma solo a su plan de pagos
+Lo revisas y lo envías
+Lo trae el cliente
+Lo trae el cliente (o es nuevo)
+Local
+Logo
+Logo (dirección de la imagen)
+Logo guardado
+Longitud
+Los anexos de contrato los ve el dueño o el vendedor
+Los avisos por Telegram se activan pronto en este servidor. Mientras tanto, los verás en la campana de Avisos
+Los contratos ya generados no cambian cuando editas una plantilla. Para usar el texto nuevo en un evento, anula su contrato y genera uno nuevo
+Los módulos a elegir deben ser un número entero ({n} = ninguno)
+Los pesos deben sumar
+Los pesos deben sumar {n} %. Ahora suman {n} %
+Los precios no incluyen el IVA: se suma al pagar y sale en tu factura
+Los precios pueden haber cambiado. Pide una cotización actualizada y te la enviamos enseguida
+Lugar
+Lun
+Línea quitada
+Malo
+Mandar por WhatsApp
+Mantel blanco redondo
+Mantelería
+Mantenimiento
+Mar
+Mar {n}
+Marcado como hecho
+Marcar como cotizado
+Marcar como enviado
+Marcar como perdido
+Marcar como rechazada
+Marcar todos como leídos
+Marcó confirmada la orden OC-{n}
+Margen
+Margen de cada viaje (minutos)
+Margen {n} %
+Marzo
+Marzo {n}
+May {n}
+Mayo
+Mayo {n}
+Me equivoqué: restar {n}
+Media
+Media resta
+Medidas guardadas
+Menores de {n} años
+Menos IVA
+Menos que "Regular" sale como
+Mensaje
+Mensaje del cliente
+Mensajes de hoy
+Mensajes de hoy ({n})
+Mensajes por WhatsApp
+Mensajes por WhatsApp de hoy
+Mensual
+Menú buffet
+Menú del panel
+Menú elegido
+Menú principal
+Menú tres tiempos
+Menú y comida
+Menú y detalles del cliente
+Menús, bebidas, decoración…
+Merengue
+Mes
+Mes anterior
+Mes pasado
+Mes siguiente
+Mesa
+Mesa de dulces
+Mesa de honor
+Mesa de los novios
+Mesa guardada
+Mesa imperial
+Mesa imperial o de honor
+Mesa rectangular
+Mesa redonda
+Mesa redonda ({n} personas)
+Mesa solo para los novios
+Mesa vacía
+Mesa {n}
+Mesa {n} ({n}/{n})
+Mesas
+Mesas redondas
+Mesero
+Mesero adicional
+Meseros sugeridos
+Meseros y fotógrafo
+Meseros, cocina, seguridad
+Meta
+Meta al mes
+Meta de cada vendedor
+Meta de todos los meses
+Meta del local
+Meta del mes
+Meta del mes guardada
+Metas
+Metas de ventas
+Metas de ventas · TuRenta
+Metas del local guardadas
+Metas por mes
+Metas por vendedor
+Metas y reportes avanzados
+Mi cuenta
+Mi cuenta · TuRenta
+Mi plan
+Mi plan de TuRenta
+Mi plan · TuRenta
+Minutos
+Minutos de tolerancia
+Mis datos
+Mis eventos
+Mis pagos
+Mis pedidos
+Mixto
+Mié
+Mobiliario
+Mobiliario y menaje
+Mobiliario · TuRenta
+Moderno
+Modo en vivo
+Modo puerta
+Momentos especiales
+Momentos que quieren tener
+Montaje
+Montaje y menú
+Monto
+Monto cobrado
+Morado
+Mostrar el puntaje desde
+Motivo
+Motivo: {s}
+Muy probable
+Más
+Más · TuRenta
+Máximo de espacios
+Máximo de usuarios
+Mínimo de invitados
+Módulo
+Módulos
+Módulos a elegir incluidos
+Módulos extra
+Módulos guardados. Encendidos: {s}. Apagados: {s}.
+Módulos que elige el cliente
+Módulos quitados
+Música
+Música nacional
+Música y sonido
+N.º de comprobante (opcional)
+NPS · {n} encuestas
+Nada por aquí
+Nada probable
+Nadie sentado todavía.
+Nadie te debe. 👏
+Necesita toma de {n} V
+Negocio
+Negocios
+Negocios ({n})
+Negocios · Panel Tukán
+Negro
+Ninguna por ahora.
+Ninguna —
+Ninguna. ¡Bien!
+Ninguno por ahora.
+Ninguno —
+Ninguno. 👏
+Niveles
+No
+No aprobado
+No aprobar
+No asiste
+No asisten
+No confíes en este documento
+No contentos ({n}-{n}): {n}
+No disponible
+No encontramos ese cliente
+No encontramos ese código
+No está en tu plan
+No está encendido
+No guardar
+No habrá ceremonia en el local
+No hay compras con ese filtro.
+No hay eventos esta semana
+No hay nadie con ese nombre en la lista. Revisa cómo se escribe o busca por el apellido.
+No hay preguntas por revisar.
+No hay problemas abiertos. 👍
+No hay productos con esa búsqueda. Usa la línea libre de arriba.
+No hubo cobros en este periodo
+No hubo ventas en este periodo
+No llegó
+No llenar
+No pide
+No podré asistir
+No pudimos revisar la fecha. Intenta otra vez o escríbenos.
+No puedo
+No se encontró a esa persona
+No se encontró al invitado
+No se encontró el anexo
+No se encontró el contrato
+No se encontró el espacio
+No se encontró el evento.
+No se encontró el pago
+No se encontró el plano
+No se encontró el proveedor
+No se encontró esa compra
+No se encontró esa incidencia
+No se encontró esa orden
+No se encontró ese mobiliario
+No se encontró ese pedido
+No se encontró ese proveedor
+No se encontró la cotización
+No se guardó
+No se pudo abrir
+No se pudo completar
+No se pudo enviar el pedido
+No se pudo enviar la consulta
+No se pudo guardar (revisa el internet). Lo intento otra vez en unos segundos.
+No se pudo guardar.
+No se pudo guardar. Revisa tu conexión.
+No se pudo validar
+No se toma en cuenta: sin incidencias.
+No tiene
+No tienes comisión configurada
+No tienes fechas cerradas
+No, el texto fue cambiado
+Nombre
+Nombre comercial
+Nombre comercial del local
+Nombre completo
+Nombre corto para la dirección
+Nombre de quien acepta
+Nombre del cliente
+Nombre del dueño
+Nombre del evento
+Nombre del paquete
+Nombre o empresa
+Nombre y medidas del salón
+Normal
+Nos ayudarías mucho dejando tu opinión aquí: {enlace}
+Nos conoció
+Nos encantaría saber cómo te fue; respóndenos este mensaje con tu opinión.
+Nos recomendaría
+Nos recomiendan ({n}-{n}): {n}
+Nota
+Nota para el cliente
+Nota:
+Notas
+Notas guardadas
+Notas internas
+Notas internas actualizadas
+Notas para el cliente
+Notas para el proveedor
+Nov {n}
+Noviembre
+Noviembre {n}
+Nuestros espacios
+Nueva compra
+Nueva contraseña
+Nueva contraseña del dueño
+Nueva contraseña para el dueño
+Nueva demo
+Nueva demo · Panel Tukán
+Nueva distribución
+Nueva fecha
+Nueva fecha y hora
+Nueva plantilla
+Nueva tarea
+Nueva versión
+Nueva versión de la cotización
+Nuevo cliente
+Nuevo espacio
+Nuevo evento
+Nuevo evento este día
+Nuevo evento · TuRenta
+Nuevo paquete
+Nuevo producto o servicio
+Nuevo valor del evento
+Nuevo valor total en letras
+Número
+Número de comprobante
+Número de cuenta
+Número de factura
+Número de invitados
+Número de pagos
+Número del anexo
+Número del contrato original
+O empezar desde cero
+O respóndenos este mensaje con tu opinión.
+Obligatoria
+Oct {n}
+Octubre
+Octubre {n}
+Ocupación
+Ocupada
+Oficiante
+Opciones
+Opinión del cliente
+Orden
+Orden cambiado
+Orden en la lista
+Orden en la página
+Ordenar por hora
+Origen
+Otra línea
+Otra persona preguntó por esta fecha, pero aún no la separa. Escríbenos pronto.
+Otras fechas
+Otro
+Otro documento
+Otro evento
+Otros
+Otros detalles
+Otros eventos a la misma hora
+PDF
+PDF o foto
+PDF para imprimir
+Padrinos
+Paga
+Paga (meses)
+Paga {n}, recibe {n}
+Paga {n}, recibe {n} + dominio propio
+Pagada
+Pagado
+Pagado (total)
+Pagado hasta el
+Pagado {n} %
+Pagando · {n} en demo
+Pagar
+Pagar con tarjeta
+Pagar hasta
+Pago
+Pago anulado
+Pago anulado N.º {n}
+Pago con tarjeta (Payphone)
+Pago con tarjeta (Stripe)
+Pago del evento
+Pago registrado (recibo N.º {n}). Reserva pagada: la fecha quedó separada.
+Pago registrado. El negocio quedó activo.
+Pago registrado. Saldo: ${n}.
+Pago · TuRenta
+Pagos
+Pagos al proveedor
+Pagos de suscripción ({n})
+Pagos del evento
+Pagos hechos
+Pagos · TuRenta
+Pagos:
+Panel Tukán
+Papelera (borrados)
+Paquete
+Paquete Boda Oro
+Paquete Boda Plata
+Paquete Quince Años
+Paquetes
+Paquetes y simulador
+Paquetes · TuRenta
+Para
+Para atender
+Para cancelar, marca «Sí, quiero cancelar mi plan».
+Para este evento
+Para hoy
+Para organizar las mesas y la puerta, carga tu lista de invitados
+Para organizar las mesas, envíanos por aquí tu lista de invitados (nombre y cuántas personas).
+Para preguntar mejor
+Para qué eventos
+Para qué los usamos
+Para qué tipo de evento
+Para seguir, marca «Leí y acepto los términos y la política de privacidad».
+Para transferirle
+Parqueadero con guardianía
+Parqueo
+Partes de la ficha
+Partes del día del evento
+Partir la torta
+Pasa el cupo
+Pases
+Pausar (suspender)
+Payphone
+Pedida
+Pedida a QF Producciones
+Pedido aprobado: {s}.
+Pedido de precio
+Pedido enviado
+Pedidos de demo
+Pedidos de demo ({n})
+Pedidos por responder
+Pedir cotización
+Pedir demo por WhatsApp
+Pedir información para esta fecha
+Pedir que borren mi cuenta
+Pega aquí el token
+Pega el enlace y toca
+Pegar lista
+Pendiente
+Pendientes
+Perdidos
+Periodo
+Periodo del reporte
+Permiso de funcionamiento
+Permiso sanitario (ARCSA)
+Persona
+Persona de contacto
+Persona {n}
+Personal
+Personal ({n})
+Personal del evento
+Personal extra
+Personal o miembro del equipo
+Personal · TuRenta
+Pide información
+Pidió desde Mi plan
+Pirotecnia fría
+Pista
+Pista de baile
+Plan
+Plan cambiado
+Plan de pagos
+Plan de pagos guardado
+Plan guardado. Los precios nuevos se aplican a los próximos pagos.
+Plan {s}
+Plan, estado y demo
+Planes
+Planes que vencen en {n} días ({n})
+Planes y precios
+Planes y precios · Panel Tukán
+Planificado a las
+Planificado {n} · empezó
+Plano
+Plano de mesas (PDF)
+Plano del salón
+Plano y distribuciones
+Plano · TuRenta
+Planos del salón
+Planos del salón · TuRenta
+Plantilla
+Plantilla creada
+Plantillas de contrato
+Plato base
+Plux
+Política de privacidad
+Poner metas
+Pop y rock en español
+Por cada hora extra de evento
+Por cobrar
+Por confirmar
+Por cómo llegaron
+Por definir
+Por definir —
+Por espacio
+Por evento de hasta {n} horas
+Por firmar
+Por pagar
+Por pagar · TuRenta
+Por persona
+Por proveedor
+Por qué se pierden
+Por responder
+Por revisar
+Por tipo de evento
+Por transferencia o DeUna
+Por vencer
+Por vendedor
+Porcentaje
+Portal de tu evento
+Portal del cliente
+Portal del cliente · TuRenta
+Portal del proveedor
+Precio
+Precio acordado al mes ($)
+Precio al cliente
+Precio al mes ($)
+Precio especial
+Precio por cotización
+Precio promedio por invitado
+Precio unit
+Precio unitario
+Precios
+Predeterminada
+Preferido
+Pregunta
+Pregunta agregada
+Pregunta agregada (aprobada)
+Pregunta aprobada.
+Pregunta borrada.
+Preguntar
+Preguntar por WhatsApp
+Preguntas
+Preguntas IA
+Preguntas frecuentes (IA)
+Preguntas guardadas
+Preguntas respondidas
+Prepara el contrato
+Preparado el {n}/{n}/{n}
+Preparar
+Preparar el contrato
+Preparar un contrato nuevo
+Presupuesto
+Presupuesto del cliente
+Primera comunión
+Primera hora de inicio
+Primera vez que nos escribe
+Primero agrega tus proveedores
+Primeros pasos
+Principal
+Privacidad
+Privacidad · TuRenta
+Problemas con esta compra
+Problemas del evento
+Producto
+Producto agregado
+Producto del catálogo
+Producto guardado
+Productos
+Productos del paquete
+Proponer la cotización
+Proveedor
+Proveedor a cargo
+Proveedor agregado al evento
+Proveedor preferido
+Proveedor · TuRenta
+Proveedores
+Proveedores del evento
+Proveedores y compras
+Proveedores y gestión
+Proveedores · TuRenta
+Prueba con otra fecha o escríbenos: te ayudamos a encontrar un día libre.
+Próxima cuota
+Próximos eventos
+Próximos pagos
+Próximos sábados
+Próximos {n} días
+Puede tener hasta {n} administradores además del dueño.
+Puedes cancelar cuando quieras, sin multas. Sigues usando todo hasta el
+Puedes elegirlo en tu plan
+Puedes ver tu plan de pagos y subir tu comprobante aquí: {enlace}
+Puerta
+Puerta · {s}
+Puestos
+Puestos por mesa
+Puntualidad
+Página no disponible
+Página pública
+Página web
+Pídalo y le cotizamos
+Póliza de seguro
+QF Producciones
+Quiero cancelar mi plan
+Quince años
+Quinta
+Quita la retención de la fecha
+Quitar
+Quitar de la lista
+Quitar del evento
+Quitar filtros
+Quitar la foto
+Quitar la selección
+Quitar producto
+Quitar: {s}
+Quito
+Quién
+Quién es el responsable
+Quién lo resuelve
+Qué compras
+Qué datos guardamos
+Qué fue
+Qué hace
+Qué incluye
+Qué módulos trae cada plan
+Qué pasa
+Qué se evalúa
+Qué significa cada color
+RUC
+RUC del local
+RUC o cédula
+Ranking
+Ranking de proveedores
+Razón social
+Reactivar
+Reagendado
+Reagendar
+Realizado
+Realizados
+Recepción de invitados
+Rechazada
+Rechazado
+Rechazar
+Rechazar comprobante
+Recibe (meses)
+Recibida
+Recibimos tu consulta para
+Recibir la garantía por daños
+Recibo PDF
+Recomendación
+Recordar el pago por WhatsApp
+Recordar por WhatsApp
+Recordarle por WhatsApp desde
+Rectangular
+Recuerda que la fecha se separa con el pago de la reserva.
+Recuérdales renovar.
+Redonda
+Reemplazada
+Reenviar
+Referencia
+Registrado
+Registrar devolución
+Registrar garantía recibida
+Registrar pago
+Registrar pago y activar
+Registrar un evento
+Registrar un gasto
+Registrar un pago
+Registrar un pago recibido
+Registro de acciones del panel
+Reglas
+Reglas comerciales
+Reguetón
+Regular
+Regular desde
+Religiosa
+Renovar
+Reportar problema
+Reportar un problema
+Reportes
+Reportes · TuRenta
+Reserva
+Reserva (%)
+Reserva en línea
+Reserva en línea y Stripe
+Responder
+Respondieron · de {n} eventos
+Responsable
+Respuesta
+Restaurado de la papelera
+Restaurar
+Restaurar el texto de fábrica
+Restaurar la de fábrica
+Resuelta
+Resueltas
+Resumen
+Resumen de cobros
+Resumen de pagos
+Resumen · Panel Tukán
+Retenciones y descuentos
+Retención
+Retención ($)
+Retener
+Retener por daños
+Retenida por daños
+Reunión
+Revisa el texto
+Revisa la hora (ejemplo: {n})
+Revisa tus espacios y precios
+Revisar
+Revisar y enviar
+Revisión final del montaje
+Rojo
+Rol
+Rol en este evento
+Rosa vino
+Rubro
+Rústico o campestre
+Saldo
+Saldo por pagar a proveedores
+Sale
+Sale al mes
+Salir
+Salió de la vista del negocio
+Salsa
+Salón
+Salón principal
+Salón principal, Jardín
+Satisfacción
+Satisfacción de los clientes
+Se agregaron {n} invitados
+Se borra el cronograma actual ({n} momentos). ¿Seguir?
+Se borra para siempre el {n}/{n}/{n}
+Se borró la hora de llegada
+Se cobra
+Se copió a otra fecha: EV-{n}-{n} ({s})
+Se crearon {n} mesas
+Se deshizo el último paso
+Se guardó, pero no alcanza: faltan {n} {s} (hay {n} libres ese día). Consigue o alquila lo que falta.
+Se muestra
+Se muestra solo esta vez. Envíasela y pídele que la cambie.
+Se pasa
+Se quitó del cronograma
+Se reemplaza el plan actual por uno nuevo. ¿Seguir?
+Se sumaron
+Se volvió a poner en la lista
+Secciones de la configuración
+Secciones del evento
+Sección
+Seguimiento
+Seguimiento guardado
+Seguimiento marcado como hecho
+Seguimiento · TuRenta
+Seguimientos de hoy
+Seguir con mi plan
+Seguir llenando
+Seguridad
+Según el proveedor
+Semestral
+Sentar invitados
+Sentar invitados →
+Sep {n}
+Separado
+Separados
+Separar la fecha
+Sept {n}
+Septiembre
+Septiembre {n}
+Servicio
+Sesión
+Si aún tiene días pagados, empieza al día siguiente.
+Si cambiamos esta política, publicaremos la nueva versión aquí con su fecha.
+Si necesita más ayuda, escríbanos por WhatsApp {n} {n} {n}.
+Si pagas con Google Play, cancelas en
+Si quieres, lo conversamos por aquí. Tu portal: {enlace}
+Si ya pagaste, envíanos el comprobante por aquí.
+Siempre incluido
+Signing secret
+Signing secret del webhook
+Sigue
+Sigues usando todo hasta el
+Silla Tiffany
+Silla Tiffany con cojín
+Silla Tiffany dorada
+Sillas Tiffany
+Sillas, mesas, mantelería
+Simbólica
+Sin IVA
+Sin asignar
+Sin asignar —
+Sin cambios registrados
+Sin capacidad escrita
+Sin celular
+Sin compras para este evento
+Sin conexión. Se vuelve a intentar en 20 segundos.
+Sin conexión: no se guardó
+Sin conexión: tus cambios se guardan cuando vuelvas a tener internet.
+Sin confirmar
+Sin cuenta de banco
+Sin dato
+Sin datos
+Sin datos de contacto
+Sin datos suficientes
+Sin definir
+Sin evento —
+Sin foto
+Sin grupo
+Sin incidencias
+Sin límite
+Sin mesa
+Sin mesa especial
+Sin meta
+Sin movimientos.
+Sin pagar ({n})
+Sin permiso · TuRenta
+Sin preferencia
+Sin responder
+Sin resultados
+Sin vendedor
+Sitio web
+Solicitar demo
+Solicitar demo · TuRenta
+Solo consulta
+Solo lo mío
+Solo para mirar
+Solo pedir el precio
+Stripe (tarjeta)
+Su enlace “Mis eventos”
+Su tarifa
+Sube tu logo
+Subir
+Subir documento
+Subir factura electrónica
+Subir mi factura
+Subir precios en bloque
+Subir tu logo
+Subir: {s}
+Subtotal
+Suma:
+Suman {n} %
+Suman {n} %: deben sumar 100 %
+Super usuario creado por el Panel Tukán Central
+Sus eventos
+Suspendido
+Sáb
+Sábados
+Sábados vendidos por mes
+Sí
+Sí, confirmo
+Sí, el texto no fue cambiado
+Sí, quiero cancelar mi plan
+Sí, voy
+Súper usuario
+Tablero de ventas
+Tablero de ventas por estado
+Tarde {n} min
+Tarea
+Tarea actualizada
+Tarea agregada
+Tarea hecha
+Tarea marcada como hecha
+Tareas
+Tareas por vencer
+Tarima
+Tarima o escenario
+Tarjeta
+Te debemos
+Teléfono
+Temporalmente no disponible
+Temático
+Tengo dudas · WhatsApp
+Termina
+Texto
+Texto corto
+Texto del anexo
+Texto del contrato
+Texto del contrato guardado
+Texto largo
+Texto libre
+Texto para el cliente
+Texto y foto para el cliente
+Ticket promedio por evento
+Tiempo de viaje con mapa
+Tiene {n} pases. ¿Cuántos entran ahora?
+Tienes
+Tienes cambios sin guardar
+Tienes un anexo por firmar
+Tipo
+Tipo anexo
+Tipo de ceremonia
+Tipo de cronograma
+Tipo de cuenta
+Tipo de evento
+Tipo de gasto
+Tipo de respuesta
+Titular de la cuenta
+Toca
+Todas
+Todas las categorías ({n})
+Todas las mesas
+Todas las respuestas
+Todas las secciones
+Todavía no confirma
+Todavía no empieza
+Todavía no ha entrado
+Todavía no ha entrado · con contraseña temporal
+Todavía no ha pagado.
+Todavía no hay compras
+Todavía no hay contrato
+Todavía no hay cotización
+Todavía no hay cronograma
+Todavía no hay invitados en la lista.
+Todavía no hay pagos registrados.
+Todavía no hay ventas en camino.
+Todavía no le has pagado
+Todavía no llega
+Todavía no tienes clientes
+Todavía no tienes eventos
+Todavía no tienes personal
+Todavía no tienes proveedores
+Todo el catálogo
+Todo el cronograma
+Todo el equipo
+Todo el historial
+Todo el local
+Todo está guardado
+Todo libre
+Todos
+Todos los espacios
+Todos los eventos
+Todos los grupos
+Todos los módulos
+Todos los negocios
+Token de Payphone
+Tolerancia
+Torta de bodas
+Torta de {n} pisos decorada
+Total
+Total ($)
+Total a pagar
+Total a pagar en comisiones
+Total aprox
+Total aproximado
+Total con IVA
+Total con IVA (aprox.)
+Total de gastos
+Total de la orden
+Total de los extras en letras
+Total en compras
+Total facturado
+Total por cobrar
+Total que debes
+Total*
+Totales
+Trabajo
+Transferencia
+Transmisión en vivo
+Transmisión en vivo ({n})
+Transporte
+Tu WhatsApp
+Tu avance
+Tu cuenta está pausada
+Tu demo terminó
+Tu equipo
+Tu evento
+Tu inventario
+Tu invitación es para {pases} personas.
+Tu nombre
+Tu nombre completo
+Tu plan Básico permite {n} espacio activo (tienes {n}). Para agregar más, desactiva uno.
+Tu plan trae
+Tu plan venció
+Tu plan y tus módulos
+Tu portal: {enlace}
+Tu próximo pago es
+Tu página pública
+Tu página web
+Tu usuario solo puede mirar
+TuRenta
+TuRenta · super administrador
+Tukán Software
+Tukán pausó tu cuenta temporalmente. Escríbenos por WhatsApp y te ayudamos a reactivarla.
+Turquesa
+Tus datos quedaron guardados
+Tus documentos
+Tus invitados
+Tus módulos
+Tus pagos
+Tus pedidos de módulos
+Tus plantillas
+Tus proveedores
+Tus próximos eventos
+Tus órdenes de compra
+Términos
+Términos y condiciones
+Términos y privacidad
+Tía Rosa
+Un invitado por línea
+Una copa por invitado
+Una opción
+Una opción: {s}
+Una pregunta a la vez
+Usar
+Usar esta
+Usar este formulario
+Usar por defecto
+Usos
+Usuarios
+Usuarios del equipo
+Usuarios y plan
+Usuarios · TuRenta
+Vacía
+Vacía (la armo yo)
+Vacío = precio normal.
+Vajilla
+Valen
+Valor
+Valor ($)
+Valor a cobrar por daños
+Valor de la garantía guardado
+Valor de reposición
+Valor del evento
+Valor devuelto ($)
+Valor facturado
+Valor que se retiene ($)
+Valor recibido ($)
+Valor total
+Valor total ($)
+Valor total en letras
+Valores recomendados
+Vals
+Variables
+Variables del anexo
+Varias opciones
+Varias opciones: {s}
+Veces que se usaron
+Vence
+Vence el
+Vence esta semana ({n})
+Vence pronto
+Vencida
+Vencido
+Vencido ({n})
+Vencido por cobrar
+Vencido {n} a {n} días
+Venció (en gracia)
+Vendedor
+Vendedores y coordinadores
+Vendido
+Vendido (con IVA)
+Vendido contra la meta
+Vendido sin IVA
+Vendido · {n} evento
+Vendido · {n} eventos
+Vendidos
+Venta
+Ventas
+Ventas por mes
+Ventas y contratos
+Ventas, cobranza, ocupación
+Ver
+Ver Mi plan
+Ver PDF
+Ver como el cliente
+Ver como el negocio (soporte)
+Ver como lo ve
+Ver cómo quedaría
+Ver cómo vamos
+Ver detalle
+Ver documentos
+Ver el anexo
+Ver el mensaje
+Ver el portal del cliente
+Ver el salón completo
+Ver el texto del anexo
+Ver el texto del contrato
+Ver en Incidencias
+Ver en el mapa
+Ver en vivo
+Ver evento
+Ver ficha
+Ver foto
+Ver invitación
+Ver la foto grande
+Ver la página de verificación
+Ver los {n} eventos vendidos
+Ver mi página
+Ver mis pedidos
+Ver pagos
+Ver solo un evento
+Ver también los pasados
+Ver todo
+Ver todos
+Ver todos los activos
+Ver y pedir extras
+Ver {n} tareas más
+Verde
+Verde jardín
+Verificar
+Verificar contrato · TuRenta
+Verificar orden de compra
+Verificar un contrato
+Versiones
+Versión {n}
+Video o fotos de los novios
+Vie
+Vino
+Vino oscuro
+Visita al local
+Vista de proveedores
+Vista previa
+Volver a Entrar
+Volver a consulta
+Volver a cotizado
+Volver a la puerta
+Volver a la página
+Volver a mi evento
+Volver a pedida
+Volver al inicio
+Volver al panel
+Válida hasta
+Vía a Tumbaco km {n}, Quito
+Wedding planner
+WhatsApp
+WhatsApp al DJ
+WhatsApp de ventas
+WhatsApp del negocio
+WhatsApp para transmisiones
+Y si te gustó, déjanos tu reseña en Google: {enlace}
+Ya cobrado
+Ya entró completo
+Ya enviados hoy ({n})
+Ya está registrado
+Ya le pagaste
+Ya llegué
+Ya lo hice
+Ya no puedo ir
+Ya no tiene validez
+Ya pasó su fecha de validez; si quieres te la actualizamos.
+Ya sé usarlo, ocultar
+Ya te pagamos
+Ya vencido
+Zanqueros, máscaras y luces para la pista
+a cobrar. Descuéntalo de la garantía en la pestaña Pagos
+a futuro. Cámbialos de espacio antes de desactivarlo
+a tu evento{s}
+abr
+abr {n}
+abril
+activo
+ago
+ago {n}
+agosto
+ahorras {n} %
+al mes
+anulado
+anuló
+aquí verás lo que falta pagar y cuándo vence
+aquí: {enlace}
+arriba
+bajó respecto a la versión anterior
+busca y activa
+cambia de plan en Mi plan
+catálogo
+como administrador de Tukán.
+como consulta. Revisa los datos y arma su cotización
+con
+con el asunto "Borrar mi cuenta de TuRenta". Lo hacemos en un máximo de {n} días. También puedes pedirlo desde el sistema o la app
+con la cuenta de Google del negocio y crea un proyecto (ej. «TuRenta»)
+con la cuenta de Stripe del negocio
+con lo que incluye y sus condiciones
+con los datos de la factura
+con tu cuenta de Google
+con tu cuenta de negocio (si no tienes, créala; Payphone revisa tus datos en {n} o {n} días)
+confirmados
+costo {s}
+crea una aplicación de tipo
+creada. Envíasela al proveedor por WhatsApp o en PDF
+days
+de
+de ${n}
+de Reglas
+de Tukán
+de Tukán Software.
+de conversión · {n} vendidos, {n} perdidos, {n} todavía abiertos
+de reserva
+de todo el catálogo
+de {n} evento separado o confirmado
+de {n} eventos separados o confirmados
+de {n} · Excelente
+debe estar entre
+debe {s}
+deja solo Routes API y Geocoding API
+descuento {s}en
+desde info@tukansoftware.com. Que revise también la carpeta de spam
+desde {n}/{n}/{n} · se borra el {n}/{n}/{n}
+dic
+dic {n}
+diciembre
+dijo que no venía
+dom {n} ene
+dom {n} ene {n}
+dom {n} oct
+días
+días antes del evento
+el mismo día
+el {n}/{n}/{n} a las {n}
+en Paquetes, con sus equipos (espacios)
+en la ficha del negocio
+en tu portal: {enlace}
+ene
+ene {n}
+enero
+es muy larga (máximo {n})
+es responsable de los datos de la cuenta del local (dueño, plan y pagos del plan)
+escribe ahí cualquier cosa que quieras cobrar. Las filas sin descripción no se guardan
+escribe desde el correo de la cuenta a
+escríbanos por WhatsApp {n} {n} {n}
+esperados
+faltan
+feb
+feb {n}
+febrero
+guarda números de tarjeta. Si se sube un comprobante de transferencia, se guarda la imagen
+hasta este mes
+horas
+igual al valor del evento
+ingresaron
+invitación enviada
+invitados
+invitados sin mesa
+jue {n} dic {n}
+jul
+jul {n}
+julio
+jun
+jun {n}
+junio
+las fotos, en
+las mesas que crees ahí aparecen aquí
+las preguntas que se escriben en Ayuda y, si el local usa el Asistente IA, el mensaje que pega para armar una cotización
+los
+línea libre
+mar
+mar {n}
+marzo
+may
+may {n}
+mayo
+mesas
+min
+mié {n} dic
+montaje y desmontaje
+no confirmó
+no tiene límite de espacios)
+nov
+nov {n}
+noviembre
+nunca
+oct
+oct {n}
+octubre
+para pagarle por transferencia
+para preparar tu demo de
+pendiente
+por
+por evento
+por fecha
+por hora
+por persona
+por unidad
+preguntas respondidas
+próximos {n} días
+puesto {n}
+puestos en
+quince años
+recién creados
+saldo ${n}
+se pide en el portal
+se sugieren
+sentados · {n} de pie
+sep
+sep {n}
+septiembre
+sobran
+solo esta vez
+son necesarias para enviar
+subió
+suspendido
+sáb {n} dic
+sábados
+tiempo de viaje con mapa
+todos
+tráfico típico de ese día
+vence el {fecha}
+vence en {n} días
+vence en {n} días ({s})
+vence hoy
+vence mañana
+venció el {fecha}
+venció hace {n} días
+venció hace {n} días ({s})
+ver en Google Maps
+versión {n}
+vie {n} dic
+y consulta con el local
+y después no se cobra más.
+y elige
+y la
+y mandarte tus accesos
+y pégalos aquí
+{n} % pagado
+{n} (todos)
+{n} activos del plan
+{n} avisos sin leer
+{n} bocaditos por persona
+{n} copas rotas
+{n} cuota atrasada
+{n} cuotas atrasadas
+{n} de {n}
+{n} de {n} hechas
+{n} de {n} listos
+{n} de {n} pases usados
+{n} doc. por vencer
+{n} días
+{n} días antes
+{n} días más
+{n} en otro evento
+{n} evento
+{n} evento próximo
+{n} eventos
+{n} eventos próximos
+{n} grave
+{n} h antes
+{n} invitados
+{n} mesas · {n} puestos
+{n} meseros
+{n} min
+{n} módulos
+{n} módulos a tu elección
+{n} módulos · precio por cotización
+{n} pagos
+{n} pases
+{n} pedido esperando respuesta
+{n} personas
+{n} pts
+{n} sentados
+{n} sentados · {n} de pie
+{n} sillas Tiffany
+{n} · {n} eventos
+{n} · {n} invitados
+{n} · {n} próximos
+{n} ítems
+{s} ya está asignado a este evento.
+¡Bien! Un paso menos
+¡Con gusto!
+¡Copiado!
+¡Felicidades!
+¡Gracias por tu opinión!
+¡Gracias!
+¡HOY!
+¡Qué bueno! Tu plan sigue como siempre.
+¡Recibimos tu pedido!
+¡Te esperamos!
+«Se reserva en línea»
+¿Abrir otra vez el {s}? Se podrá vender.
+¿Algo más que debamos saber?
+¿Algo que debamos saber?
+¿Algo que quieras contarnos?
+¿Alguien vio tu enlace?
+¿Alguna comida especial?
+¿Anular el contrato N.º {s}? Su enlace de firma deja de funcionar.
+¿Anular el contrato N.º {s}? Ya está FIRMADO por el cliente. Su enlace de firma deja de funcionar.
+¿Anular este pago de {s}? Se resta de lo pagado y no se puede deshacer.
+¿Anular este pago? Úsalo solo si se registró por error.
+¿Aprobar estos extras? Se crea una versión nueva de la cotización aceptada y se suma una cuota al plan de pagos. Como el contrato ya está firmado, se prepara un anexo para que el cliente lo firme. Un pedido aprobado no se puede deshacer.
+¿Aprobar estos extras? Se crea una versión nueva de la cotización aceptada y se suma una cuota al plan de pagos. Un pedido aprobado no se puede deshacer.
+¿Avisar que ya NO puedes ir? Le llega un aviso al local.
+¿Borrar el gasto "{s}"?
+¿Borrar el plano de este evento? Las mesas y los invitados sentados se mantienen.
+¿Borrar esta pregunta? Se deja de usar para todos.
+¿Borrar la distribución «{s}»? Los planos de eventos que ya la usaron no cambian.
+¿Borrar la hora de llegada?
+¿Borrar la plantilla «{s}»? Los contratos ya hechos no cambian.
+¿Borrar las horas reales y volver a empezar el modo en vivo?
+¿Borrar {s}? Sus invitados quedan sin mesa.
+¿Borrar «{s}»?
+¿Cancelar el evento? La fecha y el espacio quedan libres. Los pagos registrados no se borran.
+¿Cancelar este pedido?
+¿Crear un enlace nuevo? El anterior dejará de funcionar en todos los calendarios donde lo agregaste.
+¿Crear una contraseña nueva para el dueño? La anterior deja de funcionar.
+¿Crear una contraseña nueva para {s}? La anterior deja de funcionar.
+¿Cumplió?
+¿Cuántas mesas?
+¿Cuánto pagaste? ($)
+¿Cuánto pesa cada cosa?
+¿Cuánto quieres pagar? ($)
+¿Cuánto sale?
+¿Cuántos niños asistirán?
+¿Cuántos tienes?
+¿Cuántos van?
+¿Cómo cumplió? Evaluar
+¿Cómo empiezas?
+¿Cómo nos conoció?
+¿Cómo pagaste?
+¿Cómo quieres empezar?
+¿Cómo registro un pago?
+¿Cómo saco la clave?
+¿Cómo separo una fecha?
+¿Cómo te fue en tu evento?
+¿De dónde viene?
+¿Dejar de recibir avisos por Telegram?
+¿Desactivar a {s}? Ya no podrá entrar. Lo que hizo se guarda.
+¿Desactivar «{s}»? Ya no saldrá al cotizar (las cotizaciones hechas no cambian).
+¿Desactivar «{s}»? Ya no saldrá para cotizar. Lo puedes volver a activar cuando quieras.
+¿Deshacer el último paso?
+¿Dónde saco estas claves?
+¿Elegir a {s} por {s}? Los otros pedidos de precio se cancelan.
+¿En qué se gastó?
+¿Encender {s}? Se suma a lo que paga al mes.
+¿Es de un evento?
+¿Está libre tu fecha?
+¿Le sirvió? Si no,
+¿Marcar como pagado a todos los que faltan ({s})?
+¿Marcar como perdido? La fecha queda libre para otros clientes.
+¿Marcar esta cotización como rechazada? El cliente ya no podrá aceptarla desde su enlace.
+¿Nos acompañas?
+¿Nos confirmas que vas?
+¿Nos cuentas cómo te fue? Toma un minuto: {enlace}
+¿Pausar este negocio? No podrá entrar hasta que lo reactives. Sus datos se guardan.
+¿Por qué se anula?
+¿Por qué se cancela?
+¿Por qué?
+¿Puedes ir?
+¿Quieres verlo dibujado?
+¿Quitar "{s}" de la plantilla?
+¿Quitar a {s} de este evento?
+¿Quitar a {s} de la lista?
+¿Quitar el logo?
+¿Quitar este documento?
+¿Quitar la foto de este espacio?
+¿Quitar «{s}» del cronograma?
+¿Quitar «{s}» del formulario de este evento?
+¿Quitar «{s}» del formulario de este evento? Ya tiene respuesta: se pierde.
+¿Qué celebran?
+¿Qué documento es?
+¿Qué es?
+¿Qué módulos te interesan?
+¿Qué necesita hacer?
+¿Qué necesitas?
+¿Qué pasó?
+¿Qué productos?
+¿Qué se cierra?
+¿Qué se dañó?
+¿Qué tan grave?
+¿Qué va a hacer?
+¿Qué vas a celebrar?
+¿Rechazar este comprobante? No sumará a lo pagado.
+¿Reemplazar el texto de «{s}» por el de fábrica? Se pierden tus cambios en esta plantilla.
+¿Registrar la devolución de la garantía?
+¿Restar 1 al ingreso de {s}?
+¿Retener este valor de la garantía por daños?
+¿Te ayudamos con alguna duda?
+¿Tienes alguna duda?
+¿Todavía no tienes cuenta?
+¿Traen proveedores externos?
+¿Volver a cargar el formulario de {s}? Se cambian todas las preguntas de este evento.
+¿Volver a las preguntas de ejemplo? Se borran las preguntas que tiene este formulario (los eventos que ya lo tienen no cambian).
+¿Volver a los valores recomendados? Se reemplaza tu configuración.
+¿Volver al texto de fábrica del anexo? Se pierden tus cambios.
+¿Ya tienes cuenta?
+Área
+Íntegro
+Ítem
+Ítems
+Última actividad
+Última actualización: {n} de octubre de {n}
+Última hora de inicio
+Último ingreso
+Últimos movimientos del panel
+Últimos pedidos respondidos
+Últimos que entraron
+Últimos registrados
+Últimos {n} meses
+— Elegir —
+← Panel Tukán
+✓ Libre: no hay otros eventos en ese espacio a esa hora.
+✓ Suman 100 %
+✨ ¡Hola, {nombre}! ✨
+⟲ Girar

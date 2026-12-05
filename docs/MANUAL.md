@@ -142,3 +142,6 @@ La hora queda retenida solo ese día; al pagar, la fecha se separa sola; si otro
 - **¿Dónde pregunto cómo se hace algo?** En **Más → Ayuda** (capítulo 19).
 - **¿Hace facturas electrónicas?** No; sí lee el XML de las facturas de tus proveedores.
 - **¿Cuánto cuesta?** Depende de los módulos: escríbenos y te mandamos la cotización.
+
+## Cambiar el idioma
+Toque el icono 🌐 (menu Mas, o la barra lateral en computadora) y elija el idioma. Para que quede guardado en su usuario, vaya a Mi cuenta, "Idioma de mi cuenta". Las paginas publicas de su salon usan el idioma configurado para el negocio. Los contratos siguen en espanol.

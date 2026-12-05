@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let espera = null, pedido = 0;
     const sumar = () => {
         const t = pesos.reduce((a, n) => a + (parseInt(form.elements[n].value, 10) || 0), 0);
-        suma.textContent = t === 100 ? '✓ Suman 100 %' : 'Suman ' + t + ' %: deben sumar 100 %';
+        suma.textContent = t === 100 ? TR('✓ Suman 100 %') : TR('Suman {n} %: deben sumar 100 %').replace('{n}', t);
         suma.classList.toggle('pv-suma-ok', t === 100);
         suma.classList.toggle('pv-suma-mal', t !== 100);
         return t;

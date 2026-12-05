@@ -1,6 +1,17 @@
 # Bloc de notas — TuRenta (salones de eventos, quintas y haciendas · marca Tukán)
 
-Última actualización: 29 de noviembre de 2026
+Última actualización: 4 de diciembre de 2026
+
+## 4 dic 2026 — Avisos de Tukán conectados (ventana al entrar + campanita 🔔 para administradores)
+- `src/tukan_avisos.php` (copia sin cambios de tukan-central/compartido, versión 1) + `tukan_avisos_config()` en `app/bootstrap.php`, `tukan_avisos_iniciar()` en `public/index.php` y la campanita al inicio de `<main>` en `app/vistas/_diseno.php` (este programa no tiene barra de arriba: en el celular el menú lateral no se ve, por eso va en el contenido).
+- Solo el dueño y los usuarios `admin` de un negocio REAL ven la ventana (una por día) y la campanita. No: vendedor, coordinador, consulta, súper usuario mirando un negocio (`admin_viendo`), cuenta de ejemplo del revisor de Google (`DemoGoogle`) ni la app de Google Play (`en_app_android()`; TuRenta no tiene app de iPhone). Decisión mía igual que en los pilotos: sin promociones dentro de la app de una tienda; Dimitry puede cambiarlo en `bootstrap.php`.
+- Módulo `avisos_tukan` (sin precio, grupo Extras, `Modulos::INCLUIDOS_EN_TODOS`; `planes()` lo suma a todo plan y `guardarCatalogo()` lo conserva). No se ofrece a la venta: `Modulos::aLaVenta()` lo saca de Mi plan (lista y «N de M módulos»), del pedido de demo y del editor de catálogo y planes del súper; el súper sí lo ve en cada negocio para apagarlo. El módulo `telegram` («Avisos por Telegram») sigue igual.
+- `deploy/instalar.sh` crea `datos/avisos` (www-data, 750); `datos/` en `.gitignore`. Frases: 13 textos en `idiomas/claves.txt` y los 4 `xx.json` (+ `bin/idiomas.php`).
+- Pruebas: `tests/prueba_web_avisos.sh` (nuevo, 54 OK con Chromium y un Panel de prueba); lógica 2800 OK y 4 fallas que ya estaban antes de este cambio (dependen de la fecha de hoy: «Clientes exportados», «Cobrado del mes», «Ficha: eventos del último mes», «devengado del mes que viene»); se actualizaron 17 comprobaciones de módulos (el plan Básico/Esencial ahora trae `avisos_tukan`) y `prueba_idiomas.php` 30/30.
+- Manual: sección «Los Avisos de Tukán» en el capítulo 3 y PDF rehecho (44 páginas, sin recapturar). Presentación: no hay.
+- **No probado:** `tests/run_web.sh` (las pantallas de siempre; el entorno bloqueó correrlo aquí) — conviene correrlo antes de desplegar; el Panel Central real (aún no tiene tipo de programa «turenta»; la prueba usa «tuevento»).
+- Pendiente: desplegar (Dimitry: `sudo bash deploy/instalar.sh`, luego `php src/tukan_avisos.php probar`) y crear un aviso de prueba en el Panel.
+
 
 ## 29 nov 2026 — Panel del SUPERADMINISTRADOR con el kit gráfico común (menú lateral con emojis, ya no en una fila arriba)
 - Antes: `app/vistas/_admin.php` tenía el diseño viejo (barra con el menú de texto en una fila: Resumen · Negocios · Nueva demo · Planes y precios · Preguntas IA). Ahora usa el kit: barra de color del programa (Tk · Panel Tukán · usuario · Salir), menú lateral azul noche con secciones y emoji (en celular, botón ☰) y el Inicio del panel con botones grandes «Ir a» (Negocios, Pedidos de demo, Nueva demo, Planes y precios, Preguntas IA).

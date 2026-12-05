@@ -101,6 +101,22 @@ en Mi plan solo ve el precio de lo que ya paga). Se cambian en Panel Tukán → 
   ciudad, WhatsApp, correo, qué necesita y módulos que le interesan) y llega como solicitud `demo_pedida` al Panel Central y al Resumen
   del Panel Tukán (**Crear demo**). La demo tiene todos los módulos encendidos (o los que elija Tukán) por los días que Tukán decida.
 
+## Avisos de Tukán (4 dic 2026)
+Los mensajes que Dimitry escribe en **Panel Tukán Central → Más → Avisos** (novedad, promoción, recordatorio, urgente) les salen a los **administradores** del negocio
+(el dueño y los usuarios con rol «admin»): una **ventana al entrar** (máximo **una por día** por persona; la urgente no se cierra hasta «Entendido») y la **campanita 🔔**
+arriba a la derecha de cada pantalla (dentro del contenido, para que también se vea en el celular). No ven nada: vendedores, coordinadores y usuarios de consulta, el súper usuario
+mirando un negocio, la cuenta de ejemplo del revisor de Google y la **app de Google Play** (ahí no se muestran promociones del software, como en Mi plan). TuRenta no tiene app de iPhone.
+- Código: `src/tukan_avisos.php` (copia sin cambios de `tukan-central/compartido/`; guía `compartido/LEEME_AVISOS.md`), configurado en `app/bootstrap.php`,
+  `tukan_avisos_iniciar()` en `public/index.php` (antes del idioma, para que el JSON no se traduzca) y `tukan_avisos_html()` al inicio del contenido de `app/vistas/_diseno.php`.
+- Módulo **`avisos_tukan`** (🔔 «Avisos de Tukán», grupo Extras, precio 0, `Modulos::INCLUIDOS_EN_TODOS`): va en todos los planes aunque la lista del plan sea corta o esté vacía (Básico), **no se ofrece a la venta**
+  (`Modulos::aLaVenta()`: Mi plan, pedido de demo y editor de planes no lo muestran ni lo cuentan) y el súper usuario lo apaga por negocio (Negocios → Módulos; queda como «quitado» con descuento 0). **No es** `telegram` («Avisos por Telegram»).
+- Carpeta de datos `datos/avisos` (o `TURENTA_AVISOS`), fuera de `public/`, dueña `www-data`: `deploy/instalar.sh` la crea; está en `.gitignore`. Con el Panel caído o sin conexión todo sigue igual (la consulta la hace el JavaScript).
+- Conexión: usa `TUKAN_CENTRAL_ID/SECRET/URL` de `config/.env` (los deja `deploy/conectar_central.sh`). Probar en el servidor: `sudo -u www-data php src/tukan_avisos.php probar config/.env <id del negocio>`.
+- Idiomas: las 13 frases de la pantalla (y el nombre y la descripción del módulo) están en `idiomas/claves.txt` y `xx.json` (en, fr, pt, it; se armó con `php bin/idiomas.php`); los avisos de Central están en español.
+- Prueba: `PGPASSWORD=prueba bash tests/prueba_web_avisos.sh` (necesita `../tukan-central`; navegador real; 54 pruebas). Manual: capítulo 3, «Los Avisos de Tukán».
+- No tiene CSP propia; si algún día se agrega, debe dejar `img-src` el origen del Panel y `connect-src 'self'`.
+- Ojo: el Panel Central todavía no tiene un tipo de programa «turenta» (la prueba usa el tipo «tuevento», del que TuRenta es copia).
+
 ## Direcciones
 | Quién | Dirección |
 |---|---|
@@ -227,6 +243,8 @@ PGPASSWORD=prueba bash tests/run_web.sh web_120
 # Solo los planes de $20 y $45 (migración 112): Básico con 3 módulos a elegir y Completo
 TURENTA_DB_NAME=turenta_prueba TURENTA_DB_USER=turenta TURENTA_DB_PASS=prueba php tests/run_tests.php logica_112
 PGPASSWORD=prueba bash tests/run_web.sh web_112
+# Avisos de Tukán (ventana y campanita para administradores): necesita ../tukan-central; levanta un Panel de prueba y Chromium
+PGPASSWORD=prueba bash tests/prueba_web_avisos.sh
 # Si otras pruebas usan los mismos puertos: PUERTO (sitio; usa también PUERTO+5 y PUERTO+6), IA_PUERTO y SMTP_PUERTO (pantallas),
 # IA_PUERTO_LOGICA y SMTP_PUERTO_LOGICA (lógica). Ej.: PUERTO=8349 IA_PUERTO=8350 SMTP_PUERTO=8351 bash tests/run_web.sh
 ```

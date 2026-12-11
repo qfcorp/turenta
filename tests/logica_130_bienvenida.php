@@ -2,7 +2,7 @@
 /**
  * Bienvenida de Tukán (11 dic 2026): el módulo «bienvenida_tukan» existe y va en todos los planes (también en uno con lista corta) y el saludo sale
  * para el dueño de un negocio recién creado (30 días), con el módulo encendido. Las demás pantallas (vendedor, cuenta vieja, módulo apagado, revisor
- * de Google): tests/web_130_bienvenida.sh.
+ * de Google): tests/prueba_web_bienvenida.sh.
  */
 use TuRenta\Modulos;
 

@@ -61,6 +61,31 @@ tukan_avisos_config([
     'activo'  => fn(): bool => ($u = usuario()) !== null && modulo_activo($u, 'avisos_tukan'),   // el módulo por negocio (sin precio, en todos los planes)
 ]);
 
+// Bienvenida de Tukán (11 dic 2026): copia sin cambios de tukan-central/compartido/tukan_bienvenida.php (guía: compartido/LEEME_BIENVENIDA.md).
+// Cuando alguien crea una cuenta nueva (negocio creado hace 30 días o menos), el DUEÑO y los administradores ven una ventana «estamos para ayudarte en tus
+// primeros pasos» con un botón al WhatsApp de Tukán y luego el botoncito «¿Ayuda?». No lo ven: el resto de roles, el súper usuario mirando un negocio
+// ni la cuenta de ejemplo del revisor de Google. La app de Google Play SÍ lo muestra: es un contacto de soporte, no una compra ni una promoción.
+// «creado» = negocios.creado_en. El módulo «bienvenida_tukan» (sin precio, en todos los planes) se apaga por negocio desde el Panel.
+require_once __DIR__ . '/../src/tukan_bienvenida.php';
+tukan_bienvenida_config([
+    'programa' => 'TuRenta',
+    'usuario'  => function (): ?array {
+        if (empty($_SESSION['usuario_id']) || !empty($_SESSION['admin_viendo'])) return null;
+        $u = usuario();
+        if (!$u || !es_admin_total($u) || \TuRenta\DemoGoogle::esRevisor($u) || ($u['negocio'] ?? '') === \TuRenta\DemoGoogle::NEGOCIO) return null;
+        return ['id' => (string) $u['id'], 'nombre' => (string) $u['nombre']];
+    },
+    'cliente'  => function (): ?array {
+        $u = usuario();
+        if (!$u) return null;
+        $st = db()->prepare('SELECT creado_en FROM negocios WHERE id = ?');
+        $st->execute([(int) $u['negocio_id']]);
+        $creado = $st->fetchColumn();
+        return $creado ? ['ref' => (string) $u['negocio_id'], 'nombre' => (string) $u['negocio'], 'creado' => (string) $creado] : null;
+    },
+    'activo'   => fn(): bool => ($u = usuario()) !== null && modulo_activo($u, 'bienvenida_tukan'),   // el módulo por negocio (sin precio, en todos los planes)
+]);
+
 // 2) Cargar clases de src/ y librerías de composer (TCPDF para los PDF)
 spl_autoload_register(function (string $clase): void {
     if (str_starts_with($clase, 'TuRenta\\')) {

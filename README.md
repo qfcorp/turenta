@@ -101,6 +101,13 @@ en Mi plan solo ve el precio de lo que ya paga). Se cambian en Panel Tukán → 
   ciudad, WhatsApp, correo, qué necesita y módulos que le interesan) y llega como solicitud `demo_pedida` al Panel Central y al Resumen
   del Panel Tukán (**Crear demo**). La demo tiene todos los módulos encendidos (o los que elija Tukán) por los días que Tukán decida.
 
+## Bienvenida de Tukán (11 dic 2026)
+Al crear una cuenta nueva, el dueño y los administradores ven un saludo «estamos para ayudarte en tus primeros pasos» con un botón al WhatsApp de Tukán (098 366 2181, `wa.me/593983662181`) durante 30 días, y luego el botoncito «💬 ¿Ayuda?».
+- Código: `src/tukan_bienvenida.php` (copia sin cambios de `tukan-central/compartido/`) + bloque «Bienvenida de Tukán» de `app/bootstrap.php` (junto a Avisos) + `tukan_bienvenida_html()` antes de `</body>` en `app/vistas/_diseno.php`.
+- `creado` = `negocios.creado_en`. No lo ven vendedor, coordinador ni consulta, el súper usuario mirando un negocio (`admin_viendo`) ni la cuenta del revisor de Google. La app de Android SÍ lo muestra (soporte, no una compra).
+- Módulo **`bienvenida_tukan`** (👋, grupo Extras, precio 0, `Modulos::INCLUIDOS_EN_TODOS`): como Avisos, va en todos los planes, no se vende (`Modulos::aLaVenta()`), las cuentas existentes y las nuevas lo tienen sin migración. En demo todo está encendido: apagarlo por negocio cuenta cuando el negocio ya pagó.
+- Pruebas: `php tests/run_tests.php logica_130` y `PGPASSWORD=prueba bash tests/prueba_web_bienvenida.sh`. Manual: «Bienvenida de Tukán» en `docs/MANUAL.md` y `docs/manual/manual.html` (el PDF se rehace con el resto del manual).
+
 ## Avisos de Tukán (4 dic 2026)
 Los mensajes que Dimitry escribe en **Panel Tukán Central → Más → Avisos** (novedad, promoción, recordatorio, urgente) les salen a los **administradores** del negocio
 (el dueño y los usuarios con rol «admin»): una **ventana al entrar** (máximo **una por día** por persona; la urgente no se cierra hasta «Entendido») y la **campanita 🔔**

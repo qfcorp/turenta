@@ -1,6 +1,11 @@
 # Bloc de notas — TuRenta (salones de eventos, quintas y haciendas · marca Tukán)
 
-Última actualización: 4 de diciembre de 2026
+Última actualización: 11 de diciembre de 2026
+
+## 11 dic 2026 — Bienvenida de Tukán conectada (saludo con botón a WhatsApp para cuentas nuevas)
+- `src/tukan_bienvenida.php` (copia sin cambios de tukan-central/compartido, versión 1) + `tukan_bienvenida_config()` en `app/bootstrap.php` junto a Avisos y `tukan_bienvenida_html()` antes de `</body>` en `app/vistas/_diseno.php`. Dueño y administradores de un negocio creado hace ≤ 30 días (`negocios.creado_en`; sin migración). No: otros roles, súper usuario mirando, revisor de Google. La app de Android SÍ.
+- Módulo `bienvenida_tukan` (sin precio, `Modulos::INCLUIDOS_EN_TODOS`). Ahora 19 módulos en el catálogo. Nombre y descripción en los 4 idiomas. Pruebas de módulos actualizadas (112, 113, 96 v2, 98) y nuevas: `logica_130_bienvenida.php`, `prueba_web_bienvenida.sh`.
+- Pendiente: el PDF del manual (`docs/manual/`) no se rehízo; el HTML y MANUAL.md sí tienen la sección.
 
 ## 4 dic 2026 — Avisos de Tukán conectados (ventana al entrar + campanita 🔔 para administradores)
 - `src/tukan_avisos.php` (copia sin cambios de tukan-central/compartido, versión 1) + `tukan_avisos_config()` en `app/bootstrap.php`, `tukan_avisos_iniciar()` en `public/index.php` y la campanita al inicio de `<main>` en `app/vistas/_diseno.php` (este programa no tiene barra de arriba: en el celular el menú lateral no se ve, por eso va en el contenido).

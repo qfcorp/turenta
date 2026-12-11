@@ -8,6 +8,9 @@ HUELLA="39:0C:08:10:D4:40:C1:71:C4:30:C8:D0:F1:93:7B:8F:E4:37:03:25:27:2E:B2:F6:
 HUELLA_G="6D:FA:23:74:41:FF:85:59:B6:7F:3C:79:69:5E:97:98:4A:E2:DD:A8:2C:40:37:63:B3:09:D6:1D:75:33:6F:CF"
 app_play() { get "r=inicio&app=play" > /dev/null; }
 app_web() { get "r=inicio&app=web" > /dev/null; }
+# La Bienvenida de Tukán (11 dic 2026) también sale en la app a un negocio nuevo: es un contacto de soporte por WhatsApp, no una venta.
+# sin_tkb: la página sin ese bloque (id="tkb"), para revisar que el resto no traiga el WhatsApp de ventas.
+sin_tkb() { perl -0pe 's/<!--notr--><div id="tkb".*?<!--\/notr-->//s' "$TMP/pag.html" > "$TMP/pag_sin_tkb.html"; echo "$TMP/pag_sin_tkb.html"; }
 
 echo "1. Archivos públicos de la app"
 C=$(curl -s -D "$TMP/cab.txt" -o "$TMP/pag.html" -w "%{http_code}" "$BASE/.well-known/assetlinks.json")
@@ -59,7 +62,7 @@ no_contiene "Sin «Cuánto pagas»" "$TMP/pag.html" "Cuánto pagas"
 no_contiene "Sin botón Pagar" "$TMP/pag.html" ">Pagar<"
 no_contiene "Sin otros planes" "$TMP/pag.html" 'id="mp-t-planes"'
 no_contiene "Sin pagos hechos" "$TMP/pag.html" "Pagos hechos"
-no_contiene "Sin WhatsApp de ventas" "$TMP/pag.html" "wa.me/"
+no_contiene "Sin WhatsApp de ventas" "$(sin_tkb)" "wa.me/"
 no_contiene "Sin transferencia ni DeUna para el plan" "$TMP/pag.html" "DeUna"
 get "r=mas" > /dev/null
 no_contiene "Más: sin «lo que pagas»" "$TMP/pag.html" "lo que pagas"
@@ -104,7 +107,7 @@ echo "8. Demo terminada, plan vencido y cuenta pausada en la app: sin enlaces pa
 sql "UPDATE negocios SET estado='prueba', prueba_hasta=CURRENT_DATE - 1 WHERE id=$NID" > /dev/null
 get "r=prueba_terminada" > /dev/null
 contiene "Demo terminada" "$TMP/pag.html" "Tu demo terminó"
-no_contiene "… sin WhatsApp" "$TMP/pag.html" "wa.me/"
+no_contiene "… sin WhatsApp" "$(sin_tkb)" "wa.me/"
 no_contiene "… sin «contratar»" "$TMP/pag.html" "contratar"
 no_contiene "… sin pedir cotización" "$TMP/pag.html" "cotización"
 contiene "… sus datos están guardados" "$TMP/pag.html" "Todo está guardado"
@@ -112,11 +115,11 @@ sql "UPDATE negocios SET estado='activo', activo_hasta=CURRENT_DATE - 40 WHERE i
 get "r=prueba_terminada" > /dev/null
 contiene "Plan vencido" "$TMP/pag.html" "Tu plan venció"
 no_contiene "… sin Renuévalo" "$TMP/pag.html" "Renuévalo"
-no_contiene "… sin WhatsApp" "$TMP/pag.html" "wa.me/"
+no_contiene "… sin WhatsApp" "$(sin_tkb)" "wa.me/"
 sql "UPDATE negocios SET estado='suspendido', pausa_tipo='falta_pago', pausa_motivo='Pago pendiente' WHERE id=$NID" > /dev/null
 get "r=prueba_terminada" > /dev/null
 contiene "Cuenta pausada" "$TMP/pag.html" "Tu cuenta está pausada"
-no_contiene "… sin WhatsApp" "$TMP/pag.html" "wa.me/"
+no_contiene "… sin WhatsApp" "$(sin_tkb)" "wa.me/"
 app_web; get "r=prueba_terminada" > /dev/null
 contiene "En la web: WhatsApp de Tukán" "$TMP/pag.html" "wa.me/"
 sql "UPDATE negocios SET estado='activo', activo_hasta=CURRENT_DATE + 30, pausa_tipo=NULL, pausa_motivo=NULL WHERE id=$NID" > /dev/null

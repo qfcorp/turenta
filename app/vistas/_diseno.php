@@ -145,5 +145,6 @@ $modulosJs = glob(RAIZ . '/public/assets/mod_*.js') ?: [];
 <?php foreach ($modulosJs as $js): ?>
 <script src="/assets/<?= e(basename($js)) ?>?v=<?= filemtime($js) ?>" defer></script>
 <?php endforeach; ?>
+<?= $u ? tukan_bienvenida_html() : '' /* Bienvenida de Tukán: saludo con WhatsApp a la cuenta nueva (dueño y administradores, 30 días) */ ?>
 </body>
 </html>

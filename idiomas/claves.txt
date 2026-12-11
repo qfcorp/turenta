@@ -3266,3 +3266,5 @@ Aviso urgente sin leer
 Ver aviso
 Avisos de Tukán
 Las novedades, promociones y recordatorios de Tukán Software llegan a los administradores en una ventana al entrar (una por día) y en la campanita. Va en todos los planes; se puede apagar.
+Bienvenida de Tukán
+Al crear la cuenta, saluda al dueño y le ofrece ayuda de Tukán Software por WhatsApp en sus primeros pasos. Va en todos los planes; se puede apagar.

@@ -13,7 +13,8 @@ export PGPASSWORD=${PGPASSWORD:-prueba}
 TMP=$(mktemp -d)
 libre() { php -r '$s = stream_socket_server("tcp://127.0.0.1:0"); $n = stream_socket_get_name($s, false); echo substr($n, strrpos($n, ":") + 1);'; }
 PF=$(libre)
-trap 'kill "${PID:-0}" 2>/dev/null; rm -rf "$TMP"' EXIT
+PID=
+trap '[ -n "$PID" ] && kill "$PID" 2>/dev/null; rm -rf "$TMP"' EXIT
 OK=0; FALLAS=0
 check() { if [ "$2" == "$3" ]; then OK=$((OK+1)); echo "  OK    $1"; else FALLAS=$((FALLAS+1)); echo "  FALLA $1 — esperado [$2], salió [$3]"; fi; }
 sql() { psql -h "$DBH" -p "$DBP" -U "$DBU" -d "$DB" -tAqc "$1"; }

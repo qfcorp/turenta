@@ -23,7 +23,7 @@ check('No se ofrece a la venta (aLaVenta lo saca)', false, isset(Modulos::aLaVen
 foreach ((new Modulos($db))->planes() as $codigo => $p) check("El plan «{$codigo}» lo trae", true, in_array('acortador', $p['modulos'], true));
 check('Un negocio con el plan de lista corta lo tiene encendido', true, modulo_activo($nid, 'acortador'));
 check('La pantalla es del módulo', 'acortador', Modulos::RUTAS['acortador'] ?? null);
-check('La pieza es la copia sin cambios (versión 1)', '988c981c17305bc499260c577a90193b6c6d766c95c654a122a31606a5986bf5', hash_file('sha256', RAIZ . '/src/tukan_acortador.php'));
+check('La pieza es la copia sin cambios (versión 1.1)', 'd2bb77135e489c7f05844770e0c3b3e0c39e6b04c409ecebd3cf784e16d702d5', hash_file('sha256', RAIZ . '/src/tukan_acortador.php'));
 check('Las 2 tablas están en la migración', 2, (int) $db->query("SELECT count(*) FROM information_schema.tables WHERE table_name IN ('tukan_acortador_enlaces', 'tukan_acortador_ajustes')")->fetchColumn());
 check('Traducido en los 4 idiomas (menú)', ['Shorten links', 'Raccourcir les liens', 'Encurtar links', 'Accorcia link'],
       [tukan_tr('Achicar enlaces', 'en'), tukan_tr('Achicar enlaces', 'fr'), tukan_tr('Achicar enlaces', 'pt'), tukan_tr('Achicar enlaces', 'it')]);

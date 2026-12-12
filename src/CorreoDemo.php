@@ -96,7 +96,10 @@ final class CorreoDemo
     public static function enviar(array $d, string $para, ?string &$error = null): bool
     {
         $m = self::mensaje($d);
-        $ok = tukan_correo_enviar($para, $m['asunto'], $m['html'], $m['texto'], $error, array_filter(['nombre_para' => (string) ($d['contacto'] ?? '')]));
+        $op = array_filter(['nombre_para' => (string) ($d['contacto'] ?? '')]);
+        // Por la salida única de correos (app/bootstrap.php) SIN achicar los enlaces: lleva la contraseña de la demo
+        $ok = function_exists('enviar_correo') ? \enviar_correo($para, $m['asunto'], $m['html'], $m['texto'], $error, $op, false)
+                                               : tukan_correo_enviar($para, $m['asunto'], $m['html'], $m['texto'], $error, $op);
         $clave = (string) ($d['clave'] ?? '');
         if ($error !== null && $clave !== '') $error = str_replace($clave, '***', $error);
         return $ok;

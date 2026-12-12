@@ -73,6 +73,8 @@ final class Modulos
         'avisos_tukan' => ['Avisos de Tukán', '🔔', 'Las novedades, promociones y recordatorios de Tukán Software llegan a los administradores en una ventana al entrar (una por día) y en la campanita. Va en todos los planes; se puede apagar.', 0.0, [], 'extras'],
         // Bienvenida de Tukán (11 dic 2026): como Avisos de Tukán, sin precio, en todos los planes (INCLUIDOS_EN_TODOS), no se vende; se apaga por negocio.
         'bienvenida_tukan' => ['Bienvenida de Tukán', '👋', 'Al crear la cuenta, saluda al dueño y le ofrece ayuda de Tukán Software por WhatsApp en sus primeros pasos. Va en todos los planes; se puede apagar.', 0.0, [], 'extras'],
+        // Achicar enlaces (12 dic 2026): el acortador de Tukán (src/tukan_acortador.php). Como Avisos y Bienvenida: sin precio, en todos los planes, se apaga por negocio.
+        'acortador' => ['Achicar enlaces', '🔗', 'Enlaces cortos con el acortador de Tukán para WhatsApp, redes y códigos QR: una pantalla para achicar, un botón debajo de las cajas de texto y los enlaces de los correos achicados solos. Va en todos los planes; se puede apagar.', 0.0, [], 'extras'],
     ];
 
     /**
@@ -92,9 +94,9 @@ final class Modulos
     /**
      * Módulos que TODO plan trae (aunque su lista de módulos esté vacía o nombre solo unos pocos), sin precio y sin ser «extra»:
      * no se ofrecen a la venta ni cuentan entre los que elige el cliente; se pueden apagar por negocio desde el Panel Tukán
-     * (entonces cuentan como «quitados»). Avisos de Tukán (4 dic 2026) y Bienvenida de Tukán (11 dic 2026).
+     * (entonces cuentan como «quitados»). Avisos de Tukán (4 dic 2026), Bienvenida de Tukán (11 dic 2026) y Achicar enlaces (12 dic 2026).
      */
-    public const INCLUIDOS_EN_TODOS = ['avisos_tukan', 'bienvenida_tukan'];
+    public const INCLUIDOS_EN_TODOS = ['avisos_tukan', 'bienvenida_tukan', 'acortador'];
 
     /**
      * Módulo de cada ruta de public/index.php ('' = base: la tienen todos). Toda ruta debe estar aquí (lo revisa una prueba).
@@ -132,6 +134,7 @@ final class Modulos
         // Ayuda e IA (migración 110): la Ayuda es de la base (todos los planes); el súper ve las preguntas frecuentes
         'ayuda' => '', 'admin_faq' => '', 'admin_demo_correo' => '',
         'ia_cotizacion' => 'asistente_ia',
+        'acortador' => 'acortador',   // «🔗 Achicar enlaces» (12 dic 2026)
     ];
 
     /** Rutas de un módulo que el router NO corta: Payphone vuelve con pagos ya iniciados (no se pueden perder). */

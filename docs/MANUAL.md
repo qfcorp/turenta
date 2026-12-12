@@ -134,6 +134,14 @@ La hora queda retenida solo ese día; al pagar, la fecha se separa sola; si otro
 - Si no se puede leer el mensaje automáticamente: «En este momento no pudimos procesar el texto automáticamente; puede hacerlo a mano aquí» con el enlace a **Nuevo evento**. Sin el módulo, el botón no aparece.
 - Para Tukán: la IA se configura una vez en el servidor (`/etc/tukan-ia.env`, `bash deploy/configurar_ia.sh` del Panel Tukán Central). Sin ese archivo la Ayuda responde con las preguntas guardadas y el manual. Gasto por negocio y mes con tope (4,00 USD con el módulo, incluido o comprado aparte; 0,50 USD sin él; una demo, 0,50 USD en total aunque tenga todos los módulos; Tukán lo cambia desde el Panel con «Tope de IA»), en el Panel → Más → IA. Preguntas guardadas: Panel de TuRenta → **Preguntas IA**.
 
+## 19b. 🔗 Achicar enlaces (va en todos los planes, sin precio)
+Convierte un enlace largo en uno corto, fácil de mandar por WhatsApp, poner en redes o en un código QR.
+- **Más → 🔗 Achicar enlaces** (en la computadora, en el menú de la izquierda). Pega el **enlace largo**, elige la **dirección corta** (ir.tukansoftware.com, ec.qfproducciones.com o ir.qfcorp.pro; el mismo enlace sirve con las tres) y, si quieres, una **palabra** (por ejemplo `boda-ana`). Toca **Achicar** y luego **Copiar** o abre su **código QR**. Abajo ves los **últimos enlaces** de tu negocio.
+- **Botón debajo de las cajas de texto**: cuando escribes un mensaje con un enlace largo, aparece **🔗 Achicar enlaces** debajo de la caja. Un toque y el enlace queda corto.
+- **Solo**: los enlaces de los mensajes por WhatsApp de las pantallas y de los correos que manda TuRenta salen achicados. Los correos con contraseñas nunca se achican.
+- **Ajustes** (solo el dueño y los administradores): la dirección por defecto, si sale el botón y si se achican solos los enlaces de WhatsApp y de los correos.
+- Si el acortador no contesta, todo sigue igual con el enlace largo. No sale en tu página pública ni en los portales de tus clientes. Se ve también en la app de Android. Tukán lo apaga por negocio si no lo quieres.
+
 ## 20. Preguntas frecuentes
 - **¿Dos vendedores pueden vender la misma fecha?** No: lo impide la base de datos.
 - **¿Cuándo se separa la fecha?** Al completar la reserva. Mientras está cotizada, se retiene (botón **Retener** para dar más días).

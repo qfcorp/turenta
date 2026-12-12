@@ -26,6 +26,8 @@ if (getenv('TURENTA_UPLOADS') === false) {
 // IA y correo de Tukán: las pruebas NUNCA leen /etc/tukan-ia.env ni /etc/tukan-correo.env (no gastan ni mandan correos de verdad)
 if (getenv('TUKAN_IA_ENV') === false) putenv('TUKAN_IA_ENV=' . sys_get_temp_dir() . '/turenta_pruebas_sin_ia.env');
 if (getenv('TUKAN_CORREO_ENV') === false) putenv('TUKAN_CORREO_ENV=' . sys_get_temp_dir() . '/turenta_pruebas_sin_correo.env');
+// Achicar enlaces: tampoco leen /etc/tukan-acortador.env (sin acortador todo sale largo; logica_140 usa uno simulado)
+if (getenv('TUKAN_ACORTADOR_ENV') === false) putenv('TUKAN_ACORTADOR_ENV=' . sys_get_temp_dir() . '/turenta_pruebas_sin_acortador.env');
 
 $GLOBALS['ok'] = 0;
 $GLOBALS['fallos'] = [];

@@ -10,7 +10,9 @@ app_play() { get "r=inicio&app=play" > /dev/null; }
 app_web() { get "r=inicio&app=web" > /dev/null; }
 # La Bienvenida de Tukán (11 dic 2026) también sale en la app a un negocio nuevo: es un contacto de soporte por WhatsApp, no una venta.
 # sin_tkb: la página sin ese bloque (id="tkb"), para revisar que el resto no traiga el WhatsApp de ventas.
-sin_tkb() { perl -0pe 's/<!--notr--><div id="tkb".*?<!--\/notr-->//s' "$TMP/pag.html" > "$TMP/pag_sin_tkb.html"; echo "$TMP/pag_sin_tkb.html"; }
+# Achicar enlaces (12 dic 2026): su botón (script data-modo="barra") nombra «wa.me/» para achicar los mensajes de WhatsApp de la página
+# (no es un enlace de ventas): también se saca antes de revisar.
+sin_tkb() { perl -0pe 's/<!--notr--><div id="tkb".*?<!--\/notr-->//s; s/<!--notr--><script data-modo="barra".*?<\/script><!--\/notr-->//s' "$TMP/pag.html" > "$TMP/pag_sin_tkb.html"; echo "$TMP/pag_sin_tkb.html"; }
 
 echo "1. Archivos públicos de la app"
 C=$(curl -s -D "$TMP/cab.txt" -o "$TMP/pag.html" -w "%{http_code}" "$BASE/.well-known/assetlinks.json")

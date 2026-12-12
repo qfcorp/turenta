@@ -16,6 +16,7 @@ array_push($grupoMas, 'cuestionarios', 'extras'); $grupoEventos[] = 'evento_form
 $grupoMas[] = 'metas'; if (!empty($_GET['id'])) $grupoEventos[] = 'plano'; else $grupoMas[] = 'plano';   // plano y metas (080)
 array_push($grupoMas, 'proveedor', 'compras', 'compra', 'por_pagar', 'incidencias', 'puntaje_proveedores');   // proveedores y compras (060, 091)
 $grupoMas[] = 'ayuda'; $grupoEventos[] = 'ia_cotizacion';   // ayuda e IA (110)
+$grupoMas[] = 'acortador';   // «🔗 Achicar enlaces» (12 dic 2026)
 $campana = 0;
 if ($u) {
     $campana = (new \TuRenta\Notificaciones(db()))->sinLeer((int) $u['id']);
@@ -105,6 +106,7 @@ $modulosJs = glob(RAIZ . '/public/assets/mod_*.js') ?: [];
         <a href="<?= e(url('usuarios')) ?>">Usuarios</a>
         <a href="<?= e(url('planes')) ?>">Mi plan</a>
         <?php endif; ?>
+        <?php if (modulo_activo($u, 'acortador')): ?><a href="<?= e(url('acortador')) ?>">🔗 Achicar enlaces</a><?php endif; ?>
         <a href="<?= e(url('ayuda')) ?>">Ayuda</a>
         <a href="<?= e(url('mi_cuenta')) ?>">Mi cuenta</a>
         <a href="<?= e(url('salir')) ?>">Cerrar sesión</a>
@@ -146,5 +148,6 @@ $modulosJs = glob(RAIZ . '/public/assets/mod_*.js') ?: [];
 <script src="/assets/<?= e(basename($js)) ?>?v=<?= filemtime($js) ?>" defer></script>
 <?php endforeach; ?>
 <?= $u ? tukan_bienvenida_html() : '' /* Bienvenida de Tukán: saludo con WhatsApp a la cuenta nueva (dueño y administradores, 30 días) */ ?>
+<?= $u ? tukan_acortador_html() : '' /* Achicar enlaces: botón bajo las cajas de texto (solo con sesión y el módulo encendido) */ ?>
 </body>
 </html>

@@ -86,6 +86,25 @@ tukan_bienvenida_config([
     'activo'   => fn(): bool => ($u = usuario()) !== null && modulo_activo($u, 'bienvenida_tukan'),   // el módulo por negocio (sin precio, en todos los planes)
 ]);
 
+// Achicar enlaces (12 dic 2026): copia sin cambios de tukan-central/compartido/tukan_acortador.php (guía: compartido/LEEME_ACORTADOR.md).
+// Pantalla «🔗 Achicar enlaces» (?r=acortador), botón debajo de las cajas de texto de las páginas internas (tukan_acortador_html() en
+// app/vistas/_diseno.php; no en las páginas públicas ni en los portales del cliente) y los correos que manda el programa con los enlaces
+// achicados (enviar_correo(), más abajo; nunca los que llevan contraseñas o enlaces de un solo uso). Acortador propio de Tukán (YOURLS),
+// datos en /etc/tukan-acortador.env; si no contesta, todo sale con el enlace largo. La cuenta es el negocio; los Ajustes, el dueño y los
+// administradores. La app de Google Play también lo muestra (es una herramienta, no una venta). Módulo «acortador»: sin precio, en todos
+// los planes, se apaga por negocio desde el Panel.
+require_once __DIR__ . '/../src/tukan_acortador.php';
+tukan_acortador_config([
+    'programa'   => 'TuRenta',
+    'pdo'        => fn(): PDO => db(),
+    'cliente'    => fn(): ?string => ($u = usuario()) ? (string) $u['negocio_id'] : null,
+    'usuario'    => fn(): ?string => ($u = usuario()) ? (string) $u['id'] : null,
+    'activo'     => fn(): bool => ($u = usuario()) !== null && modulo_activo($u, 'acortador'),   // el módulo por negocio (sin precio, en todos los planes)
+    'admin'      => fn(): bool => ($u = usuario()) !== null && es_admin_total($u),
+    'url'        => '/?r=acortador',
+    'csrf'       => fn(): string => token_csrf(), 'csrf_campo' => 'csrf',
+]);
+
 // 2) Cargar clases de src/ y librerías de composer (TCPDF para los PDF)
 spl_autoload_register(function (string $clase): void {
     if (str_starts_with($clase, 'TuRenta\\')) {
@@ -296,6 +315,25 @@ function verificar_csrf(): void
 function es_post(): bool
 {
     return ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
+}
+
+/**
+ * La única salida de correos del programa (src/tukan_correo.php, info@tukansoftware.com). Los enlaces largos salen achicados con el
+ * acortador de Tukán (módulo «acortador» + ajuste «correos» del negocio). $achicar = false para los correos con contraseñas, códigos,
+ * verificación o enlaces de un solo uso (la demo con la contraseña del dueño, src/CorreoDemo.php): esos salen siempre largos.
+ */
+function enviar_correo(string $para, string $asunto, string $html, string $texto, ?string &$error = null, array $opciones = [], bool $achicar = true): bool
+{
+    require_once RAIZ . '/src/tukan_correo.php';
+    [$html, $texto] = correo_achicado($html, $texto, $achicar);
+    return tukan_correo_enviar($para, $asunto, $html, $texto, $error, $opciones);
+}
+
+/** Cuerpo HTML y texto del correo como sale (con los enlaces achicados si toca). Nunca rompe: si el acortador falla, salen largos. */
+function correo_achicado(string $html, string $texto, bool $achicar = true): array
+{
+    if (!$achicar || !function_exists('tukan_acortador_auto')) return [$html, $texto];
+    return [tukan_acortador_auto_html($html, 'correo'), tukan_acortador_auto($texto, 'correo')];
 }
 
 /** Usuario con sesión iniciada (o null), con los datos de su negocio. */

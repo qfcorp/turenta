@@ -101,6 +101,15 @@ en Mi plan solo ve el precio de lo que ya paga). Se cambian en Panel Tukán → 
   ciudad, WhatsApp, correo, qué necesita y módulos que le interesan) y llega como solicitud `demo_pedida` al Panel Central y al Resumen
   del Panel Tukán (**Crear demo**). La demo tiene todos los módulos encendidos (o los que elija Tukán) por los días que Tukán decida.
 
+## Achicar enlaces (12 dic 2026)
+Pantalla **🔗 Achicar enlaces** (`/?r=acortador`) con el acortador propio de Tukán (YOURLS), botón debajo de las cajas de texto de las páginas internas y enlaces de los correos achicados solos.
+- Código: `src/tukan_acortador.php` (copia sin cambios de `tukan-central/compartido/`) + bloque «Achicar enlaces» de `app/bootstrap.php` (junto a Bienvenida) + `app/paginas/acortador.php` (GET pantalla, POST JSON con el CSRF) + `tukan_acortador_html()` antes de `</body>` en `app/vistas/_diseno.php` (solo con sesión: no en el ingreso, la página pública ni los portales). Menú en el lateral y en **Más**.
+- Correos: una sola salida, `enviar_correo()` en `app/bootstrap.php`, que achica los enlaces. La demo con la contraseña (`src/CorreoDemo.php`) pasa con `$achicar = false`. TuRenta no tiene WhatsApp por API (solo enlaces wa.me; esos los achica el botón de la pieza en la página).
+- Módulo **`acortador`** (🔗, grupo Extras, precio 0, `Modulos::INCLUIDOS_EN_TODOS`, ruta en `Modulos::RUTAS`): como Avisos y Bienvenida, en todos los planes y se apaga por negocio desde el Panel (sale en el catálogo del protocolo v2). Ahora 20 módulos en el catálogo.
+- Tablas `tukan_acortador_enlaces` y `tukan_acortador_ajustes`: migración `db/migraciones/203_acortador.sql`.
+- Instalar en el servidor: en tukan-central `sudo bash deploy/conectar_acortador.sh` (escribe `/etc/tukan-acortador.env`, root:www-data 640), luego `bash deploy/instalar.sh` (corre la migración 203; php-curl ya va) y probar con `sudo -u www-data php src/tukan_acortador.php probar`.
+- Pruebas: `php tests/run_tests.php logica_140` (acortador falso y simulado; levanta dos `php -S` en puertos al azar). Manual: «🔗 Achicar enlaces» en `docs/MANUAL.md` y `docs/manual/manual.html`.
+
 ## Bienvenida de Tukán (11 dic 2026)
 Al crear una cuenta nueva, el dueño y los administradores ven un saludo «estamos para ayudarte en tus primeros pasos» con un botón al WhatsApp de Tukán (098 366 2181, `wa.me/593983662181`) durante 30 días, y luego el botoncito «💬 ¿Ayuda?».
 - Código: `src/tukan_bienvenida.php` (copia sin cambios de `tukan-central/compartido/`) + bloque «Bienvenida de Tukán» de `app/bootstrap.php` (junto a Avisos) + `tukan_bienvenida_html()` antes de `</body>` en `app/vistas/_diseno.php`.

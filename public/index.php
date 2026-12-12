@@ -57,6 +57,8 @@ $privadas[] = 'puntaje_proveedores'; $deCoordinador[] = 'puntaje_proveedores';
 // del módulo «Asistente IA»; el súper usuario revisa las preguntas frecuentes y manda la demo por correo
 array_push($privadas, 'ayuda', 'ia_cotizacion'); $deCoordinador[] = 'ayuda';
 array_push($deAdmin, 'admin_faq', 'admin_demo_correo');
+// «🔗 Achicar enlaces» (12 dic 2026): pantalla y pedidos (JSON) del acortador de Tukán, para todos los roles; módulo «acortador»
+$privadas[] = 'acortador'; $deCoordinador[] = 'acortador';
 
 $ruta = (string) ($_GET['r'] ?? 'inicio');
 if (in_array($ruta, $deAdmin, true) && !superadmin()) {

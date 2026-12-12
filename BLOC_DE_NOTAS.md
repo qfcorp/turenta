@@ -1,6 +1,10 @@
 # Bloc de notas — TuRenta (salones de eventos, quintas y haciendas · marca Tukán)
 
-Última actualización: 11 de diciembre de 2026
+Última actualización: 12 de diciembre de 2026
+
+## 12 dic 2026 — 🔗 Achicar enlaces con el acortador propio
+- `src/tukan_acortador.php` (copia sin cambios) + config en `app/bootstrap.php`, ruta `acortador`, menú «🔗 Achicar enlaces» (lateral y Más), botón antes de `</body>`, correos por `enviar_correo()` (la demo con contraseña no se achica). Módulo `acortador` en `INCLUIDOS_EN_TODOS` (20 módulos). Migración 203. Prueba `logica_140_acortador.php`; pruebas de módulos actualizadas (98, 96 v2, 112, 113). Manual con la sección.
+- Pendiente: el PDF del manual no se rehízo. En el servidor: `conectar_acortador.sh` (tukan-central) y luego `deploy/instalar.sh`.
 
 ## 11 dic 2026 — Bienvenida de Tukán conectada (saludo con botón a WhatsApp para cuentas nuevas)
 - `src/tukan_bienvenida.php` (copia sin cambios de tukan-central/compartido, versión 1) + `tukan_bienvenida_config()` en `app/bootstrap.php` junto a Avisos y `tukan_bienvenida_html()` antes de `</body>` en `app/vistas/_diseno.php`. Dueño y administradores de un negocio creado hace ≤ 30 días (`negocios.creado_en`; sin migración). No: otros roles, súper usuario mirando, revisor de Google. La app de Android SÍ.

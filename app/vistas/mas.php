@@ -27,6 +27,7 @@
     <a href="<?= e(url('usuarios')) ?>">Usuarios<small>Vendedores y coordinadores</small></a>
     <a href="<?= e(url('planes')) ?>">Mi plan<small><?= en_app_android() ? 'Tu plan y tus módulos' : 'Tus módulos, lo que pagas y lo que puedes agregar' ?></small></a>
     <?php endif; ?>
+    <?php if (modulo_activo($u, 'acortador')): ?><a href="<?= e(url('acortador')) ?>">🔗 Achicar enlaces<small>Enlaces cortos para WhatsApp, redes y códigos QR</small></a><?php endif; ?>
     <a href="<?= e(url('ayuda')) ?>">Ayuda<small>Pregunte cómo hacer algo y le respondemos al instante</small></a>
     <a href="<?= e(url('mi_cuenta')) ?>">Mi cuenta<small>Contraseña y Telegram</small></a>
     <a href="<?= e(url('salir')) ?>">Cerrar sesión</a>

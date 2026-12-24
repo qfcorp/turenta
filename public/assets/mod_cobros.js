@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 nueva.querySelectorAll('input').forEach(i => {
                     const base = i.id.replace(/\d+$/, '');
                     i.id = base + 'n' + n;
-                    i.value = i.type === 'date' ? '' : (i.classList.contains('cb-monto-cuota') ? '' : 'Cuota ' + (n + 1));
+                    i.value = i.type === 'date' ? '' : (i.classList.contains('cb-monto-cuota') ? '' : TR('Cuota {n}').replace('{n}', n + 1));
                 });
                 nueva.querySelectorAll('label').forEach(l => { l.htmlFor = l.htmlFor.replace(/\d+$/, '') + 'n' + n; });
                 filas.appendChild(nueva);

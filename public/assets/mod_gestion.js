@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!f || !f.type.startsWith('image/')) return;
             const img = document.createElement('img');
             img.className = 'g-logo';
-            img.alt = 'Vista previa del logo';
+            img.alt = TR('Vista previa del logo');
             img.src = URL.createObjectURL(f);
             vista.replaceChildren(img);
         });
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
         b.addEventListener('click', () => {
             const ver = campo.type === 'password';
             campo.type = ver ? 'text' : 'password';
-            b.textContent = ver ? 'Ocultar' : 'Ver';
+            b.textContent = ver ? TR('Ocultar') : TR('Ver');
         });
     });
 });

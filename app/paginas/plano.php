@@ -161,7 +161,7 @@ if ($plano) {
         'config' => [
             'editable' => $editable, 'guardar' => url('plano', ['p' => $plano['id']]), 'csrf' => token_csrf(),
             'invitados' => $ev ? url('invitados', ['id' => $ev['id'], 'ver' => 'mesas']) : null,
-            'tipos' => array_map(fn($t) => ['nombre' => $t['nombre'], 'corto' => $t['corto'], 'an' => $t['ancho'], 'al' => $t['alto'], 'puestos' => $t['puestos'] ?? null], Planos::TIPOS),
+            'tipos' => array_map(fn($t) => ['nombre' => tukan_tr($t['nombre']), 'corto' => tukan_tr($t['corto']), 'an' => $t['ancho'], 'al' => $t['alto'], 'puestos' => $t['puestos'] ?? null], Planos::TIPOS),
             'colores' => Planos::COLORES,
         ],
     ], ($ev ? 'Plano · ' . $ev['nombre'] : 'Distribución · ' . $plano['nombre']));

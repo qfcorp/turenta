@@ -55,7 +55,7 @@
             const p = num(precio.value), c = num(costo.value);
             if (!(p > 0) || Number.isNaN(c) || costo.value.trim() === '') { salida.textContent = original; salida.classList.remove('doc-margen-bajo'); return; }
             const m = (p - c) * 100 / p;
-            salida.textContent = 'Ganas ' + dinero(p - c) + ' por cada uno · margen ' + pct(m);
+            salida.textContent = TR('Ganas {d} por cada uno · margen {m}').replace('{d}', () => dinero(p - c)).replace('{m}', pct(m));
             salida.classList.toggle('doc-margen-bajo', m < 20);
         };
         precio.addEventListener('input', pintar);
@@ -79,15 +79,18 @@
             const elegidos = lista.filter(x => !sel.value || x.c === sel.value);
             if (!p || Number.isNaN(p)) { vista.textContent = TR('Escribe el porcentaje para ver cómo quedan los precios.'); return; }
             const ej = elegidos.slice(0, 3).map(x => `${x.n}: ${dinero(x.p)} → ${dinero(r2(x.p * (1 + p / 100)))}`);
-            vista.textContent = `Cambian ${elegidos.length} ${elegidos.length === 1 ? 'producto' : 'productos'}. ` + (ej.length ? 'Ejemplo: ' + ej.join(' · ') : '');
+            vista.textContent = (elegidos.length === 1 ? TR('Cambian {n} producto.') : TR('Cambian {n} productos.')).replace('{n}', elegidos.length) + ' ' + (ej.length ? TR('Ejemplo:') + ' ' + ej.join(' · ') : '');
         };
         inPct.addEventListener('input', pintar);
         sel.addEventListener('change', pintar);
         form.addEventListener('submit', ev => {
             const p = num(inPct.value);
             const elegidos = lista.filter(x => !sel.value || x.c === sel.value).length;
-            const txt = `¿${p > 0 ? 'Subir' : 'Bajar'} ${Math.abs(p).toString().replace('.', ',')} % los precios de ${elegidos} ${elegidos === 1 ? 'producto' : 'productos'}`
-                + `${sel.value ? ' de ' + sel.options[sel.selectedIndex].text.replace(/\s*\(\d+\)$/, '') : ' de todo el catálogo'}?`;
+            const de = sel.value ? sel.options[sel.selectedIndex].text.replace(/\s*\(\d+\)$/, '') : '';
+            const frase = p > 0
+                ? (de ? TR('¿Subir {p} % los precios de {n} productos de {c}?') : TR('¿Subir {p} % los precios de {n} productos de todo el catálogo?'))
+                : (de ? TR('¿Bajar {p} % los precios de {n} productos de {c}?') : TR('¿Bajar {p} % los precios de {n} productos de todo el catálogo?'));
+            const txt = frase.replace('{p}', Math.abs(p).toString().replace('.', ',')).replace('{n}', elegidos).replace('{c}', () => de);
             if (!confirm(txt)) ev.preventDefault();
         });
     }
@@ -123,8 +126,8 @@
             });
             const t = calcularTotales(conIva, sinIva, 0, ivaPct);
             resumen.textContent = t.subtotal > 0
-                ? `${dinero(t.total)} con IVA · ${dinero(r2(t.total / n))} por persona` + (n > (parseInt(inN.value, 10) || 0) ? ` (calculado con el mínimo de ${n})` : '')
-                : 'Elige los productos';
+                ? TR('{t} con IVA · {u} por persona').replace('{t}', () => dinero(t.total)).replace('{u}', () => dinero(r2(t.total / n))) + (n > (parseInt(inN.value, 10) || 0) ? ' ' + TR('(calculado con el mínimo de {n})').replace('{n}', n) : '')
+                : TR('Elige los productos');
         };
         form.addEventListener('input', pintar);
         form.addEventListener('change', pintar);
@@ -238,7 +241,7 @@
             const l = b.closest('[data-doc-linea]');
             if (b.matches('[data-doc-quitar]')) {
                 const d = l.querySelector('[data-doc-desc]').value.trim();
-                if (d && !confirm(`¿Quitar «${d}» de la cotización?`)) return;
+                if (d && !confirm(TR('¿Quitar «{d}» de la cotización?').replace('{d}', () => d))) return;
                 l.remove();
             } else if (b.matches('[data-doc-subir]') && l.previousElementSibling) {
                 caja.insertBefore(l, l.previousElementSibling);
@@ -286,7 +289,7 @@
             const res = buscador.querySelector('[data-doc-resultados]');
             const nombresCat = {};
             cat.querySelectorAll('option').forEach(o => { if (o.value) nombresCat[o.value] = o.textContent; });
-            const unidades = { persona: 'por persona', evento: 'por evento', hora: 'por hora', unidad: 'por unidad' };
+            const unidades = { persona: TR('por persona'), evento: TR('por evento'), hora: TR('por hora'), unidad: TR('por unidad') };
             const sinTildes = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
             const pintar = () => {
                 const texto = sinTildes(q.value.trim());
@@ -305,7 +308,7 @@
                     b.className = 'doc-res-item';
                     b.innerHTML = '<span><strong></strong><small></small></span><span class="monto"></span>';
                     b.querySelector('strong').textContent = p.nombre;
-                    b.querySelector('small').textContent = (nombresCat[p.categoria] || '') + ' · ' + (unidades[p.unidad] || '') + (p.con_iva ? '' : ' · 0 % IVA');
+                    b.querySelector('small').textContent = (nombresCat[p.categoria] || '') + ' · ' + (unidades[p.unidad] || '') + (p.con_iva ? '' : ' · ' + TR('0 % IVA'));
                     b.querySelector('.monto').textContent = '+ ' + dinero(p.precio);
                     b.addEventListener('click', () => {
                         const libre = lineas().find(l => l.querySelector('[data-doc-desc]').value.trim() === '') || null;

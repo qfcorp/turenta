@@ -26,7 +26,7 @@
             persona.addEventListener('change', () => {
                 const op = persona.selectedOptions[0];
                 const pago = persona.form.querySelector('[name=pago]');
-                if (op && op.dataset.pago && pago) pago.placeholder = 'Su tarifa: ' + Number(op.dataset.pago).toFixed(2).replace('.', ',');
+                if (op && op.dataset.pago && pago) pago.placeholder = TR('Su tarifa:') + ' ' + Number(op.dataset.pago).toFixed(2).replace('.', ',');
             });
         }
 
@@ -149,7 +149,7 @@
                     const r = await fetch(vivo.dataset.diaVivo, { headers: { Accept: 'application/json' }, credentials: 'same-origin' });
                     const d = await r.json();
                     if (d.version && d.version !== vivo.dataset.version) { location.reload(); return; }
-                    if (estado) estado.textContent = 'Actualizado a las ' + d.hora + '. Se actualiza solo cada 20 segundos.';
+                    if (estado) estado.textContent = TR('Actualizado a las {h}. Se actualiza solo cada 20 segundos.').replace('{h}', d.hora);
                 } catch (e) {
                     if (estado) estado.textContent = TR('Sin conexión. Se vuelve a intentar en 20 segundos.');
                 }

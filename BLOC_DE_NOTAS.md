@@ -2,6 +2,11 @@
 
 Última actualización: 12 de diciembre de 2026
 
+## Inglés completo (24 dic 2026)
+- 4168 textos en `idiomas/en.json`. Se agregaron plantillas `{n}`/`{s}` para los mensajes con datos (avisos, confirmaciones, metas, extras, portal del cliente).
+- El JavaScript (plano del salón, cotizador, paquetes, reservas, precios) ahora pide sus textos con `TR()`; las frases están en `idiomas/js.txt`. Los nombres de las piezas del plano salen traducidos.
+- Recorrido en inglés: `DB=otra_base IDIOMA_PRUEBA=en IDIOMA_FALTANTES=/tmp/faltan.txt bash tests/run_web.sh`. El archivo también anota lo que falta en fr/pt/it: filtrar con `tukan_tr($linea, 'en') === $linea`.
+
 ## 12 dic 2026 — 🔗 Achicar enlaces con el acortador propio
 - `src/tukan_acortador.php` (copia sin cambios) + config en `app/bootstrap.php`, ruta `acortador`, menú «🔗 Achicar enlaces» (lateral y Más), botón antes de `</body>`, correos por `enviar_correo()` (la demo con contraseña no se achica). Módulo `acortador` en `INCLUIDOS_EN_TODOS` (20 módulos). Migración 203. Prueba `logica_140_acortador.php`; pruebas de módulos actualizadas (98, 96 v2, 112, 113). Manual con la sección.
 - Pendiente: el PDF del manual no se rehízo. En el servidor: `conectar_acortador.sh` (tukan-central) y luego `deploy/instalar.sh`.

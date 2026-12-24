@@ -267,4 +267,4 @@ PGPASSWORD=prueba bash tests/prueba_web_avisos.sh
 Las pruebas escritas con los planes de antes (Esencial, el plan del medio y el más caro) los emulan con `planes_de_antes` (`tests/base.php` y `tests/web_base.sh`).
 
 ## Idiomas
-Selector 🌐 en el panel, en el login y en las paginas publicas. Cada usuario guarda su idioma en Mi cuenta. Ingles completo; frances, portugues e italiano parciales. Ver BLOC_DE_NOTAS.md.
+Selector 🌐 en el panel, en el login y en las paginas publicas. Cada usuario guarda su idioma en Mi cuenta. Ingles completo al 24 dic 2026 (4168 textos, con los que escribe el JavaScript y los mensajes con datos); frances, portugues e italiano parciales. Quedan en espanol a proposito: contratos y documentos del SRI, textos legales (politica de privacidad), panel de Tukan, respuestas de la Ayuda (salen del manual) y lo que escribe cada negocio. Ver BLOC_DE_NOTAS.md.

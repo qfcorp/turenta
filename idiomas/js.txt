@@ -45,3 +45,72 @@ Suman {n} %: deben sumar 100 %
 Libre
 Por confirmar
 Ocupada
+Copia este enlace:
+Vacío = precio normal (${p} por {n} mes).
+Vacío = precio normal (${p} por {n} meses).
+Cuota {n}
+Su tarifa:
+Actualizado a las {h}. Se actualiza solo cada 20 segundos.
+Ganas {d} por cada uno · margen {m}
+Cambian {n} producto.
+Cambian {n} productos.
+Ejemplo:
+¿Subir {p} % los precios de {n} productos de {c}?
+¿Subir {p} % los precios de {n} productos de todo el catálogo?
+¿Bajar {p} % los precios de {n} productos de {c}?
+¿Bajar {p} % los precios de {n} productos de todo el catálogo?
+{t} con IVA · {u} por persona
+(calculado con el mínimo de {n})
+Elige los productos
+¿Quitar «{d}» de la cotización?
+por persona
+por evento
+por hora
+por unidad
+0 % IVA
+Vista previa del logo
+Ocultar
+Ver
+Plano del salón:
+Cerrar
+Guardando…
+Recargar
+Un plano puede tener hasta {n} elementos.
+{m} tiene {n} persona sentada. Si la quitas del plano, la mesa y sus invitados siguen en la lista (en "Mesas sin ubicar"). ¿Quitarla del plano?
+{m} tiene {n} personas sentadas. Si la quitas del plano, la mesa y sus invitados siguen en la lista (en "Mesas sin ubicar"). ¿Quitarla del plano?
+Menos
+Más
+{n} de {p} sentados
+Mesa nueva: al guardarse, aparece en invitados para sentar a la gente.
+Todavía no confirma
+por confirmar
+Nombre de la mesa
+Texto
+Nombre (opcional)
+Puestos
+Ancho
+Fondo
+Duplicar
+Borrar
+Girado {g}° · {a} × {l} m. Arrástralo para moverlo.
+{n} puestos
+Toca “Agregar” para poner mesas, pista, tarima y más. Arrastra cada cosa con el dedo o el mouse; tócala para cambiarle el nombre, los puestos o girarla. Se guarda solo.
+Toca una mesa para ver quiénes están sentados. Pellizca o usa los botones para acercar.
+Mesas sin ubicar ({n})
+Poner
+Ubicar todas
+Colores de las mesas
+{m} mesas · {p} puestos · {e} elementos
+Los puestos alcanzan justo para los invitados esperados.
+Faltan {d} puestos para los {e} invitados esperados.
+Sobran {d} puestos para los {e} invitados esperados.
+IVA
+Revisa los valores.
+Ojo: {n} invitados superan la capacidad de {c} de pie de lo que elegiste. Agrega otro espacio o revisa el número.
+Ojo: {n} invitados superan la capacidad de {c} sentados de lo que elegiste. Agrega otro espacio o revisa el número.
+Elige otra fecha, otra hora u otro espacio.
+Se puede guardar: el primero que pague la reserva se queda con la fecha.
+Elige una fecha.
+Buscando…
+Hasta {n} sentados
+Procesando…

@@ -3272,3 +3272,489 @@ Achicar enlaces
 Achicar enlaces · TuRenta
 Enlaces cortos para WhatsApp, redes y códigos QR
 Enlaces cortos con el acortador de Tukán para WhatsApp, redes y códigos QR: una pantalla para achicar, un botón debajo de las cajas de texto y los enlaces de los correos achicados solos. Va en todos los planes; se puede apagar.
+Calificación (estrellas) {n} %, Puntualidad {n} %, Cumplimiento {n} %, Sin incidencias {n} % · tolerancia {n} min · incidencias leve {n}, media {n}, grave {n} · Excelente desde {n}, Bueno desde {n}, Regular desde {n} · con incidencia grave no pasa de Bueno · todo el historial.
+Cambió {n} respuesta del formulario del evento
+Cambió {n} respuestas del formulario del evento
+Cambió el detalle de {s}: total de ${n} a ${n}
+Cambió el estado de {s} a {s}
+{s} ya puede entrar. Envíale su contraseña temporal (se muestra una sola vez).
+{s} quedó en {s}, pero la mesa se pasa: {n} personas para {n} puestos.
+{s} quedó en {s} ({n} de {n}).
+Cobrado este mes · ${n} en el año
+Cotización aceptada. El evento ya tiene su valor (${n}) y su plan de pagos. Siguiente paso: cobrar la reserva y preparar el contrato.
+Cotización lista. Revisa las líneas y, cuando esté bien, envíala al cliente.
+Cotización marcada como enviada. Mándale el enlace al cliente.
+Creó el evento {s} para el {s}
+Cuenca · desde {s}
+{s} · desde {s}
+Cuánto se demora ESTE equipo en armarse antes y en recogerse después (ej. un camión grande {n} min, uno chico {n} min). Vacío = lo de Reglas ({n} h antes y {n} h después). El viaje se suma aparte si usas el tiempo de viaje con mapa.
+Cuántos usuarios. El Básico permite {n} (contándote a ti; los administradores no cuentan). El Completo no tiene límite.
+Debe ${n}
+Le debes ${n}
+Le debes ${n} a
+Debe la mensualidad de octubre
+Decoración ({n})
+Menú y comida ({n})
+Bebidas ({n})
+Música y sonido ({n})
+Mobiliario ({n})
+Trabajo ({n})
+Otros ({n})
+Foto y video ({n})
+Demo lista · {s}
+Distribución · {s}
+Documento guardado. Te avisaremos {n} días antes de que venza.
+Editar {s}
+Editó el evento (horario {s}; invitados {s}; espacios: {s})
+El cliente firmó el contrato. El evento está confirmado.
+El evento es el {s}. Puedes probar el modo puerta, pero lo que marques cuenta como ingreso.
+El formulario se cerró el {s}. Si necesitas cambiar algo, escríbele al local.
+El puntaje va de {n} a {n} y junta: calificación (estrellas) {n} %.
+El puntaje va de {n} a {n} y junta: calificación (estrellas) {n} %. Se califica en el día del evento → Proveedores, después del evento.
+El puntaje va de {n} a {n} y junta: calificación (estrellas) {n} %, puntualidad {n} %, cumplimiento {n} %, sin incidencias {n} %.
+El puntaje va de {n} a {n} y junta: calificación (estrellas) {n} %, puntualidad {n} %, cumplimiento {n} %, sin incidencias {n} %. Se califica en el día del evento → Proveedores, después del evento.
+El puntaje va de {n} a {n} y junta: calificación (estrellas) {n} %, puntualidad {n} %, cumplimiento {n} %.
+El total de la factura (${n}) no es igual al de la orden (${n}). Se usará el de la factura para el saldo.
+Elegiste {s}. Los otros {n} pedidos de precio quedaron cancelados. Envíale la orden al proveedor.
+En Pagos registra un “cargo por daños” de ${n} y devuelve el resto de la garantía (${n}).
+Envió la demo por correo a {s}
+Ese RUC ya es de otro proveedor de tu lista: {s}.
+Esencial · ${n}
+Esencial · ${n} al mes
+Esta cotización venció el {s}
+Este evento fue cancelado. Si crees que es un error, escríbele a {s}.
+Este evento ya tiene {n} mesas en invitados: al usar una distribución, se ubican en sus mesas en orden (con sus invitados sentados).
+Evento copiado al {s} como consulta. Revisa los datos y arma su cotización.
+Evento creado: {s}. Siguiente paso: arma la cotización.
+Eventos de {s} cada mes
+Eventos de {s} {n}
+Eventos de enero
+Eventos de febrero
+Eventos de marzo
+Eventos de abril
+Eventos de mayo
+Eventos de junio
+Eventos de julio
+Eventos de agosto
+Eventos de septiembre
+Eventos de octubre
+Eventos de noviembre
+Eventos de diciembre
+Meta de {s} cada mes
+Meta de enero
+Meta de febrero
+Meta de marzo
+Meta de abril
+Meta de mayo
+Meta de junio
+Meta de julio
+Meta de agosto
+Meta de septiembre
+Meta de octubre
+Meta de noviembre
+Meta de diciembre
+Tu meta de diciembre
+Extendió la retención de la fecha hasta el {s}
+Extra · ${n} + IVA al mes
+Extra · +${n}
+Extra · +${n} · Necesita: {s}
++${n} · Necesita: {s}
+Extras aprobados: el evento sube ${n} (nuevo total ${n}). Se creó la cotización N.º {n} (versión {n}) y una cuota nueva en el plan de pagos. El evento todavía no tiene contrato firmado: los extras entran en el contrato cuando lo prepares.
+Extras por ${n} · preparado el {s}
+Extras por ${n} · Firmado el {s}
+Falta recibir ${n} de garantía.
+Familia de la novia ({n})
+Amigos ({n})
+Fecha cerrada: {s}.
+Fecha cerrada: {s}. Ojo: ese día ya hay {n} evento ({s}). No se borran: avisa a esos clientes o cámbialos de fecha.
+Firma de {s}
+Firma del anexo · {s}
+Firma del contrato · {s}
+Firmado el {s}
+{s} · firmado el {s} por {s}
+Foto de {s}
+Foto del comprobante de ${n}
+{s}: sin eventos
+{s}: sin eventos, cerrado
+{s}: {n} evento
+{s}: {n} eventos
+Gracias, {s}. Te escribimos por WhatsApp al
+Guardar plan {s}
+Hasta el {s}
+Hecha el {s} · válida hasta el {s}
+Hecha el {s} · válida hasta el {s} · aceptada por
+Hora adicional ×{n} · aprox. ${n} · pedido el {s}
+{s} · aprox. ${n} · pedido el {s}
+{s} · +${n} · {s}
+Incidencia «{s}»: pasó a resuelta, descuento ${n}, resolución: {s}
+La factura es del RUC {n} ({s}), pero {s} tiene el RUC {n}. Revisa que sea la factura correcta.
+La fecha queda retenida hasta el {s}.
+La fecha retenida ({s}) se libera mañana si no pagan la reserva
+La validez de esta cotización ya pasó ({s}). El cliente no la puede aceptar en línea: cambia la fecha de validez abajo o crea una nueva versión con precios al día.
+Lamentamos que no todo haya salido como esperabas. {s} leyó tu opinión y se comunicará contigo para escucharte.
+Listo, {s} está en tu personal. Mándale su enlace por WhatsApp para que vea sus eventos.
+Listo, {s} está en tus proveedores. Sube sus documentos o hazle una compra desde su ficha.
+Listo: elegiste {s} entre los módulos de tu plan. Tukán lo enciende y te avisa; tus datos no cambian.
+Listo: pediste la cotización de {s}. Tukán te escribe con el valor y para activarlo; tus datos no cambian.
+Listo: pediste la cotización del plan {s}. Tukán te escribe con el valor; tus datos no cambian.
+Listo: tu plan no se renovará. Sigues usando todo hasta el {s}. Tus datos no se borran. Si cambias de idea, toca «Seguir con mi plan».
+Llegada anotada: tarde {n} min.
+Llegó {n} · tarde {n} min
+Llegó {n} · tarde {n} h {n} min
+Lo que les debes a tus proveedores por {s}.
+Los datos y reglas de {s}. Solo el dueño y los administradores ven esta pantalla.
+{s} solo tiene {n} pase por usar (de {n}).
+Mandar a {s}
+Mandar invitación a {s} por WhatsApp
+Marcar como hecha: {s}
+Volver a pendiente: {s}
+Quitar {s}
+Menos {s}
+Más {s}
+Subir {s}
+Mensual ({n} meses)
+Semestral ({n} meses)
+Mesa de {s}
+Mesa de honor ({n}/{n})
+Mesa de los novios ({n}/{n})
+Mi evento · {s}
+Mismos permisos que el dueño: todo, incluida la configuración, los usuarios, el plan y el dinero. No cuenta en el límite de usuarios del plan. Llevas {n} de {n}.
+Mobiliario para el {s}
+Montaje {n} h · desmontaje {n} min
+Montaje {n} min · desmontaje {n} min
+Máximo ${n}.
+Módulos guardados. Encendidos: {s}. Se encendieron también (los necesita): {s}. Precio acordado ${n} al mes.
+No alcanza para este día: {s} (faltan {n}). Consigue o alquila lo que falta.
+No encontramos una orden con el código {s}. Puede que no sea auténtica.
+No puedes pagar más que el saldo: se debe ${n}.
+No se puede apagar {s}: lo necesita {s} (apágalo también).
+No se puede pasar de "{s}" a "{s}".
+Nos alegra muchísimo que {s} haya sido como lo soñaste.
+Nueva versión lista. Revisa las líneas y, cuando esté bien, envíala al cliente.
+Nueva · {s}
+Ojo: con esta compra le debes ${n} a {s}, más que su cupo de crédito de ${n}.
+Pagado ${n} ·
+Pago con tarjeta: ${n}
+Pago de {s} registrado (recibo N.º {n}).
+Pago de reserva {n} %
+Para pagar, escríbele a {s} y te enviará los datos.
+Paquete {s} ★ · desde {n} invitados
+{s} ★ · desde {n} invitados
+Pedido N.º {n} · {s}
+Pedido N.º {n} · {s} · respondió {s}
+{s} creada. Envíasela al proveedor por WhatsApp o en PDF.
+Pedido de precio {s} creada. Envíasela al proveedor por WhatsApp o en PDF.
+Compra {s} creada. Envíasela al proveedor por WhatsApp o en PDF.
+Pedir confirmación a {s} por WhatsApp
+Pediste cancelar tu plan el {s}.
+Pidió extras desde su portal: {s} (aprox. ${n})
+Productos sueltos: ${n} antes de IVA. El total exacto lo ve en la cotización al guardar.
+Puede tener hasta {n} administradores además del dueño. Ya tienes {n}.
+Quedan {n} min (de {n})
+Quitado · −${n}
+Quitó del formulario la pregunta "{s}"
+Agregó al formulario la pregunta "{s}"
+Qué hace {s}
+Recordar a {s}
+Registró la factura {s} en {s} por ${n} (con archivo)
+Registró la factura {s} en {s} por ${n} (XML del SRI)
+Salieron {n} · reponer ${n} c/u
+Salón principal tiene {n} evento separado a futuro. Cámbialos de espacio antes de desactivarlo.
+{s} tiene {n} evento separado a futuro. Cámbialos de espacio antes de desactivarlo.
+{s} ya está separado ese día por {s} ({s}, {s} a {s}). Elige otra fecha, otra hora u otro espacio.
+{s} ya está separado por {s} · {s} ({s} a {s}).
+Se agregó {s} al cronograma.
+Se creó el proveedor {s} con los datos de la factura.
+Se evalúa: todo el historial.
+Se evalúa: últimos {n} meses. Se muestra el puntaje desde {n} eventos trabajados.
+Se guarda como aceptada, el valor pasa al evento (${n}) y se arma el plan de pagos. Las otras versiones quedan reemplazadas.
+Se restauró el texto de fábrica en «{s}».
+Se sumó ${n} al evento · cotización N.º {n} (versión {n}) · cuota «{s}».
+Se usa la plantilla «{s}».
+Si quieres dejar TuRenta, pide que se borre la cuenta de {s} y todos sus datos. Lo hacemos en un máximo de {n} días (solo se guarda lo que la ley obliga, como contratos y registros de pagos).
+Subido el {s} a las {n} · Ref. {s}
+Subiste {n} % los precios de {n} productos de {s}. Las cotizaciones ya hechas no cambian.
+Sugerido: lo que falta de "{s}".
+Te falta responder: "{s}".
+Tienes {n} mensaje listo para enviar. Toca "Enviar", revisa el texto en WhatsApp y mándalo.
+Tienes {n} mensajes listos para enviar. Toca "Enviar", revisa el texto en WhatsApp y mándalo.
+Tienes {n} orden de compra por confirmar.
+Tienes {n} órdenes de compra por confirmar.
+Tienes {n} sin leer. Aquí llegan los pagos, firmas, consultas nuevas y recordatorios.
+{n} compra
+{n} compras
+próximo pago {s}
+Tu plan {s} permite {n} espacio activo (tienes {n}). Para agregar más, desactiva uno o cambia de plan (el plan
+Tu plan {s} permite {n} espacios activos (tienes {n}). Para agregar más, desactiva uno o cambia de plan (el plan
+Tu plan {s} permite {n} usuarios activos (contando al dueño; los administradores no cuentan). Desactiva a alguien que ya no use el sistema o cambia de plan en Mi plan (el plan Completo no tiene límite de usuarios).
+Tu plan {s} permite {n} usuarios activos y ya los tienes. Desactiva a alguien que ya no lo use o
+Tu plan permite hasta {n} espacios activos. Desactiva uno o cambia de plan en Mi plan (el plan Completo no tiene límite de espacios).
+Tu plan vence en {n} días.
+Tus eventos en {s}
+Tus módulos de TuRenta para {s}.
+Tus módulos de TuRenta para {s}: lo que tienes, lo que pagas y lo que puedes agregar.
+Vas al día o adelantado para este mes. Diciembre del año pasado: ${n} (
+Vence el {s} · subido el {s}
+Venció el {s} · subido el {s}
+Vencido ${n}
+Vendidas (separaron): {n}
+Vendido igual que en Ventas (por el mes en que se separó o confirmó el evento, con IVA). Se cuentan los meses completos de {s} {n}.
+Vendido igual que en Ventas (por el mes en que se separó o confirmó el evento, con IVA). Se cuentan los meses completos del periodo.
+Viene junto con: {s}.
+{s} · llegada pactada {n} · {s}
+{s} · llega {n} · {s}
+Ya tienes un espacio llamado "{s}".
+de conversión · {n} vendidos, {n} perdidos, {n} todavía abiertos · ${n} vendidos
+reportó {s}
+pasó al {s}
+evento el {s}
+{n} mesas · {n} de {n} puestos ocupados.
+{n} mesas · {n} de {n} puestos ocupados · {n} invitados todavía sin mesa.
+{n} clientes. Se agregan solos al crear eventos o al llegar consultas de tu página.
+{n} de {n} se pueden vender
+{n} % sobre lo vendido sin IVA en el periodo (por fecha de venta). El dueño no lleva comisión.
+Anuló el pago de ${n} del {n} ({s}): {s}
+Aprobó los extras del portal ({s}): el evento sube ${n} a ${n}. Cotización N.º {n} (versión {n}) y cuota nueva de extras
+Agregó el proveedor {s}
+Asignó como coordinador a {s}
+Agendado: {s}
+Pedido de módulos N.º {n} aprobada: Encendidos: {s}
+Copia la
+. Copia la
+. Se borran la cuenta, los usuarios y todos los datos del local, salvo lo que la ley obligue a guardar.
+. Sigues usando todo hasta el fin del período que ya pagaste.
+(lo que ya pagaste) y después no se cobra más. Si pagas con tarjeta, no se te vuelve a cobrar. Tus datos no se borran: si cambias de idea, vuelves cuando quieras.
+(abajo), también por el viaje desde tu base hasta la fiesta y de vuelta. El depósito es el
+(el plan Completo no tiene límite de usuarios). Todavía puedes agregar administradores: no cuentan en el plan.
+(es largo) y el
+(los de cada equipo en
+, o si no los tiene, las horas de
+) y, con el
+, toca el
+A la izquierda, junto a
+Pídele al dueño del negocio que lo agregue en
+abajo, junto a Guardar
+: pasaste su cupo de crédito de ${n}.
+: suma a tu contrato los extras que aprobamos (${n}). Toma un minuto desde tu celular.
+: te quedan {n} por elegir. Elígelo abajo con «Elegir este módulo».
+, hasta el {s}.
+, igual que las rutas de TuGuardería.
+Copia este enlace:
+Vacío = precio normal (${p} por {n} mes).
+Vacío = precio normal (${p} por {n} meses).
+Su tarifa:
+Actualizado a las {h}. Se actualiza solo cada 20 segundos.
+Ganas {d} por cada uno · margen {m}
+Escribe el porcentaje para ver cómo quedan los precios.
+Cambian {n} producto.
+Cambian {n} productos.
+Ejemplo:
+¿Subir {p} % los precios de {n} productos de {c}?
+¿Subir {p} % los precios de {n} productos de todo el catálogo?
+¿Bajar {p} % los precios de {n} productos de {c}?
+¿Bajar {p} % los precios de {n} productos de todo el catálogo?
+{t} con IVA · {u} por persona
+(calculado con el mínimo de {n})
+Elige los productos
+¿Quitar «{d}» de la cotización?
+0 % IVA
+Vista previa del logo
+Ocultar
+Plano del salón:
+Guardando…
+Recargar
+Un plano puede tener hasta {n} elementos.
+{m} tiene {n} persona sentada. Si la quitas del plano, la mesa y sus invitados siguen en la lista (en "Mesas sin ubicar"). ¿Quitarla del plano?
+{m} tiene {n} personas sentadas. Si la quitas del plano, la mesa y sus invitados siguen en la lista (en "Mesas sin ubicar"). ¿Quitarla del plano?
+Menos
+{n} de {p} sentados
+Mesa nueva: al guardarse, aparece en invitados para sentar a la gente.
+por confirmar
+Nombre de la mesa
+Nombre (opcional)
+Ancho
+Fondo
+Girado {g}° · {a} × {l} m. Arrástralo para moverlo.
+{n} puestos
+Toca “Agregar” para poner mesas, pista, tarima y más. Arrastra cada cosa con el dedo o el mouse; tócala para cambiarle el nombre, los puestos o girarla. Se guarda solo.
+Toca una mesa para ver quiénes están sentados. Pellizca o usa los botones para acercar.
+Mesas sin ubicar ({n})
+Poner
+Ubicar todas
+Colores de las mesas
+{m} mesas · {p} puestos · {e} elementos
+Los puestos alcanzan justo para los invitados esperados.
+Faltan {d} puestos para los {e} invitados esperados.
+Sobran {d} puestos para los {e} invitados esperados.
+Revisa los valores.
+Ojo: {n} invitados superan la capacidad de {c} de pie de lo que elegiste. Agrega otro espacio o revisa el número.
+Ojo: {n} invitados superan la capacidad de {c} sentados de lo que elegiste. Agrega otro espacio o revisa el número.
+Elige otra fecha, otra hora u otro espacio.
+Se puede guardar: el primero que pague la reserva se queda con la fecha.
+Elige una fecha.
+Buscando…
+Hasta {n} sentados
+Procesando…
+DJ
+${n} c/u · sin IVA
+${n} · IVA ${n}
+(falta ${n})
+(la orden era de ${n})
+Abrir y cambiar →
+Ahorros N.º
+Al aceptarla, el evento toma ese valor y se arma solo su plan de pagos (capítulo 12).
+Alguien preguntó, pero no tiene cotización vigente. Se puede vender. Toca para crear un evento.
+Alquiler de {s}
+Anexo auténtico y firmado
+Contrato auténtico y firmado
+Apagado para este negocio · sin precio
+Cada persona entra con su propio correo y su contraseña. Lo que ve depende de su cargo:
+Cada persona, en Más → Mi cuenta, cambia su nombre y celular (Guardar mis datos) y su contraseña (Cambiar contraseña). Con el módulo Avisos por Telegram, ahí también conecta su Telegram para recibir al instante los pagos, firmas, consultas nuevas y su lista de seguimientos de cada mañana.
+Cambió crédito de {s}
+Cargo · Qué puede hacer · Qué no ve
+Ceremonias al aire libre
+Compra confirmada. El proveedor quedó confirmado en el día del evento.
+Configuración → Negocio: datos del negocio y logo.
+Copia el
+Creado por {s}
+Cuatro tiempos
+Cumpleaños de {s}
+Día del evento, Invitados con QR, Plano del salón, Mobiliario y menaje, Boda en vivo, Proveedores y compras, Portal del proveedor, Asistente IA
+El cliente subió un comprobante de prueba
+El local está preparando una versión nueva. Pídeles el enlace actualizado para verla y aceptarla.
+En Más → Configuración hay varias pestañas. Lo que pongas aquí sale en tus cotizaciones, contratos, recibos y en tu página pública.
+En este momento no pudimos procesar el texto automáticamente; puede hacerlo a mano aquí:
+Enciende solo lo que necesitas y paga solo eso. Si apagamos un módulo, tus datos se guardan y vuelven al encenderlo.
+Los módulos de tu cuenta los administra Tukán Software. Si apagamos un módulo, tus datos se guardan y vuelven al encenderlo.
+Espacio (0)
+Estamos avisando al sistema de pagos: si pagabas con tarjeta, el cobro automático se cancela en unos minutos. No hace falta que vuelvas a tocar nada. Tus datos se guardan por si vuelves.
+Estas variables no existen en el anexo: {s}.
+Este evento ya está separado: si cambias la fecha, la hora o el espacio, revisamos que siga libre.
+Esto dice el manual de TuRenta:
+Está en demo: tiene
+Estás en tu demo: tienes todos los módulos encendidos para que veas todo. Al contratar te quedas con los módulos de tu plan y los que agregues; nada de lo que cargaste se pierde.
+Estás en tu demo: tienes todos los módulos encendidos para que veas todo. Nada de lo que cargues se pierde.
+Extras aprobados: el evento sube ${n} (nuevo total ${n}). Se creó la cotización N.º {n} (versión {n}) y una cuota nueva en el plan de pagos. Como el contrato ya está firmado, se preparó un anexo para que el cliente lo firme.
+{s} — {s} · contado
+Sin calificaciones · contado
+Flores de la ceremonia
+Gastos registrados + compras a proveedores + pagos al personal.
+IA: sin configurar (la Ayuda responde solo con estas preguntas y el manual) · el gasto de cada negocio se ve en el Panel Tukán Central → Más → IA.
+Incluido en todos los planes · sin precio
+Ingreso · {s}
+La base de TuRenta + {n} módulos que tú eliges.
+La fecha se separa sola. Cuando lo pagado completa la reserva, el evento pasa a Separado y el espacio queda bloqueado para ese día y hora.
+La ordenanza no permite pasar de las {n}
+Le interesa: {s}
+Llamé para confirmar
+Me equivoqué al registrar un pago.
+Nadie ha preguntado por esta fecha. Toca para crear un evento.
+No hay incidencias con ese filtro.
+No les debes nada a tus proveedores.
+No llegó a la cuenta
+No se encontró esa compra. Puede que sea de otro negocio.
+No se pudo enviar: {s}
+No se toma en cuenta: {s}.
+No. TuRenta hace cotizaciones, contratos, recibos y estados de cuenta. Sí lee el XML de las facturas que te mandan tus proveedores.
+Pago pendiente
+Paquetes armados (Boda Oro, Quince años…) que cargan toda la cotización en un toque, con simulador de precio por número de invitados.
+Para bailar hasta tarde
+Para salones
+Para salones de recepciones (plan de antes de la migración 112).
+Pestaña · Qué se configura
+Prueba: el evento es otro día
+Quieren ceremonia
+Saldo final
+Segunda cuota
+Todavía ningún proveedor tiene datos (llegadas, calificaciones o incidencias). Cuando los tengan, aquí verás cómo cambia su puntaje.
+Todavía no hay factura. El proveedor también la puede subir desde su portal.
+Todavía no hay metas de ventas. El dueño o un administrador las pone. Abajo igual puedes comparar con el año anterior.
+Todavía no hay metas de ventas. Ponlas en
+para ver cuánto te falta cada mes. Abajo igual puedes comparar con el año anterior.
+Todavía no hay pagos. Cuando registres uno (o el cliente suba su comprobante), aparece aquí con su recibo en PDF.
+Todavía no hay plan de pagos. Ármalo abajo con el número de pagos que acordaste con el cliente.
+Todavía sin puntaje: califícalo en el día del evento → Proveedores, después de cada evento.
+Todo lo del Plata + menú tres tiempos, barra libre, ceremonia, hora loca, foto y video y coordinadora.
+Todo lo que le compraste, con la fecha y el precio unitario. La flecha compara con la compra anterior del mismo ítem.
+Todo lo que pasó con {s}: compras, facturas, pagos, documentos, llegadas, calificaciones e incidencias.
+Todo lo que vendes: menús, bebidas, decoración, música… Con esto armas paquetes y cotizaciones en segundos.
+Todos los módulos, con el Asistente IA
+precio por cotización
+Todos los módulos, sin límite de espacios ni de usuarios, con el Asistente IA incluido.
+Todos los planes traen la base: calendario sin doble reserva (lo impide el sistema) y próximos sábados, eventos con estados, seguimiento, tareas y lista de espera, clientes con su historial, espacios, fechas cerradas y bloqueos, usuarios con permisos y el manual.
+Transmisión del evento (con QF Producciones o tu enlace de YouTube) con el botón "Ver en vivo" en el portal y en la invitación.
+Transmisión privada en HD para la familia que no puede asistir, con enlace para ver desde cualquier país
+Transmisión privada en HD para la familia que no puede asistir, desde cualquier país. La hace
+Tu cliente tiene su propio enlace, sin claves: ve sus pagos, su contrato y sube comprobantes de transferencia.
+Tus clientes eligen un paquete, la fecha y una hora libre, y pagan el depósito o todo con tarjeta. Los paquetes que salen son los que marcas como
+Tus eventos separados, confirmados y las fechas retenidas aparecen solos en el calendario de tu celular. Se actualizan cada pocas horas (lo decide Google).
+TuRenta es un sistema de fechas, cotizaciones, contratos, cobros e invitados para salones de eventos, quintas y haciendas, hecho por
+Un enlace solo para {s}, sin contraseña: ve sus eventos con la dirección y la hora de llegada, confirma las órdenes de compra, sube sus facturas, ve sus pagos y marca "Ya llegué" el día del evento.
+Una compra pedida no puede pasar a entregada.
+Una página con tus espacios, fotos y un formulario para que los novios consulten su fecha. Las consultas te llegan directo a TuRenta.
+Usuario desactivado: ya no puede entrar. Sus datos y lo que hizo se guardan.
+Ve los eventos y organiza el día: personal, proveedores, invitados y mobiliario. No ve dinero.
+Ve todo (eventos, cobros, reportes) pero no puede cambiar nada. Ideal para el contador o un socio.
+Vencen en los próximos 3 días o ya vencieron. Si lo marcas como enviado, vuelve a salir en 3 días si siguen sin pagar.
+Vencido más de {n} días
+Visita al local con los novios
+Volver a cargar el formulario de boda
+Ya tiene los datos del evento. Corrige lo que necesites (por ejemplo una cláusula especial para este cliente). Cuando lo envíes, el texto queda fijo.
+los módulos encendidos para que vea todo. Lo que marques aquí es lo que tendrá cuando pague.
+montos y forma de pago. Los pagos con tarjeta los procesa
+módulos extra +${n}
+por ${n}, vence el {s}
+por ${n},
+respondidas · hasta el {s}
+venció el {s}
+y a la app
+¡Gracias! Confirmaste para {s}.
+¡Gracias! Confirmaste que vas a {s}.
+¡Gracias! Enviamos tus respuestas a {s}. Puedes volver y cambiar algo hasta el {s}.
+¡Gracias, {s}!
+¡Listo! Aceptaste la cotización. El local te escribirá para separar la fecha con la reserva.
+¡Listo! Enviamos tu pedido a {s}. Te avisaremos cuando lo revisen; aquí verás la respuesta.
+¡Recibimos tu comprobante! {s} lo revisará y, cuando lo confirme, se sumará a tus pagos.
+¡Te esperamos, {s}!
+«{s}» es ahora la plantilla predeterminada.
+· vence el {s}
+· cheque para el {s} ·
+· Anexo {n} al contrato N.º {n} sin firmar · extras por ${n}
+· demo hasta {n}
+{s} · demo hasta {n}
+· pago hasta el {s}
+· pago hasta el {s} · factura {s}
+· quedan {n} días
+· reponer cuesta ${n} c/u
+· respondió el {s}
+¿Cómo te fue? · {s}
+¿Desactivar {s}? Ya no se podrá elegir para eventos nuevos ni saldrá en tu página. Los eventos que ya tiene se mantienen.
+¿En qué le ayudamos? Pregunte cómo hacer algo en TuRenta y le respondemos al instante con el manual.
+¿Guardar los módulos de {s}? Cambia lo que puede usar y lo que paga al mes.
+¿Nos ayudas con una reseña en Google? Toma un minuto y ayuda a otras familias a encontrarnos.
+¿Quieres sumar algo más? Elige y envía tu pedido: {s} lo revisa y, si lo aprueba, se suma a tu plan de pagos.
+¿Qué equipos (espacios) pueden hacer este paquete? La reserva usa el primero que esté libre.
+¿Separar la fecha? Hazlo solo si ya pagó la reserva: el espacio queda bloqueado para este evento.
+¿TuRenta hace facturas electrónicas?
+¿Un mes vendes más (diciembre, temporada de bodas)? Ponle una meta distinta abajo. Vacío = usa la meta de todos los meses.
+Órdenes de compra de este evento (DJ, catering, flores…). Las pedidas, confirmadas y entregadas cuentan en la ganancia real; los pedidos de precio y las canceladas, no.
+← Volver a {s}
+★ = paquete para boda.
+★★★★ Muy bueno
+⚖️ Tienes {n} precios de foto y video para {s} (de ${n} a ${n}). Compararlos
+✅ Enviaste tus respuestas el {s}.
+✅ Recibimos tu comprobante de ${n}. El local lo está revisando; cuando lo confirme, se suma a lo pagado.
+✅ Tu plan quedó cancelado.
+✓ Llegaste a las {n} · tarde {n} min.
+✓ Llegaste a las {n} · tarde {n} h {n} min.
+⬇ Cuotas por cobrar
+⬇ Pagos recibidos
+🎯 Ponle una meta de ventas a diciembre y mira aquí cuánto te falta cada día.
+📄 {n} documentos vencidos o por vencer: {s}.
+📄 Un documento vencido o por vencer: {s}.
+📅 {s} es en {n} días ({s}). Todas las tareas están hechas.
+quedan {n} días
+real {n}
+Extras aprobados: el evento sube ${n} (nuevo total ${n}). Se creó la cotización N.º {n} (versión {n}) y una cuota nueva en el plan de pagos. El evento todavía no tiene contrato firmado: los extras entran en el contrato cuando lo generes. Avísale al cliente por WhatsApp.
+Extras aprobados: el evento sube ${n} (nuevo total ${n}). Se creó la cotización N.º {n} (versión {n}) y una cuota nueva en el plan de pagos. Como el contrato ya está firmado, se preparó un anexo para que el cliente lo firme: envíale el enlace por WhatsApp.
+Todos los planes traen la base: calendario sin doble reserva (lo impide el sistema) y próximos sábados, eventos con estados, seguimiento, tareas y lista de espera, clientes con su historial, espacios, fechas cerradas y catálogo de productos con precios…

@@ -56,7 +56,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const cap = elegidos.reduce((s, c) => s + Number(coctel ? c.dataset.coctel : c.dataset.banquete || 0), 0);
             const n = Number(invitados.value || 0);
             if (elegidos.length && cap > 0 && n > cap) {
-                avisoCap.textContent = `Ojo: ${n} invitados superan la capacidad de ${cap} ${coctel ? 'de pie' : 'sentados'} de lo que elegiste. Agrega otro espacio o revisa el número.`;
+                avisoCap.textContent = (coctel
+                    ? TR('Ojo: {n} invitados superan la capacidad de {c} de pie de lo que elegiste. Agrega otro espacio o revisa el número.')
+                    : TR('Ojo: {n} invitados superan la capacidad de {c} sentados de lo que elegiste. Agrega otro espacio o revisa el número.')).replace('{n}', n).replace('{c}', cap);
                 avisoCap.hidden = false;
             } else {
                 avisoCap.hidden = true;
@@ -97,14 +99,14 @@ document.addEventListener('DOMContentLoaded', () => {
                         const fila = crear('div');
                         fila.appendChild(document.createTextNode(c.texto + ' '));
                         if (c.enlace) {
-                            const a = crear('a', '', 'Ver');
+                            const a = crear('a', '', TR('Ver'));
                             a.href = c.enlace; a.target = '_blank'; a.rel = 'noopener';
                             fila.appendChild(a);
                         }
                         av.appendChild(fila);
                     });
-                    if (d.bloqueado) av.appendChild(crear('div', '', 'Elige otra fecha, otra hora u otro espacio.'));
-                    else av.appendChild(crear('div', '', 'Se puede guardar: el primero que pague la reserva se queda con la fecha.'));
+                    if (d.bloqueado) av.appendChild(crear('div', '', TR('Elige otra fecha, otra hora u otro espacio.')));
+                    else av.appendChild(crear('div', '', TR('Se puede guardar: el primero que pague la reserva se queda con la fecha.')));
                     caja.appendChild(av);
                 } catch (e) { /* sin conexión: no se muestra nada */ }
             }, 300);
@@ -133,8 +135,8 @@ document.addEventListener('DOMContentLoaded', () => {
             ocupado: TR('Esta fecha ya no está disponible en este espacio.'),
         };
         const ver = async () => {
-            if (!entrada.value) { res.textContent = 'Elige una fecha.'; return; }
-            res.textContent = 'Buscando…';
+            if (!entrada.value) { res.textContent = TR('Elige una fecha.'); return; }
+            res.textContent = TR('Buscando…');
             try {
                 const r = await fetch(libre.dataset.disponible + '&fecha=' + encodeURIComponent(entrada.value), { headers: { Accept: 'application/json' } });
                 const d = await r.json();
@@ -146,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const li = crear('li', 'r-' + x.estado);
                     const izq = crear('span');
                     izq.appendChild(crear('strong', '', x.espacio));
-                    izq.appendChild(crear('small', '', (x.capacidad ? 'Hasta ' + x.capacidad + ' sentados · ' : '') + ayudas[x.estado]));
+                    izq.appendChild(crear('small', '', (x.capacidad ? TR('Hasta {n} sentados').replace('{n}', x.capacidad) + ' · ' : '') + ayudas[x.estado]));
                     li.appendChild(izq);
                     li.appendChild(crear('span', 'r-estado', textos[x.estado] || x.estado));
                     lista.appendChild(li);
